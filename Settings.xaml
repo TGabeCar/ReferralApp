@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp106.Settings"
+             Title="Settings"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White">
+    <ContentPage.Resources>
+        <Style TargetType="Switch">
+            <Setter Property="OnColor" Value="#b0a2e0" />
+            <Setter Property="ThumbColor" Value="#532cd4" />
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup>
+                        <VisualState x:Name="On">
+                            <VisualState.Setters>
+                                <Setter Property="ThumbColor" Value="#532cd4"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Off">
+                            <VisualState.Setters>
+                                <Setter Property="ThumbColor" Value="LightGray" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+    <ScrollView>
+        <StackLayout Spacing="10" Padding="20">
+
+            <!-- Header Section -->
+            <Label Text="Trent Center" FontAttributes="Bold" FontSize="24" />
+            <Label Text="tcenter@directpaidreferral.com" FontAttributes="Italic" />
+
+            <!-- Bio Section -->
+            <Label Text="Bio" FontAttributes="Bold" />
+            <Entry Placeholder="Add a few words about yourself" />
+
+            <!-- Language Section -->
+            <Label Text="Language" FontAttributes="Bold" />
+            <Picker>
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>English</x:String>
+                        <x:String>Spanish</x:String>
+                        <x:String>French</x:String>
+                        <!-- Add more languages as needed -->
+                    </x:Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+
+            <!-- Chat Notifications Section -->
+            <Label Text="General" FontAttributes="Bold" />
+            <StackLayout Spacing="5">
+                <StackLayout Orientation="Horizontal">
+                    <Switch IsToggled="True"/>
+                    <Label Text="Low Data Mode" VerticalOptions="Center" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Switch IsToggled="True"/>
+                    <Label Text="Dark Mode" VerticalOptions="Center" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Switch IsToggled="True"/>
+                    <Label Text="Anonymous Mode" VerticalOptions="Center" />
+                </StackLayout>
+            </StackLayout>
+
+            <!-- Sounds and Vibrate Section -->
+            <Label Text="Notifications" FontAttributes="Bold" />
+            <StackLayout Spacing="5">
+                <StackLayout Orientation="Horizontal">
+                    <Switch IsToggled="True"/>
+                    <Label Text="Sounds" VerticalOptions="Center" />
+                </StackLayout>
+                <StackLayout Orientation="Horizontal">
+                    <Switch IsToggled="True"/>
+                    <Label Text="Vibrate" VerticalOptions="Center" />
+                </StackLayout>
+            </StackLayout>
+
+            <!-- Default Section -->
+            <Button Text="Restore Defaults" Clicked="OnDefaultClicked" />
+
+            <!-- Blacklist Section -->
+            <Button Text="Log Out" Clicked="OnLogOutClicked" />
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

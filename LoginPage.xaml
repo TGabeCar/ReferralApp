@@ -1,0 +1,62 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp106.LoginPage"
+             BackgroundColor="White"
+             Title="Login">
+    <Grid RowSpacing="20" Padding="30" VerticalOptions="Center">
+        <!-- Logo Section -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Image Source="app_icon.png" HeightRequest="100" Aspect="AspectFit" HorizontalOptions="Center" Grid.Row="0" />
+        
+        <Label Text="Direct Paid Referral" 
+               FontSize="30" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center"
+               TextColor="#532cd4"
+               Grid.Row="1"/>
+
+        <!-- Login Form -->
+        <StackLayout Grid.Row="2" Spacing="20">
+            <Label Text="Welcome Back" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"
+                   TextColor="Black"/>
+
+            <Entry Placeholder="Email or Phone Number" 
+                   x:Name="EmailPhoneEntry"
+                   FontSize="16"
+                   BackgroundColor="#F5F5F5" 
+                   HeightRequest="50"
+                   TextColor="Black"/>
+
+            <Entry Placeholder="Password" 
+                   x:Name="PasswordEntry" 
+                   IsPassword="True"
+                   FontSize="16"
+                   BackgroundColor="#F5F5F5" 
+                   HeightRequest="50"
+                   TextColor="Black"/>
+
+            <Button Text="Login"
+                    Clicked="OnLoginClicked"
+                    BackgroundColor="#532cd4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="10"/>
+
+            <Button Text="Don't have an account? Sign up"
+                   Clicked="OnSignUpClicked"
+                   HorizontalOptions="Center"
+                   FontSize="14"
+                   TextColor="#532cd4"
+                   BackgroundColor="White"/>
+        </StackLayout>
+    </Grid>
+</ContentPage>

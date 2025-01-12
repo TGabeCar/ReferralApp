@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp106.MainPage"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- User Card -->
+        <Frame BackgroundColor="#532cd4" CornerRadius="10" HasShadow="True" Padding="15" Margin="10">
+            <StackLayout Orientation="Horizontal" Spacing="15">
+                <Frame WidthRequest="70" HeightRequest="70" CornerRadius="35" BackgroundColor="#cccccc">
+                    <!-- Placeholder for Profile Picture -->
+                    <Image x:Name="imgProfile" Source="profile_placeholder.png" Aspect="AspectFill" />
+                </Frame>
+                <StackLayout VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                    <Label x:Name="lblUserName" Text="User Name" FontSize="20" TextColor="White" />
+                    <Label x:Name="lblUserTitle" Text="User Title" FontSize="16" TextColor="#b8b8b8" />
+                    <Label x:Name="lblAdditionalInfo1" Text="Additional Info 1" FontSize="14" TextColor="#b8b8b8" />
+                    <Label x:Name="lblAdditionalInfo2" Text="Additional Info 2" FontSize="14" TextColor="#b8b8b8" />
+                </StackLayout>
+                <!--<Button BackgroundColor="Transparent" BorderColor="Transparent" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="50" HeightRequest="50">
+                    <Button.ImageSource>
+                        <FileImageSource File="logout_icon.png" />
+                    </Button.ImageSource>
+                </Button>-->
+            </StackLayout>
+        </Frame>
+
+        <!-- Main Content -->
+        <ScrollView Grid.Row="1">
+            <StackLayout Padding="10" Spacing="10">
+                <!-- Card 1 -->
+                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                    <StackLayout Padding="10">
+                        <Label Text="In Bank Balance:" FontSize="18" TextColor="#532cd4" />
+                        <Label Text="$694.50" FontSize="48" FontAttributes="Bold" Padding="50" TextColor="#008000"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Card 2 -->
+                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" HeightRequest="85">
+                    <Grid>
+                        <!-- Define the grid structure -->
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Referrer Level label -->
+                        <StackLayout Grid.Row="0" Grid.Column="0" Padding="10">
+                            <Label FontSize="18">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="Level: " TextColor="#532cd4" />
+                                        <Span Text="Local BA" TextColor="#532cd4" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                        </StackLayout>
+
+                        <!-- ImageButton -->
+                        <ImageButton 
+                            Grid.Row="0" 
+                            Grid.Column="1" 
+                            Source="purple_arrow_icon.png" 
+                            BackgroundColor="Transparent" 
+                            WidthRequest="24" 
+                            HeightRequest="24" 
+                            Clicked="OnButtonClicked" 
+                            HorizontalOptions="End" 
+                            VerticalOptions="Center" 
+                            Margin="0,0,0,0"/>
+                    </Grid>
+                </Frame>
+
+
+                <!-- Card 3 -->
+                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                    <StackLayout Padding="10">
+                        <Label Text="Earnings This Week:" FontSize="18" TextColor="#532cd4" />
+                        <Label Text="Daily earnings from referrals" FontSize="12" TextColor="#8d8beb"/>
+                        <!-- Minimalist Bar Graph -->
+                        <Grid ColumnSpacing="5" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Grid.Column="0" Text="Mon" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="Tue" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="0" Grid.Column="2" Text="Wed" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="0" Grid.Column="3" Text="Thu" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="0" Grid.Column="4" Text="Fri" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="0" Grid.Column="5" Text="Sat" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="0" Grid.Column="6" Text="Sun" HorizontalOptions="Center" TextColor="#888888" />
+                            <BoxView Grid.Row="1" Grid.Column="0" HeightRequest="50" BackgroundColor="#532cd4" />
+                            <BoxView Grid.Row="1" Grid.Column="1" HeightRequest="70" BackgroundColor="#532cd4" />
+                            <BoxView Grid.Row="1" Grid.Column="2" HeightRequest="45" BackgroundColor="#532cd4" />
+                            <BoxView Grid.Row="1" Grid.Column="3" HeightRequest="60" BackgroundColor="#532cd4" />
+                            <BoxView Grid.Row="1" Grid.Column="4" HeightRequest="90" BackgroundColor="#532cd4" />
+                            <BoxView Grid.Row="1" Grid.Column="5" HeightRequest="120" BackgroundColor="#532cd4" />
+                            <BoxView Grid.Row="1" Grid.Column="6" HeightRequest="100" BackgroundColor="#532cd4" />
+                            <Label Grid.Row="2" Grid.Column="0" Text="$50" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="2" Grid.Column="1" Text="$70" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="2" Grid.Column="2" Text="$45" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="2" Grid.Column="3" Text="$60" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="2" Grid.Column="4" Text="$90" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="2" Grid.Column="5" Text="$120" HorizontalOptions="Center" TextColor="#888888" />
+                            <Label Grid.Row="2" Grid.Column="6" Text="$100" HorizontalOptions="Center" TextColor="#888888" />
+                        </Grid>
+                    </StackLayout>
+                </Frame>
+
+                <!-- Card 4 -->
+                <!-- Card 4 -->
+                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                    <StackLayout Padding="10">
+                        <!-- Card Title -->
+                        <Label Text="Recent Awards" FontSize="18" TextColor="#532cd4" />
+
+                        <!-- Horizontally Scrollable Icons with Names -->
+                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                            <StackLayout Orientation="Horizontal" Spacing="10" Padding="5">
+                                <!-- Example Button 1 -->
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                 BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="$500 Earned" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+
+                                <!-- Example Button 2 -->
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                 BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="1000 Referrals!" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+
+                                <!-- Add more buttons as needed -->
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                 BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="500 Referrals!" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="Brand Ambassador" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="Referral Master" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="100 Referrals!" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="10th Referral" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
+                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
+                                    <Label Text="First Referral" FontSize="12" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+                            </StackLayout>
+                        </ScrollView>
+                    </StackLayout>
+                </Frame>
+
+
+                <!-- Card 5 --><!--
+                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                    <StackLayout Padding="10">
+                        <Label Text="Card 5" FontSize="18" TextColor="#532cd4" />
+                        <Label Text="Content for card 5 goes here." />
+                    </StackLayout>
+                </Frame>
+
+                --><!-- Card 3 --><!--
+                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                    <StackLayout Padding="10">
+                        <Label Text="Card 6" FontSize="18" TextColor="#532cd4" />
+                        <Label Text="Content for card 6 goes here." />
+                    </StackLayout>
+                </Frame>-->
+
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
