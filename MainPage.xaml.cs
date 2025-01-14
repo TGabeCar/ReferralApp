@@ -1,30 +1,201 @@
-﻿namespace ReferralApp106
+﻿using Microsoft.Maui;
+using System.Collections.ObjectModel;
+using Microsoft.Maui.ApplicationModel.Communication;
+using System.ComponentModel;
+
+namespace ReferralApp108
 {
     public partial class MainPage : ContentPage
     {
         int count = 0;
+        public ObservableCollection<VisitItem> VisitItems { get; set; }
+        public ObservableCollection<Award> Awards { get; set; }
+
 
         public MainPage()
         {
             InitializeComponent();
 
             PopulateUserCard();
+
+            PopulateVisits();
+
+            PopulateAwards();
+
+            BindingContext = this;
         }
-        private void PopulateUserCard()
+
+        private void PopulateVisits()
         {
+            //lblNoItems.IsVisible = true;
+            VisitItems = new ObservableCollection<VisitItem>
+            {
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 1" },
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 2" },
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 3" },
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 4" },
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 5" },
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 6" },
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 7" }
+            };
+        }
+        private void PopulateAwards()
+        {
+            Awards = new ObservableCollection<Award>
+            {
+                new Award { ImageSource = "award_icon.png", Description = "$500 Earned" },
+                new Award { ImageSource = "award_icon.png", Description = "1000 Referrals!" },
+                new Award { ImageSource = "award_icon.png", Description = "500 Referrals!" },
+                new Award { ImageSource = "award_icon.png", Description = "Brand Ambassador" },
+                new Award { ImageSource = "award_icon.png", Description = "Referral Master" },
+                new Award { ImageSource = "award_icon.png", Description = "100 Referrals!" },
+                new Award { ImageSource = "award_icon.png", Description = "10th Referral" },
+                new Award { ImageSource = "award_icon.png", Description = "First Referral" }
+            };
+        }
+
+        private async void PopulateUserCard()
+        {
+            string email = Preferences.Get("UserEmail", string.Empty);
+            await PopulateUserSessionAsync(email);
             // Set the label texts
-            lblUserName.Text = "Trent C";
-            lblUserTitle.Text = "Level: Local BA";
+            lblUserName.Text = UserSession.Instance.FullName;
+            lblUserTitle.Text = $"Level: {GetLevel(UserSession.Instance.Level)}";
             lblAdditionalInfo1.Text = "";
-            lblAdditionalInfo2.Text = "Location: Chattanooga";
+            lblLevel.Text = $"{GetLevel(UserSession.Instance.Level)}";
+
+            // Get location
+            var locationService = new LocationService(Geolocation.Default, Geocoding.Default);
+            var location = await locationService.GetLocationAsync();
+            lblAdditionalInfo2.Text = $"Location: {location}";
 
             // Set the profile picture
-            imgProfile.Source = "dotnet_bot.png";
+            imgProfile.Source = "profile_icon.jpg";
         }
         private async void OnButtonClicked(object sender, EventArgs e)
         {
 
         }
+        private void OnStarTapped(object sender, EventArgs e)
+        {
+            var image = sender as Image;
+            if (image != null)
+            {
+                if (image.Source is FileImageSource source &&
+                    source.File == "staroutline_icon.png")
+                {
+                    image.Source = "star_icon.png";
+                }
+                else
+                {
+                    image.Source = "staroutline_icon.png";
+                }
+            }
+        }
+        public static async Task<bool> PopulateUserSessionAsync(string email)
+        {
+            try
+            {
+                string query = @"
+            SELECT 
+                UserID, Email, PhoneNumber, FullName, UserType, 
+                ProfilePicture, Level, Address, 
+                HoursOfOperation, Description, AdditionalInfo, 
+                LastLoginDate, IsActive, EmailChangeDate, 
+                PhoneNumberChangeDate, CreatedAt, UpdatedAt
+            FROM Users
+            WHERE Email = @Email";
+
+                var parameters = new Dictionary<string, object>
+        {
+            { "@Email", email }
+        };
+
+                var result = await SQLHelper.ExecuteQueryAsync(query, parameters);
+
+                if (result.Count == 0)
+                {
+                    // No user found with the specified email
+                    return false;
+                }
+
+                var userData = result[0]; // Assuming email is unique and we only get one row
+
+                // Populate the UserSession singleton instance
+                var userSession = UserSession.Instance;
+
+                userSession.UserID = Convert.ToInt32(userData["UserID"]);
+                userSession.Email = userData["Email"].ToString();
+                userSession.PhoneNumber = userData["PhoneNumber"]?.ToString();
+                userSession.FullName = userData["FullName"]?.ToString();
+                userSession.UserType = userData["UserType"].ToString();
+                userSession.ProfilePicture = userData["ProfilePicture"] as byte[];
+                userSession.Level = Convert.ToInt32(userData["Level"]);
+                userSession.JoinDate = Convert.ToDateTime(userData["JoinDate"]);
+                userSession.Address = userData["Address"]?.ToString();
+                userSession.HoursOfOperation = userData["HoursOfOperation"]?.ToString();
+                userSession.Description = userData["Description"]?.ToString();
+                userSession.AdditionalInfo = userData["AdditionalInfo"]?.ToString();
+                userSession.LastLoginDate = userData["LastLoginDate"] as DateTime?;
+                userSession.IsActive = Convert.ToBoolean(userData["IsActive"]);
+                userSession.EmailChangeDate = userData["EmailChangeDate"] as DateTime?;
+                userSession.PhoneNumberChangeDate = userData["PhoneNumberChangeDate"] as DateTime?;
+                userSession.CreatedAt = Convert.ToDateTime(userData["CreatedAt"]);
+                userSession.UpdatedAt = Convert.ToDateTime(userData["UpdatedAt"]);
+
+                return true; // User session successfully populated
+            }
+            catch (Exception ex)
+            {
+                // Log the exception (you can replace this with your logging mechanism)
+                Console.WriteLine($"Error populating UserSession: {ex.Message}");
+                return false;
+            }
+        }
+        public static string GetLevel(int level)
+        {
+            return level switch
+            {
+                0 => "Crawling",
+                1 => "Walking",
+                2 => "Jogging",
+                3 => "Running",
+                4 => "Sprinting",
+                5 => "Flying",
+                _ => "Unknown"
+            };
+        }
+    }
+    public class VisitItem : INotifyPropertyChanged
+    {
+        public string VisitImage { get; set; }
+        public string VisitTitle { get; set; }
+
+        private bool _isFavorite;
+        public bool IsFavorite
+        {
+            get => _isFavorite;
+            set
+            {
+                if (_isFavorite != value)
+                {
+                    _isFavorite = value;
+                    OnPropertyChanged(nameof(IsFavorite));
+                }
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+    public class Award
+    {
+        public string ImageSource { get; set; }
+        public string Description { get; set; }
     }
 
 }

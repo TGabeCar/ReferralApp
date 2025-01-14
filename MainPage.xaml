@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp106.MainPage"
+             x:Class="ReferralApp108.MainPage"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
     <Grid>
@@ -18,32 +18,114 @@
             <StackLayout Orientation="Horizontal" Spacing="15">
                 <Frame WidthRequest="70" HeightRequest="70" CornerRadius="35" BackgroundColor="#cccccc">
                     <!-- Placeholder for Profile Picture -->
-                    <Image x:Name="imgProfile" Source="profile_placeholder.png" Aspect="AspectFill" />
+                    <Image x:Name="imgProfile" Source="profile_icon.jpg" Aspect="AspectFill" WidthRequest="70" HeightRequest="70" />
                 </Frame>
                 <StackLayout VerticalOptions="Center" HorizontalOptions="FillAndExpand">
                     <Label x:Name="lblUserName" Text="User Name" FontSize="20" TextColor="White" />
                     <Label x:Name="lblUserTitle" Text="User Title" FontSize="16" TextColor="#b8b8b8" />
-                    <Label x:Name="lblAdditionalInfo1" Text="Additional Info 1" FontSize="14" TextColor="#b8b8b8" />
-                    <Label x:Name="lblAdditionalInfo2" Text="Additional Info 2" FontSize="14" TextColor="#b8b8b8" />
+                    <Label x:Name="lblAdditionalInfo1" Text="" FontSize="14" TextColor="#b8b8b8" />
+                    <Label x:Name="lblAdditionalInfo2" Text="Loading Location" FontSize="14" TextColor="#b8b8b8" />
                 </StackLayout>
-                <!--<Button BackgroundColor="Transparent" BorderColor="Transparent" HorizontalOptions="End" VerticalOptions="Center" WidthRequest="50" HeightRequest="50">
-                    <Button.ImageSource>
-                        <FileImageSource File="logout_icon.png" />
-                    </Button.ImageSource>
-                </Button>-->
             </StackLayout>
         </Frame>
 
         <!-- Main Content -->
         <ScrollView Grid.Row="1">
             <StackLayout Padding="10" Spacing="10">
+                
                 <!-- Card 1 -->
-                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
-                    <StackLayout Padding="10">
-                        <Label Text="In Bank Balance:" FontSize="18" TextColor="#532cd4" />
-                        <Label Text="$694.50" FontSize="48" FontAttributes="Bold" Padding="50" TextColor="#008000"/>
+                <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Margin="0">
+                    <StackLayout Padding="0">
+                        
+                        <!-- Title -->
+                        <Label Text="Your Recent Visits:" 
+                                FontSize="20" 
+                                TextColor="#532cd4" 
+                                FontAttributes="Bold" 
+                                Margin="0,0,0,10" />
+
+                        <!-- No Items Label -->
+                        <Label x:Name="lblNoItems"
+                                Text="No recent visits to display. Get going!" 
+                                FontSize="14" 
+                                TextColor="#b8b8b8" 
+                                HorizontalOptions="Center" 
+                                IsVisible="False" />
+
+                        <!-- Horizontal Scrollable View -->
+                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                            <StackLayout Orientation="Horizontal" Spacing="25">
+                                <CollectionView x:Name="collectionView" 
+                 ItemsSource="{Binding VisitItems}" 
+                 ItemsLayout="HorizontalList" 
+                 Margin="0,0,0,5">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <!-- Individual Card -->
+                                            <Frame WidthRequest="140" 
+                                    HeightRequest="200" 
+                                    CornerRadius="10" 
+                                    HasShadow="False" 
+                                    Padding="5" 
+                                    Margin="5" 
+                                    BackgroundColor="#f9f9f9">
+                                                
+                                                <StackLayout Spacing="10">
+                                                    <!-- Image -->
+                                                    <Image Source="{Binding VisitImage}" 
+                                            Aspect="AspectFill" 
+                                            WidthRequest="100" 
+                                            HeightRequest="100" 
+                                            HorizontalOptions="Center" />
+
+                                                    <!-- Title -->
+                                                    <Label Text="{Binding VisitTitle}" 
+                                            FontSize="14" 
+                                            FontAttributes="Bold"
+                                            VerticalOptions="Center" 
+                                            TextColor="#333333" 
+                                            HorizontalTextAlignment="Center" 
+                                            LineBreakMode="TailTruncation" />
+
+                                                    <!-- Modern Engagement Buttons -->
+                                                    <StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Center" Margin="0,10,0,0">
+                                                        <!-- Review Button -->
+                                                        <Frame CornerRadius="15" HasShadow="False" Padding="0">
+                                                            <Label Text="Review" 
+                                                    FontSize="12" 
+                                                    TextColor="White" 
+                                                    BackgroundColor="#532cd4" 
+                                                    HorizontalTextAlignment="Center" 
+                                                    VerticalTextAlignment="Center" 
+                                                    WidthRequest="50" 
+                                                    HeightRequest="30" />
+                                                        </Frame>
+
+                                                        <!-- Share Button -->
+                                                        <Frame CornerRadius="15" HasShadow="False" Padding="0">
+                                                            <Label Text="Share" 
+                                                    FontSize="12" 
+                                                    TextColor="White" 
+                                                    BackgroundColor="#532cd4" 
+                                                    HorizontalTextAlignment="Center" 
+                                                    VerticalTextAlignment="Center" 
+                                                    WidthRequest="50" 
+                                                    HeightRequest="30" />
+                                                        </Frame>
+                                                    </StackLayout>
+                                                </StackLayout>
+                                            </Frame>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </StackLayout>
+                        </ScrollView>
                     </StackLayout>
                 </Frame>
+
+
+
+
 
                 <!-- Card 2 -->
                 <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" HeightRequest="85">
@@ -63,7 +145,7 @@
                                 <Label.FormattedText>
                                     <FormattedString>
                                         <Span Text="Level: " TextColor="#532cd4" />
-                                        <Span Text="Local BA" TextColor="#532cd4" />
+                                        <Span x:Name="lblLevel" Text="" TextColor="#532cd4" />
                                     </FormattedString>
                                 </Label.FormattedText>
                             </Label>
@@ -132,69 +214,29 @@
                 </Frame>
 
                 <!-- Card 4 -->
-                <!-- Card 4 -->
                 <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
-                    <StackLayout Padding="10">
+                    <StackLayout Padding="5">
                         <!-- Card Title -->
-                        <Label Text="Recent Awards" FontSize="18" TextColor="#532cd4" />
+                        <Label Text="Recent Awards" FontSize="18" TextColor="#532cd4" Margin="0,0,0,10" />
 
                         <!-- Horizontally Scrollable Icons with Names -->
-                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                            <StackLayout Orientation="Horizontal" Spacing="10" Padding="5">
-                                <!-- Example Button 1 -->
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                 BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="$500 Earned" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-
-                                <!-- Example Button 2 -->
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                 BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="1000 Referrals!" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-
-                                <!-- Add more buttons as needed -->
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                 BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="500 Referrals!" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="Brand Ambassador" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="Referral Master" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="100 Referrals!" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="10th Referral" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-
-                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
-                                    <ImageButton Source="award_icon.png" WidthRequest="50" HeightRequest="50" 
-                                BackgroundColor="Transparent" Clicked="OnButtonClicked" />
-                                    <Label Text="First Referral" FontSize="12" HorizontalTextAlignment="Center" />
-                                </StackLayout>
-                            </StackLayout>
-                        </ScrollView>
+                        <CollectionView ItemsSource="{Binding Awards}" HorizontalScrollBarVisibility="Never">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                                        <ImageButton Source="{Binding ImageSource}" WidthRequest="50" HeightRequest="50" BackgroundColor="Transparent" />
+                                        <Label Text="{Binding Description}" FontSize="12" HorizontalTextAlignment="Center" />
+                                    </StackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
                     </StackLayout>
                 </Frame>
+
+
 
 
                 <!-- Card 5 --><!--

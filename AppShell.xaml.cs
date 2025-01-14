@@ -1,6 +1,6 @@
-﻿using ReferralApp106;
+﻿using ReferralApp108;
 
-namespace ReferralApp106
+namespace ReferralApp108
 {
     public partial class AppShell : Shell
     {
@@ -15,12 +15,12 @@ namespace ReferralApp106
             Routing.RegisterRoute("PaymentsTab", typeof(Payment));
             Routing.RegisterRoute("SettingsTab", typeof(Settings));
 
-            // Register route for CompanyDetailsPage
+            // Register routes for all other pages
             Routing.RegisterRoute("CompanyDetailsPage", typeof(CompanyDetails));
-
             Routing.RegisterRoute("ReferralCode", typeof(ReferralCode));
-
             Routing.RegisterRoute("Registration", typeof(Registration));
+            Routing.RegisterRoute("ForgotPassword", typeof(ForgotPassword));
+            Routing.RegisterRoute("AnotherPage", typeof(LoginPage));
 
             GoToAsync("//HomeTab");
 

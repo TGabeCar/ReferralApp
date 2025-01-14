@@ -1,6 +1,6 @@
 ﻿using Microsoft.Maui.Controls;
 
-namespace ReferralApp106
+namespace ReferralApp108
 {
     public partial class App : Application
     {

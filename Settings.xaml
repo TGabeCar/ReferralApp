@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp106.Settings"
+             x:Class="ReferralApp108.Settings"
              Title="Settings"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
@@ -31,8 +31,8 @@
         <StackLayout Spacing="10" Padding="20">
 
             <!-- Header Section -->
-            <Label Text="Trent Center" FontAttributes="Bold" FontSize="24" />
-            <Label Text="tcenter@directpaidreferral.com" FontAttributes="Italic" />
+            <Label x:Name="lblName" Text="" FontAttributes="Bold" FontSize="24" />
+            <Label x:Name="lblEmail" Text="" FontAttributes="Italic" />
 
             <!-- Bio Section -->
             <Label Text="Bio" FontAttributes="Bold" />
@@ -82,10 +82,10 @@
                 </StackLayout>
             </StackLayout>
 
-            <!-- Default Section -->
             <Button Text="Restore Defaults" Clicked="OnDefaultClicked" />
 
-            <!-- Blacklist Section -->
+            <Button Text="Edit Profile" Clicked="OnEditProfileClicked" />
+
             <Button Text="Log Out" Clicked="OnLogOutClicked" />
 
         </StackLayout>

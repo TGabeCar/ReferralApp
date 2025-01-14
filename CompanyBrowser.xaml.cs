@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace ReferralApp106;
+namespace ReferralApp108;
 
 public partial class CompanyBrowser : ContentPage
 {

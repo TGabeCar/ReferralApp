@@ -1,13 +1,25 @@
-namespace ReferralApp106;
+namespace ReferralApp108;
 
 public partial class Settings : ContentPage
 {
     public Settings()
     {
         InitializeComponent();
+
+        Populate();
+    }
+
+    private void Populate()
+    {
+        lblName.Text = UserSession.Instance.FullName;
+        lblEmail.Text = UserSession.Instance.Email;
     }
 
     private void OnDefaultClicked(object sender, EventArgs e)
+    {
+        // Add your logic here
+    }
+    private void OnEditProfileClicked(object sender, EventArgs e)
     {
         // Add your logic here
     }

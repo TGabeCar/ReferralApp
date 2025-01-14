@@ -8,20 +8,15 @@ using Microsoft.Data.SqlClient;
 
 
 
-namespace ReferralApp106
+namespace ReferralApp108
 {
     public class SQLHelper
     {
-        private static string _connectionString = "Server=DESKTOP-5SKG3TI\\MYSQL;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
+        private readonly static string _connectionString = "Server=DESKTOP-5SKG3TI\\MYSQL;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
 
-        // Constructor to set the connection string
-        //public SQLHelper(string connectionString)
-        //{
-        //    _connectionString = connectionString;
-        //}
         public SQLHelper()
         {
-           // _connectionString = "Server=(local)\\MYSQL;Database=Referrals;Trusted_Connection=True;";
+
         }
 
         // Method to execute a query (SELECT) (technically can do stored procedures as well)
