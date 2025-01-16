@@ -1,127 +1,216 @@
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Devices.Sensors;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace ReferralApp110;
+namespace ReferralApp111;
 
 public partial class CompanyBrowser : ContentPage
 {
     public ObservableCollection<CatalogItem> CatalogItems { get; set; }
+    private readonly LocationService _locationService;
 
     public CompanyBrowser()
     {
         InitializeComponent();
-
-        SetCurrentLocation(); // Set initial location
-
-
-        CatalogItems = new ObservableCollection<CatalogItem>
-            {
-            new CatalogItem {
-                Title = "Pizza Bros",
-                ImageSource = "pizzabros.png",
-                Description = "Pizza Bros is a popular Chattanooga pizzeria known for its delicious New York-style pizza and a variety of other menu items like sandwiches, salads, and wings.",
-                Miles = "3.4 miles away",
-                Hours = "8am-10pm",
-                IsOpen = true,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Pizza Bros Referral", Subtitle = "$2.50 payment", DollarAmount = "$4.50 off", ExpirationDate = "Expires after 15 days" },
-                    new ReferenceItem { Title = "Pizza Bros Promo", Subtitle = "$3.75 payment", DollarAmount = "$6.00 off", ExpirationDate = "Expires after 7 days" }
-                }
-            },
-            new CatalogItem {
-                Title = "Calliope",
-                ImageSource = "calliope.png",
-                Description = "Calliope is a modern Levantine restaurant in Chattanooga, Tennessee, known for its unique blend of Middle Eastern flavors and local ingredients. They offer a variety of small plates, seafood, and meat dishes, as well as creative cocktails and a curated wine list.",
-                Miles = "1.2 miles away",
-                Hours = "8am-10pm",
-                IsOpen = false,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Calliope Dinner Deal", Subtitle = "$1.50 payment", DollarAmount = "$5.00 off", ExpirationDate = "Expires after 30 days" },
-                    new ReferenceItem { Title = "Calliope Lunch Promo", Subtitle = "$4.25 payment", DollarAmount = "$7.00 off", ExpirationDate = "Expires after 15 days" }
-                }
-            },
-            new CatalogItem {
-                Title = "Circle K",
-                ImageSource = "circlek.jpg",
-                Description = "Circle K is a chain of convenience stores that offer a variety of products and services, including gasoline, groceries, snacks, drinks, and more.",
-                Miles = "3.0 miles away",
-                Hours = "8am-10pm",
-                IsOpen = true,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Fuel Savings", Subtitle = "$3.00 payment", DollarAmount = "$5.50 off", ExpirationDate = "Expires after 7 days" },
-                    new ReferenceItem { Title = "Snack Combo", Subtitle = "$2.00 payment", DollarAmount = "$3.50 off", ExpirationDate = "Expires after 15 days" }
-                }
-            },
-            new CatalogItem {
-                Title = "Chatt Helicopter Tours",
-                ImageSource = "helicopter.jpg",
-                Description = "This company offers a variety of tours, including a 15-minute introductory tour, a 30-minute scenic tour, and a 60-minute grand tour. They also offer private charters and special events packages.",
-                Miles = "3.4 miles away",
-                Hours = "8am-10pm",
-                IsOpen = true,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Tour Discount", Subtitle = "$4.50 payment", DollarAmount = "$7.50 off", ExpirationDate = "Expires after 30 days" },
-                    new ReferenceItem { Title = "Group Booking", Subtitle = "$2.75 payment", DollarAmount = "$5.00 off", ExpirationDate = "Expires after 15 days" }
-                }
-            },
-            new CatalogItem {
-                Title = "Real Estate Co",
-                ImageSource = "realestate.jpg",
-                Description = "A local real estate company committed to helping clients find their perfect home or investment property. Our experienced agents offer personalized service and in-depth market knowledge.",
-                Miles = "0.3 miles away",
-                Hours = "8am-10pm",
-                IsOpen = true,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Buyer Referral", Subtitle = "$5.00 payment", DollarAmount = "$6.50 off", ExpirationDate = "Expires after 30 days" },
-                    new ReferenceItem { Title = "Seller Connect", Subtitle = "$3.50 payment", DollarAmount = "$5.00 off", ExpirationDate = "Expires after 15 days" }
-                }
-            },
-            new CatalogItem {
-                Title = "Insurance Company",
-                ImageSource = "insurance.jpg",
-                Description = "Your trusted insurance partner, providing comprehensive coverage for your unique needs. With a focus on personalized service and competitive rates, we offer a wide range of insurance products.",
-                Miles = "9.4 miles away",
-                Hours = "8am-10pm",
-                IsOpen = true,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Policy Referral", Subtitle = "$1.75 payment", DollarAmount = "$4.00 off", ExpirationDate = "Expires after 7 days" },
-                    new ReferenceItem { Title = "New Client Bonus", Subtitle = "$4.00 payment", DollarAmount = "$6.50 off", ExpirationDate = "Expires after 15 days" }
-                }
-            },
-            new CatalogItem {
-                Title = "Auto Dealership",
-                ImageSource = "autodealership.jpg",
-                Description = "Your premier destination for new and used vehicles. Our knowledgeable sales team is dedicated to helping you find the perfect car, truck, or SUV to fit your lifestyle.",
-                Miles = "1.5 miles away",
-                Hours = "8am-10pm",
-                IsOpen = false,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Referral Bonus", Subtitle = "$3.25 payment", DollarAmount = "$5.50 off", ExpirationDate = "Expires after 30 days" },
-                    new ReferenceItem { Title = "Trade-In Special", Subtitle = "$2.00 payment", DollarAmount = "$4.00 off", ExpirationDate = "Expires after 15 days" }
-                }
-            },
-            new CatalogItem {
-                Title = "Tire Dealership",
-                ImageSource = "tire.jpg",
-                Description = "Your one-stop shop for tires and automotive services. We offer a wide selection of tires from top brands, expert installation, and routine maintenance to keep your vehicle running smoothly.",
-                Miles = "3.4 miles away",
-                Hours = "8am-10pm",
-                IsOpen = true,
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Tire Referral", Subtitle = "$4.75 payment", DollarAmount = "$6.50 off", ExpirationDate = "Expires after 15 days" },
-                    new ReferenceItem { Title = "Service Discount", Subtitle = "$1.50 payment", DollarAmount = "$3.50 off", ExpirationDate = "Expires after 7 days" }
-                }
-            },
-            
-                // Continue updating other companies similarly...
-            };
+        CatalogItems = new ObservableCollection<CatalogItem>();
         catalogCollectionView.ItemsSource = CatalogItems;
+        _locationService = new LocationService(Geolocation.Default, Geocoding.Default);
+
+        LoadInitialLocation(_locationService);
+
+        // Start loading data immediately
+        LoadInitialDataAsync();
     }
 
-    // Event handler for item click
+    private async void LoadInitialLocation(LocationService _locationService)
+    {
+        var location = await _locationService.GetLocationAsync();
+        await MainThread.InvokeOnMainThreadAsync(() =>
+        {
+            CurrentLocationLabel.Text = location?.ToString() ?? "Location unavailable";
+        });
+    }
+
+    private async void LoadInitialDataAsync()
+    {
+        try
+        {
+            // Load basic catalog data first
+            await LoadBasicCatalogDataAsync();
+
+            // Then load location and images sequentially
+            await LoadLocationAndImagesSequentiallyAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading initial data: {ex.Message}");
+        }
+    }
+
+    private async Task LoadBasicCatalogDataAsync()
+    {
+        string query = "SELECT TOP 25 FullName, Description FROM Users WHERE UserType = 'Referrant'";
+        var queryResult = await SQLHelper.ExecuteQueryAsync(query);
+
+        foreach (var row in queryResult)
+        {
+            var catalogItem = new CatalogItem
+            {
+                Title = row["FullName"]?.ToString() ?? string.Empty,
+                Description = row["Description"]?.ToString() ?? string.Empty,
+                Miles = "Loading...",
+                Hours = "8am-10pm",
+                IsOpen = true,
+                ImageSource = "default_placeholder_image", // Set a placeholder image
+                ReferralDeals = new ObservableCollection<ReferenceItem> {
+                    new ReferenceItem { Title = "Generic Referral", Subtitle = "$2.50 payment", DollarAmount = "$4.50 off", ExpirationDate = "Expires after 15 days" },
+                    new ReferenceItem { Title = "Generic Promo", Subtitle = "$3.75 payment", DollarAmount = "$6.00 off", ExpirationDate = "Expires after 7 days" }
+                }
+            };
+
+            CatalogItems.Add(catalogItem);
+        }
+    }
+
+    private async Task LoadLocationAndImagesSequentiallyAsync()
+    {
+        try
+        {
+            // Load profile pictures first
+            await LoadProfilePicturesAsync();
+
+            // Then load all location data 
+            await LoadLocationDataAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading location and images: {ex.Message}");
+        }
+    }
+
+    // Only showing the changed method - the rest of the code remains exactly the same
+    private async Task LoadProfilePicturesAsync()
+    {
+        string query = "SELECT FullName, ProfilePicture FROM Users WHERE UserType = 'Referrant'";
+        var queryResult = await SQLHelper.ExecuteQueryAsync(query);
+
+        foreach (var row in queryResult)
+        {
+            var title = row["FullName"]?.ToString();
+            var catalogItem = CatalogItems.FirstOrDefault(item => item.Title == title);
+
+            if (catalogItem != null && row.TryGetValue("ProfilePicture", out object? profilePictureData) && profilePictureData != DBNull.Value)
+            {
+                try
+                {
+                    byte[] binaryData = (byte[])profilePictureData;
+                    await MainThread.InvokeOnMainThreadAsync(() =>
+                    {
+                        // Create a memory stream that we can dispose of after use
+                        using var stream = new MemoryStream(binaryData);
+                        var imageSource = ImageSource.FromStream(() => new MemoryStream(binaryData));
+                        catalogItem.ImageSource = imageSource;
+                        catalogItem.NotifyPropertyChanged(nameof(CatalogItem.ImageSource));
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error loading profile picture for {title}: {ex.Message}");
+                }
+            }
+        }
+    }
+
+    private async Task LoadLocationDataAsync()
+    {
+        try
+        {
+            // Get current location once
+            var location = await _locationService.GetCurrentLocationCoordinatesAsync();
+            if (location == null)
+            {
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    CurrentLocationLabel.Text = "Location unavailable";
+                });
+                return;
+            }
+
+            // Fetch addresses in one query
+            string query = "SELECT FullName, Address FROM Users WHERE UserType = 'Referrant'";
+            var queryResult = await SQLHelper.ExecuteQueryAsync(query);
+
+            // Prepare tasks for distance calculations
+            var tasks = new List<Task>();
+
+            foreach (var row in queryResult)
+            {
+                tasks.Add(Task.Run(async () =>
+                {
+                    var title = row["FullName"]?.ToString();
+                    var catalogItem = CatalogItems.FirstOrDefault(item => item.Title == title);
+                    var address = row["Address"]?.ToString();
+
+                    if (catalogItem != null && !string.IsNullOrEmpty(address))
+                    {
+                        try
+                        {
+                            double distance = await _locationService.GetDistanceToAddressInMilesAsync(address);
+
+                            // Update the catalog item
+                            await MainThread.InvokeOnMainThreadAsync(() =>
+                            {
+                                catalogItem.Miles = $"{distance:F1} miles away";
+                                catalogItem.NotifyPropertyChanged(nameof(CatalogItem.Miles));
+                            });
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Error calculating distance for {title}: {ex.Message}");
+                            await MainThread.InvokeOnMainThreadAsync(() =>
+                            {
+                                catalogItem.Miles = "Distance unavailable";
+                                catalogItem.NotifyPropertyChanged(nameof(CatalogItem.Miles));
+                            });
+                        }
+                    }
+                }));
+            }
+
+            // Run tasks with a limited degree of parallelism
+            const int maxConcurrency = 5; // Adjust this based on device capabilities
+            await RunTasksWithConcurrencyLimit(tasks, maxConcurrency);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading location data: {ex.Message}");
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                CurrentLocationLabel.Text = "Location unavailable";
+            });
+        }
+    }
+
+    private async Task RunTasksWithConcurrencyLimit(List<Task> tasks, int maxConcurrency)
+    {
+        var throttler = new SemaphoreSlim(maxConcurrency);
+        var taskList = new List<Task>();
+
+        foreach (var task in tasks)
+        {
+            await throttler.WaitAsync();
+            taskList.Add(task.ContinueWith(t => throttler.Release()));
+        }
+
+        await Task.WhenAll(taskList);
+    }
+
+
+    // Event handlers remain the same
     private async void OnItemClicked(object sender, EventArgs e)
     {
         var button = sender as Button;
@@ -137,31 +226,99 @@ public partial class CompanyBrowser : ContentPage
     private void OnSearchBarTextChanged(object sender, TextChangedEventArgs e)
     {
     }
+
     private void OnChangeLocationClicked(object sender, EventArgs e)
     {
     }
-
-    private async void SetCurrentLocation()
-    {
-        // Get location
-        var locationService = new LocationService(Geolocation.Default, Geocoding.Default);
-        var location = await locationService.GetLocationAsync();
-        CurrentLocationLabel.Text = $"{location}";
-    }
-
-
 }
 
-// Data model for catalog item
-public class CatalogItem
+// CatalogItem class remains the same
+public class CatalogItem : INotifyPropertyChanged
 {
-    public string Title { get; set; }
-    public string ImageSource { get; set; }
-    public string Description { get; set; }
-    public string Miles { get; set; }
-    public string Hours { get; set; }
-    public bool IsOpen { get; set; }
-    public ObservableCollection<ReferenceItem> ReferralDeals { get; set; } = new ObservableCollection<ReferenceItem>();
+    private string _title;
+    private ImageSource _imageSource;  // Changed from string to ImageSource
+    private string _description;
+    private string _miles;
+    private string _hours;
+    private bool _isOpen;
+    private ObservableCollection<ReferenceItem> _referralDeals;
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    public string Title
+    {
+        get => _title;
+        set
+        {
+            _title = value;
+            NotifyPropertyChanged();
+        }
+    }
+
+    public ImageSource ImageSource  // Changed from string to ImageSource
+    {
+        get => _imageSource;
+        set
+        {
+            _imageSource = value;
+            NotifyPropertyChanged();
+        }
+    }
+
+    public string Description
+    {
+        get => _description;
+        set
+        {
+            _description = value;
+            NotifyPropertyChanged();
+        }
+    }
+
+    public string Miles
+    {
+        get => _miles;
+        set
+        {
+            _miles = value;
+            NotifyPropertyChanged();
+        }
+    }
+
+    public string Hours
+    {
+        get => _hours;
+        set
+        {
+            _hours = value;
+            NotifyPropertyChanged();
+        }
+    }
+
+    public bool IsOpen
+    {
+        get => _isOpen;
+        set
+        {
+            _isOpen = value;
+            NotifyPropertyChanged();
+        }
+    }
+
+    public ObservableCollection<ReferenceItem> ReferralDeals
+    {
+        get => _referralDeals;
+        set
+        {
+            _referralDeals = value;
+            NotifyPropertyChanged();
+        }
+    }
+
+    public void NotifyPropertyChanged([System.Runtime.CompilerServices.CallerMemberName] string propertyName = "")
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
 }
 public class OpenClosedConverter : IValueConverter
 {

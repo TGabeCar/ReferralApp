@@ -8,7 +8,7 @@ using Microsoft.Data.SqlClient;
 
 
 
-namespace ReferralApp110
+namespace ReferralApp111
 {
     public class SQLHelper
     {
@@ -135,5 +135,6 @@ namespace ReferralApp110
 
             throw new Exception("UserType not found for the given email.");
         }
+
     }
 }

@@ -1,8 +1,8 @@
 ﻿<maui:MauiWinUIApplication
-    x:Class="ReferralApp110.WinUI.App"
+    x:Class="ReferralApp111.WinUI.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:maui="using:Microsoft.Maui"
-    xmlns:local="using:ReferralApp110.WinUI">
+    xmlns:local="using:ReferralApp111.WinUI">
 
 </maui:MauiWinUIApplication>

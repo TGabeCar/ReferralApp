@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using Microsoft.Maui.ApplicationModel.Communication;
 using System.ComponentModel;
 
-namespace ReferralApp110
+namespace ReferralApp111
 {
     public partial class MainPage : ContentPage
     {
@@ -74,16 +74,23 @@ namespace ReferralApp110
             // Set the label texts
             lblUserName.Text = UserSession.Instance.FullName;
             lblUserTitle.Text = $"Level: {GetLevel(UserSession.Instance.Level)}";
-            lblAdditionalInfo1.Text = "";
             lblLevel.Text = $"{GetLevel(UserSession.Instance.Level)}";
 
+            try
+            {
+                var profilePictureSource = await GetProfilePictureAsync(email);
+                imgProfile.Source = profilePictureSource;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Failed to load profile picture: {ex.Message}");
+            }
+            //// Set the profile picture
+            //imgProfile.Source = "profile_icon.jpg";
             // Get location
             var locationService = new LocationService(Geolocation.Default, Geocoding.Default);
             var location = await locationService.GetLocationAsync();
             lblAdditionalInfo2.Text = $"Location: {location}";
-
-            // Set the profile picture
-            imgProfile.Source = "profile_icon.jpg";
         }
         private async void OnButtonClicked(object sender, EventArgs e)
         {
@@ -176,6 +183,41 @@ namespace ReferralApp110
                 _ => "Unknown"
             };
         }
+        public async Task<ImageSource> GetProfilePictureAsync(string email)
+        {
+            string query = "SELECT ProfilePicture FROM Users WHERE Email = @Email";
+            var parameters = new Dictionary<string, object>
+    {
+        { "@Email", email }
+    };
+
+            try
+            {
+                // Execute the query to fetch the profile picture
+                var result = await SQLHelper.ExecuteQueryAsync(query, parameters);
+
+                if (result.Count > 0 && result[0].TryGetValue("ProfilePicture", out object? profilePictureData) && profilePictureData != DBNull.Value)
+                {
+                    // Convert the varbinary data to a byte array
+                    byte[] binaryData = (byte[])profilePictureData;
+
+                    // Convert the byte array to an ImageSource
+                    ImageSource imageSource = ImageSource.FromStream(() => new MemoryStream(binaryData));
+                    return imageSource;
+                }
+                else
+                {
+                    throw new Exception("Profile picture not found for the given email.");
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log the exception or handle it as needed
+                Console.WriteLine($"Error fetching profile picture: {ex.Message}");
+                throw;
+            }
+        }
+
     }
     public class VisitItem : INotifyPropertyChanged
     {
