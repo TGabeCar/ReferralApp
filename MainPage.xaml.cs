@@ -3,12 +3,13 @@ using System.Collections.ObjectModel;
 using Microsoft.Maui.ApplicationModel.Communication;
 using System.ComponentModel;
 
-namespace ReferralApp108
+namespace ReferralApp110
 {
     public partial class MainPage : ContentPage
     {
         int count = 0;
         public ObservableCollection<VisitItem> VisitItems { get; set; }
+        public ObservableCollection<VisitItem> FavoriteItems { get; set; }
         public ObservableCollection<Award> Awards { get; set; }
 
 
@@ -30,13 +31,25 @@ namespace ReferralApp108
             //lblNoItems.IsVisible = true;
             VisitItems = new ObservableCollection<VisitItem>
             {
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 1" },
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 2" },
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 3" },
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 4" },
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 5" },
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 6" },
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Item 7" }
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Pizza Bros" },
+                new VisitItem { VisitImage = "calliope.png", VisitTitle = "Calliope" },
+                new VisitItem { VisitImage = "circlek.png", VisitTitle = "Circle K" },
+                new VisitItem { VisitImage = "tire.png", VisitTitle = "Tire Dealership" },
+                new VisitItem { VisitImage = "helicopter.png", VisitTitle = "Helicopter Tour" },
+                new VisitItem { VisitImage = "realestate.png", VisitTitle = "Real Estate Co" },
+                new VisitItem { VisitImage = "autodealership.png", VisitTitle = "Auto Dealership" }
+            };
+
+            //lblNoItemsFavorites.IsVisible = true;
+            FavoriteItems = new ObservableCollection<VisitItem>
+            {
+                new VisitItem { VisitImage = "helicopter.png", VisitTitle = "Helicopter Tour" },
+                new VisitItem { VisitImage = "realestate.png", VisitTitle = "Real Estate Co" },
+                new VisitItem { VisitImage = "autodealership.png", VisitTitle = "Auto Dealership" },
+                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Pizza Bros" },
+                new VisitItem { VisitImage = "calliope.png", VisitTitle = "Calliope" },
+                new VisitItem { VisitImage = "circlek.png", VisitTitle = "Circle K" },
+                new VisitItem { VisitImage = "tire.png", VisitTitle = "Tire Dealership" }
             };
         }
         private void PopulateAwards()
@@ -78,17 +91,15 @@ namespace ReferralApp108
         }
         private void OnStarTapped(object sender, EventArgs e)
         {
-            var image = sender as Image;
-            if (image != null)
+            if (sender is ImageButton imageButton)
             {
-                if (image.Source is FileImageSource source &&
-                    source.File == "staroutline_icon.png")
+                if (imageButton.Source.ToString().Contains("stardark_icon.png"))
                 {
-                    image.Source = "star_icon.png";
+                    imageButton.Source = "star_icon.png";
                 }
                 else
                 {
-                    image.Source = "staroutline_icon.png";
+                    imageButton.Source = "stardark_icon.png";
                 }
             }
         }
@@ -192,6 +203,7 @@ namespace ReferralApp108
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
+    
     public class Award
     {
         public string ImageSource { get; set; }

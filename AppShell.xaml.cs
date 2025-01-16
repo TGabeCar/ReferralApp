@@ -1,6 +1,6 @@
-﻿using ReferralApp108;
+﻿using ReferralApp110;
 
-namespace ReferralApp108
+namespace ReferralApp110
 {
     public partial class AppShell : Shell
     {

@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace ReferralApp108;
+namespace ReferralApp110;
 
 public partial class CompanyBrowser : ContentPage
 {
@@ -13,7 +13,8 @@ public partial class CompanyBrowser : ContentPage
     public CompanyBrowser()
     {
         InitializeComponent();
-        SetCurrentLocation("Chattanooga,TN"); // Set initial location
+
+        SetCurrentLocation(); // Set initial location
 
 
         CatalogItems = new ObservableCollection<CatalogItem>
@@ -140,8 +141,11 @@ public partial class CompanyBrowser : ContentPage
     {
     }
 
-    private void SetCurrentLocation(string location)
+    private async void SetCurrentLocation()
     {
+        // Get location
+        var locationService = new LocationService(Geolocation.Default, Geocoding.Default);
+        var location = await locationService.GetLocationAsync();
         CurrentLocationLabel.Text = $"{location}";
     }
 

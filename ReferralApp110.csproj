@@ -14,7 +14,7 @@
 		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
 
 		<OutputType>Exe</OutputType>
-		<RootNamespace>ReferralApp108</RootNamespace>
+		<RootNamespace>ReferralApp110</RootNamespace>
 		<UseMaui>true</UseMaui>
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -24,7 +24,7 @@
 		<ApplicationTitle>DPR</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.ReferralApp108</ApplicationId>
+		<ApplicationId>com.companyname.ReferralApp110</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -87,7 +87,6 @@
 	  <None Remove="Resources\Images\logout_icon.png" />
 	  <None Remove="Resources\Images\map_icon.png" />
 	  <None Remove="Resources\Images\Office-01-256.png" />
-	  <None Remove="Resources\Images\pizzabros.png" />
 	  <None Remove="Resources\Images\purple_arrow_icon.png" />
 	  <None Remove="Resources\Images\realestate.png" />
 	  <None Remove="Resources\Images\recipes_icon.png" />
@@ -108,6 +107,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="AppShellBusiness.xaml.cs">
+	    <DependentUpon>AppShellBusiness.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="AppShellBusiness.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="CompanyBrowser.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

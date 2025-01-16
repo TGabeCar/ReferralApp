@@ -1,4 +1,4 @@
-namespace ReferralApp108;
+namespace ReferralApp110;
 
 public partial class Settings : ContentPage
 {
@@ -27,6 +27,7 @@ public partial class Settings : ContentPage
     {
         // Clear login state
         Preferences.Set("IsLoggedIn", false);
+        Preferences.Clear("UserEmail");
 
         // Redirect to login page
         Application.Current.MainPage = new NavigationPage(new LoginPage());

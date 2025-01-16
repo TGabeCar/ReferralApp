@@ -1,7 +1,8 @@
 using System.Text.RegularExpressions;
 using System.Security.Cryptography;
+using Microsoft.Maui.Platform;
 
-namespace ReferralApp108;
+namespace ReferralApp110;
 
 public partial class Registration : ContentPage
 {
@@ -122,12 +123,17 @@ public partial class Registration : ContentPage
         {
 
             // Check if the user already exists in the database
-            string checkQuery = "SELECT COUNT(*) AS UserCount FROM Users WHERE Email = @Email OR PhoneNumber = @PhoneNumber";
+            string checkQuery = "SELECT COUNT(*) AS UserCount FROM Users WHERE Email = @Email";
             var checkParameters = new Dictionary<string, object>
             {
-                { "@Email", email },
-                { "@PhoneNumber", phone }
+                { "@Email", email }
             };
+
+            if (!string.IsNullOrWhiteSpace(phone))
+            {
+                checkQuery += " OR PhoneNumber = @PhoneNumber";
+                checkParameters.Add("@PhoneNumber", phone);
+            }
 
             var result = await SQLHelper.ExecuteQueryAsync(checkQuery, checkParameters);
 
@@ -137,6 +143,7 @@ public partial class Registration : ContentPage
                 await Application.Current.MainPage.DisplayAlert("Error", "A user with this email or phone number already exists.", "OK");
                 return false;
             }
+
 
             // Hash the password
             //string passwordHash = HashPassword(password);
@@ -155,11 +162,6 @@ public partial class Registration : ContentPage
 
             if (rowsAffected > 0)
             {
-                // Account creation successful
-                //await Application.Current.MainPage.DisplayAlert("Success", "Account created successfully.", "OK");
-                //var firebaseHelper = new FirebaseHelper();
-                //var idToken = await firebaseHelper.CreateUserAsync(email, password);
-                //await firebaseHelper.SendVerificationEmail(idToken);
                 return true;
             }
             else
@@ -177,34 +179,40 @@ public partial class Registration : ContentPage
         }
     }
 
-    //Hash the password using a salt and PBKDF2
-    //private string HashPassword(string password)
-    //{
-    //    using (var rng = new RNGCryptoServiceProvider())
-    //    using (var deriveBytes = new Rfc2898DeriveBytes(password, 16, 10000, HashAlgorithmName.SHA256))
-    //    {
-    //        byte[] salt = new byte[16];
-    //        rng.GetBytes(salt);
-
-    //        deriveBytes.Salt = salt;
-    //        byte[] hash = deriveBytes.GetBytes(32);
-
-    //        // Combine the salt and the hash into a single string
-    //        var hashBytes = new byte[48];
-    //        Buffer.BlockCopy(salt, 0, hashBytes, 0, 16);
-    //        Buffer.BlockCopy(hash, 0, hashBytes, 16, 32);
-
-    //        return Convert.ToBase64String(hashBytes);
-    //    }
-    //}
-
-
-    // Mock method to send email verification (replace with actual email API)
-    private async Task SendEmailVerification(string email)
+    private async void OnEntryFocused(object sender, FocusEventArgs e)
     {
-        // Logic to send email verification using an API (e.g., SendGrid, Firebase, etc.)
-        await Task.Delay(500);  // Simulating async email sending
+        if (sender is Entry entry)
+        {
+            // Give the UI time to update and keyboard to appear
+            await Task.Delay(300);
+
+            // Get the parent StackLayout of the Entry
+            var stackLayout = entry.Parent as StackLayout;
+            if (stackLayout != null)
+            {
+                // Calculate the position to scroll to
+                double y = stackLayout.Bounds.Y;
+
+                // Get all parent elements' Y positions
+                var parent = stackLayout.Parent;
+                while (parent != null && parent is not ScrollView)
+                {
+                    if (parent is View view)
+                    {
+                        y += view.Bounds.Y;
+                    }
+                    parent = parent.Parent;
+                }
+
+                // Add some padding to ensure the entry is visible above the keyboard
+                y -= 50;
+
+                // Scroll to the calculated position
+                await MainScrollView.ScrollToAsync(0, Math.Max(0, y), true);
+            }
+        }
     }
+
     private async void OnSignUpWithGoogleClicked(object sender, EventArgs e)
     {
 

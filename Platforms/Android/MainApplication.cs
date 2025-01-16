@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace ReferralApp108
+namespace ReferralApp110
 {
     [Application]
     public class MainApplication : MauiApplication

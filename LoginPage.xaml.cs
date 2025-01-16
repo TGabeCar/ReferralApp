@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using static Microsoft.Maui.ApplicationModel.Permissions;
 
-namespace ReferralApp108;
+namespace ReferralApp110;
 
     public partial class LoginPage : ContentPage
     {
@@ -52,7 +52,16 @@ namespace ReferralApp108;
                 Preferences.Set("IsLoggedIn", true);
                 Preferences.Set("UserEmail", email);
 
-                Application.Current.MainPage = new AppShell();
+                string userType = await SQLHelper.GetUserTypeByEmail(email);
+                if (userType == "Referrant")
+                {
+                    Application.Current.MainPage = new AppShellBusiness();
+                }
+                else
+                {
+                    Application.Current.MainPage = new AppShell();
+                }
+                //Application.Current.MainPage = new AppShell();
             }
             else
             {

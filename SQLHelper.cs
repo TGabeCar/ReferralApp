@@ -8,11 +8,13 @@ using Microsoft.Data.SqlClient;
 
 
 
-namespace ReferralApp108
+namespace ReferralApp110
 {
     public class SQLHelper
     {
-        private readonly static string _connectionString = "Server=DESKTOP-5SKG3TI\\MYSQL;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
+        //private readonly static string _connectionString = "Server=DESKTOP-5SKG3TI\\MYSQL;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
+        private readonly static string _connectionString = "Server=216.8.54.9,1433;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
+
 
         public SQLHelper()
         {
@@ -112,6 +114,26 @@ namespace ReferralApp108
             }
 
             return result;
+        }
+
+        //Specific methods using the above. (Only SQL calls which are called multiple times from different classes)
+        public static async Task<string> GetUserTypeByEmail(string email)
+        {
+            string query = "SELECT UserType FROM Users WHERE Email = @Email";
+            var parameters = new Dictionary<string, object>
+                {
+                    { "@Email", email }
+                };
+
+            List<Dictionary<string, object>> result = await ExecuteQueryAsync(query, parameters);
+
+            // Check if the result has rows and extract UserType
+            if (result.Count > 0 && result[0].ContainsKey("UserType"))
+            {
+                return result[0]["UserType"]?.ToString() ?? string.Empty;
+            }
+
+            throw new Exception("UserType not found for the given email.");
         }
     }
 }

@@ -1,6 +1,6 @@
 using Microsoft.Maui.ApplicationModel.Communication;
 
-namespace ReferralApp108;
+namespace ReferralApp110;
 
 public partial class ForgotPassword : ContentPage
 {

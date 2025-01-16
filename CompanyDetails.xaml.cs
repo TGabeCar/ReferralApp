@@ -1,7 +1,7 @@
 //using Microsoft.UI.Xaml.Controls.Primitives;
 using System.Collections.ObjectModel;
 using System.Text.Json;
-namespace ReferralApp108;
+namespace ReferralApp110;
 [QueryProperty(nameof(SelectedItemJson), "selectedItem")]
 public partial class CompanyDetails : ContentPage
 {
