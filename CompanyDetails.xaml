@@ -1,79 +1,126 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp111.CompanyDetails"
-             Title="CompanyDetails">
+             x:Class="ReferralApp115.CompanyDetails"
+             Title="CompanyDetails"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White">
     <ScrollView>
-        <StackLayout Padding="20" Spacing="20">
+        <StackLayout Padding="10" Spacing="10">
+            <!-- Main Content Card -->
+            <Frame BackgroundColor="White" 
+                   CornerRadius="10" 
+                   HasShadow="True" 
+                   Padding="15">
+                <StackLayout Spacing="15">
+                    <!-- Image of the item -->
+                    <Image x:Name="itemImage"
+                           Source="{Binding ImageSource}"
+                           Aspect="AspectFill"
+                           HeightRequest="200"
+                           WidthRequest="200"
+                           HorizontalOptions="Center" />
 
-            <!-- Image of the item -->
-            <Image x:Name="itemImage"
-               Source="{Binding ImageSource}"
-               Aspect="AspectFill"
-               HeightRequest="200"
-               WidthRequest="200"
-               HorizontalOptions="Center" />
+                    <!-- Title of the item -->
+                    <Label x:Name="itemTitle"
+                           Text="{Binding Title}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           HorizontalOptions="Center" />
 
-            <!-- Title of the item -->
-            <Label x:Name="itemTitle"
-               Text="{Binding Title}"
-               FontSize="24"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
+                    <!-- Description of the item -->
+                    <Label x:Name="itemDescription"
+                           Text="{Binding Description}"
+                           FontSize="16"
+                           TextColor="#666666"
+                           HorizontalOptions="Center"
+                           VerticalOptions="StartAndExpand" />
+                </StackLayout>
+            </Frame>
 
-            <!-- Description of the item -->
-            <Label x:Name="itemDescription"
-               Text="{Binding Description}"
-               FontSize="18"
-               HorizontalOptions="Center"
-               VerticalOptions="StartAndExpand"
-               Margin="0,10,0,10" />
+            <!-- Referral Deals Section -->
+            <CollectionView x:Name="section1CollectionView"
+                            ItemsSource="{Binding Section1Items}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#f9f9f9" 
+                               CornerRadius="8" 
+                               HasShadow="False"
+                               Margin="0,0,0,8"
+                               Padding="12">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnButtonClicked" />
+                            </Frame.GestureRecognizers>
+                            <Grid RowDefinitions="Auto, Auto, Auto" 
+                                  ColumnDefinitions="*, Auto"
+                                  RowSpacing="20"
+                                  ColumnSpacing="10">
 
-            <Label Grid.Row="2"
-               Text="Available Referral Deals"
-               FontSize="18"
-               FontAttributes="Bold"
-               TextColor="Black"
-               Margin="0,25,0,5" />
+                                <!-- Title -->
+                                <Label Grid.Row="0" 
+                                       Grid.Column="0" 
+                                       Text="{Binding Title}" 
+                                       FontSize="14" 
+                                       TextColor="#333333"
+                                       LineBreakMode="WordWrap"
+                                       VerticalOptions="Start"
+                                       HorizontalOptions="Fill"/>
 
-                    <!-- Section 1 -->
-                <Frame Grid.Row="3"
-               BackgroundColor="#b0a2e0"
-               CornerRadius="10"
-               Padding="10"
-               Margin="0,0,0,10">
-                    <CollectionView x:Name="section1CollectionView"
-                            ItemsLayout="VerticalGrid"
-                            SelectionMode="None"
-                            Margin="0">
-                        <!-- Item Template for Section 1 -->
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
-                                <Frame BackgroundColor="White" CornerRadius="5" Padding="10" Margin="0,0,0,5">
-                                    <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto, *">
-                                        <!-- Row 0: Title and Dollar Amount -->
-                                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="16" TextColor="Black" Margin="0,0,0,5"/>
-                                        <Label Grid.Row="0" Grid.Column="2" Text="{Binding DollarAmount}" FontSize="12" TextColor="Green" HorizontalOptions="End" Margin="0,0,10,0"/>
+                                <!-- Dollar Amount -->
+                                <Label Grid.Row="0" 
+                                       Grid.Column="1" 
+                                       Text="{Binding DollarAmount}" 
+                                       FontSize="14" 
+                                       TextColor="#532cd4" 
+                                       FontAttributes="Bold"
+                                       LineBreakMode="WordWrap"
+                                       VerticalOptions="Start"
+                                       HorizontalOptions="End"
+                                       HorizontalTextAlignment="End"
+                                       MinimumWidthRequest="50"
+                                       MaximumWidthRequest="150"/>
 
-                                        <!-- Row 1: ImageButton in the middle-right -->
-                                        <ImageButton Grid.Row="1" Grid.Column="2" Source="purple_arrow_icon.png" BackgroundColor="Transparent" WidthRequest="24" HeightRequest="24" Clicked="OnButtonClicked" HorizontalOptions="End" VerticalOptions="Center" Margin="0,10,10,0"/>
+                                <!-- Subtitle -->
+                                <Label Grid.Row="2" 
+                                       Grid.Column="0" 
+                                       Text="{Binding Subtitle}" 
+                                       FontSize="14" 
+                                       TextColor="Green"
+                                       LineBreakMode="WordWrap"
+                                       VerticalOptions="Start"
+                                       HorizontalOptions="Fill"/>
 
-                                        <!-- Row 2: Subtitle and Expiration Date -->
-                                        <Label Grid.Row="2" Grid.Column="0" Text="{Binding Subtitle}" FontSize="12" TextColor="#666666" Margin="0,5,0,0"/>
-                                        <Label Grid.Row="2" Grid.Column="2" Text="{Binding ExpirationDate}" FontSize="12" TextColor="Gray" HorizontalOptions="End" Margin="0,5,10,0"/>
-                                    </Grid>
-                                </Frame>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </Frame>        
+                                <!-- Expiration -->
+                                <Label Grid.Row="2" 
+                                       Grid.Column="1" 
+                                       Text="{Binding ExpirationDate}" 
+                                       FontSize="14" 
+                                       TextColor="#666666" 
+                                       LineBreakMode="WordWrap"
+                                       VerticalOptions="Start"
+                                       HorizontalOptions="End"
+                                       HorizontalTextAlignment="End"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
-            <!-- Buttons at the bottom -->
-            <StackLayout Orientation="Horizontal" HorizontalOptions="CenterAndExpand" Spacing="20">
-                <Button Text="Create Referral" />
-                <Button Text="Cancel" Clicked="OnCancelButtonClicked" />
+            <!-- Bottom Buttons -->
+            <StackLayout Orientation="Horizontal" 
+                        HorizontalOptions="Center" 
+                        Spacing="15"
+                        Margin="0,5,0,20">
+                <Button Text="Cancel" 
+                        BackgroundColor="White"
+                        TextColor="#532cd4"
+                        BorderColor="#532cd4"
+                        BorderWidth="1"
+                        CornerRadius="20"
+                        Padding="20,10"
+                        Clicked="OnCancelButtonClicked" />
             </StackLayout>
-
         </StackLayout>
     </ScrollView>
 </ContentPage>

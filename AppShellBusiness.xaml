@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="ReferralApp111.AppShellBusiness"
+    x:Class="ReferralApp115.AppShellBusiness"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ReferralApp111"
+    xmlns:local="clr-namespace:ReferralApp115"
     Shell.FlyoutBehavior="Disabled"
-    Title="ReferralApp111"
+    Title="ReferralApp115"
     Shell.TabBarBackgroundColor="#522cd4" 
     Shell.TabBarForegroundColor="White"
     Shell.TabBarTitleColor="White"

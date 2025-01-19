@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using Microsoft.Maui.ApplicationModel.Communication;
 using System.ComponentModel;
 
-namespace ReferralApp111
+namespace ReferralApp115
 {
     public partial class MainPage : ContentPage
     {
@@ -36,8 +36,7 @@ namespace ReferralApp111
                 new VisitItem { VisitImage = "circlek.png", VisitTitle = "Circle K" },
                 new VisitItem { VisitImage = "tire.png", VisitTitle = "Tire Dealership" },
                 new VisitItem { VisitImage = "helicopter.png", VisitTitle = "Helicopter Tour" },
-                new VisitItem { VisitImage = "realestate.png", VisitTitle = "Real Estate Co" },
-                new VisitItem { VisitImage = "autodealership.png", VisitTitle = "Auto Dealership" }
+                new VisitItem { VisitImage = "realestate.png", VisitTitle = "Real Estate Co" }
             };
 
             //lblNoItemsFavorites.IsVisible = true;
@@ -45,7 +44,6 @@ namespace ReferralApp111
             {
                 new VisitItem { VisitImage = "helicopter.png", VisitTitle = "Helicopter Tour" },
                 new VisitItem { VisitImage = "realestate.png", VisitTitle = "Real Estate Co" },
-                new VisitItem { VisitImage = "autodealership.png", VisitTitle = "Auto Dealership" },
                 new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Pizza Bros" },
                 new VisitItem { VisitImage = "calliope.png", VisitTitle = "Calliope" },
                 new VisitItem { VisitImage = "circlek.png", VisitTitle = "Circle K" },

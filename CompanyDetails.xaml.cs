@@ -1,36 +1,48 @@
 //using Microsoft.UI.Xaml.Controls.Primitives;
 using System.Collections.ObjectModel;
 using System.Text.Json;
-namespace ReferralApp111;
+namespace ReferralApp115;
 [QueryProperty(nameof(SelectedItemJson), "selectedItem")]
 public partial class CompanyDetails : ContentPage
 {
+    private string _selectedItemJson;
+    public string SelectedItemJson
+    {
+        get => _selectedItemJson;
+        set
+        {
+            _selectedItemJson = value;
+            if (!string.IsNullOrEmpty(_selectedItemJson))
+            {
+                try
+                {
+                    var dto = JsonSerializer.Deserialize<CatalogItemDto>(_selectedItemJson);
+                    var selectedItem = dto.ToCatalogItem();
+                    BindingContext = selectedItem;
+                    Section1Items = selectedItem.ReferralDeals;
+                    section1CollectionView.ItemsSource = Section1Items;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error deserializing item: {ex.Message}");
+                    // Handle error appropriately
+                }
+            }
+        }
+    }
+
     public ObservableCollection<ReferenceItem> Section1Items { get; set; }
-    public string SelectedItemJson { get; set; }
+
     public CompanyDetails()
     {
         InitializeComponent();
     }
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-        if (!string.IsNullOrEmpty(SelectedItemJson))
-        {
-            var selectedItem = JsonSerializer.Deserialize<CatalogItem>(SelectedItemJson);
-            // Bind the selected item to the page context
-            BindingContext = selectedItem;
-            // Use the referral deals from the selected item
-            Section1Items = selectedItem.ReferralDeals;
-            // Bind the collections to the CollectionViews
-            section1CollectionView.ItemsSource = Section1Items;
-        }
-    }
     private async void OnButtonClicked(object sender, EventArgs e)
     {
-        // Get the button that was clicked
-        var button = sender as ImageButton;
-        // Find the context (the item) of the button
-        var item = button?.BindingContext as ReferenceItem;
+        // Get the frame that was tapped
+        var frame = sender as Frame;
+        // Find the context (the item) of the frame
+        var item = frame?.BindingContext as ReferenceItem;
         if (item != null)
         {
             // Get the company title from the page's BindingContext

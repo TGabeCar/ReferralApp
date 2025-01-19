@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace ReferralApp111
+namespace ReferralApp115
 {
     public static class MauiProgram
     {

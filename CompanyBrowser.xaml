@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp111.CompanyBrowser"
+             x:Class="ReferralApp115.CompanyBrowser"
              Title="Business Browser"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
@@ -32,7 +32,7 @@
                 </HorizontalStackLayout>
 
                 <!-- Change Button -->
-                <Button Grid.Column="2"
+                <!--<Button Grid.Column="2"
                         Text="Change"
                         Clicked="OnChangeLocationClicked"
                         BackgroundColor="#532cd4"
@@ -42,7 +42,7 @@
                         HeightRequest="36"
                         Padding="20,0"
                         VerticalOptions="Center"
-                        HorizontalOptions="End" />
+                        HorizontalOptions="End" />-->
             </Grid>
         </Frame>
 

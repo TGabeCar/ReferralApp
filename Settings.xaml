@@ -1,93 +1,183 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp111.Settings"
+             x:Class="ReferralApp115.Settings"
              Title="Settings"
              Shell.BackgroundColor="#532cd4"
-             Shell.TitleColor="White">
+             Shell.TitleColor="White"
+             BackgroundColor="White">
     <ContentPage.Resources>
         <Style TargetType="Switch">
             <Setter Property="OnColor" Value="#b0a2e0" />
             <Setter Property="ThumbColor" Value="#532cd4" />
-            <Setter Property="VisualStateManager.VisualStateGroups">
-                <VisualStateGroupList>
-                    <VisualStateGroup>
-                        <VisualState x:Name="On">
-                            <VisualState.Setters>
-                                <Setter Property="ThumbColor" Value="#532cd4"/>
-                            </VisualState.Setters>
-                        </VisualState>
-                        <VisualState x:Name="Off">
-                            <VisualState.Setters>
-                                <Setter Property="ThumbColor" Value="LightGray" />
-                            </VisualState.Setters>
-                        </VisualState>
-                    </VisualStateGroup>
-                </VisualStateGroupList>
-            </Setter>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#1a1a1a" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="15" />
+            <Setter Property="Margin" Value="0,0,0,15" />
+            <Setter Property="HasShadow" Value="True" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#532cd4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="0,5,0,5" />
+            <Setter Property="HeightRequest" Value="45" />
         </Style>
     </ContentPage.Resources>
-    <ScrollView>
-        <StackLayout Spacing="10" Padding="20">
 
-            <!-- Header Section -->
-            <Label x:Name="lblName" Text="" FontAttributes="Bold" FontSize="24" />
-            <Label x:Name="lblEmail" Text="" FontAttributes="Italic" />
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="0">
+            <!-- Profile Section -->
+            <StackLayout Margin="0,20,0,30" Spacing="10" HorizontalOptions="Center">
+                <Frame HeightRequest="120" 
+                       WidthRequest="120" 
+                       CornerRadius="60" 
+                       Padding="0" 
+                       IsClippedToBounds="True"
+                       Margin="0,0,0,5">
+                    <Image Source="dotnet_bot.png"
+                           Aspect="AspectFill"/>
+                </Frame>
+
+                <!-- Smaller Edit Button -->
+                <Button Text="Edit Profile Picture"
+                        BackgroundColor="#FFFFFF"
+                        TextColor="#532cd4"
+                        BorderColor="#532cd4"
+                        BorderWidth="1"
+                        CornerRadius="15"
+                        FontSize="12"
+                        Padding="2"
+                        HeightRequest="25"
+                        WidthRequest="125"
+                        Clicked="OnEditProfileClicked"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Start"/>
+                <Label Text="" 
+                       x:Name="lblName"
+                       FontAttributes="Bold" 
+                       FontSize="20"
+                       HorizontalOptions="Center"/>
+                <Label Text="" 
+                       x:Name="lblEmail"
+                       TextColor="#666666" 
+                       FontSize="14"
+                       HorizontalOptions="Center"/>
+            </StackLayout>
+
+
 
             <!-- Bio Section -->
-            <Label Text="Bio" FontAttributes="Bold" />
-            <Entry Placeholder="Add a few words about yourself" />
+            <Frame>
+                <StackLayout Spacing="10">
+                    <Label Text="Bio" 
+                           FontAttributes="Bold"/>
+                    <Entry Placeholder="Add a few words about yourself" 
+                           PlaceholderColor="#999999"
+                           BackgroundColor="Transparent"/>
+                </StackLayout>
+            </Frame>
 
             <!-- Language Section -->
-            <Label Text="Language" FontAttributes="Bold" />
-            <Picker>
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>English</x:String>
-                        <x:String>Spanish</x:String>
-                        <x:String>French</x:String>
-                        <!-- Add more languages as needed -->
-                    </x:Array>
-                </Picker.ItemsSource>
-                <Picker.SelectedIndex>0</Picker.SelectedIndex>
-            </Picker>
+            <Frame>
+                <Grid ColumnDefinitions="*,Auto" 
+                      RowDefinitions="Auto">
+                    <Label Text="English" 
+                           VerticalOptions="Center"/>
+                    <Image Source="arrow_icon.png" 
+                           Grid.Column="1" 
+                           HeightRequest="20" 
+                           WidthRequest="20"
+                           HorizontalOptions="End"/>
+                </Grid>
+            </Frame>
 
             <!-- Chat Notifications Section -->
-            <Label Text="General" FontAttributes="Bold" />
-            <StackLayout Spacing="5">
-                <StackLayout Orientation="Horizontal">
-                    <Switch IsToggled="True"/>
-                    <Label Text="Low Data Mode" VerticalOptions="Center" />
-                </StackLayout>
-                <StackLayout Orientation="Horizontal">
-                    <Switch IsToggled="True"/>
-                    <Label Text="Dark Mode" VerticalOptions="Center" />
-                </StackLayout>
-                <StackLayout Orientation="Horizontal">
-                    <Switch IsToggled="True"/>
-                    <Label Text="Anonymous Mode" VerticalOptions="Center" />
-                </StackLayout>
-            </StackLayout>
+            <Frame>
+                <StackLayout Spacing="15">
+                    <Label Text="Chat Notifications" 
+                           FontAttributes="Bold"/>
+                    <Grid RowSpacing="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
 
-            <!-- Sounds and Vibrate Section -->
-            <Label Text="Notifications" FontAttributes="Bold" />
-            <StackLayout Spacing="5">
-                <StackLayout Orientation="Horizontal">
-                    <Switch IsToggled="True"/>
-                    <Label Text="Sounds" VerticalOptions="Center" />
+                        <Label Text="Private Chat" 
+                               Grid.Row="0" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="0" 
+                                Grid.Column="1"/>
+
+                        <Label Text="Group Chat" 
+                               Grid.Row="1" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="1" 
+                                Grid.Column="1"/>
+                    </Grid>
                 </StackLayout>
-                <StackLayout Orientation="Horizontal">
-                    <Switch IsToggled="True"/>
-                    <Label Text="Vibrate" VerticalOptions="Center" />
+            </Frame>
+
+            <!-- Calls Section -->
+            <Frame>
+                <StackLayout Spacing="15">
+                    <Label Text="Calls" 
+                           FontAttributes="Bold"/>
+                    <Grid RowSpacing="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Sounds" 
+                               Grid.Row="0" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="0" 
+                                Grid.Column="1"/>
+
+                        <Label Text="Vibrate" 
+                               Grid.Row="1" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="1" 
+                                Grid.Column="1"/>
+
+                        <Label Text="Blacklist" 
+                               Grid.Row="2" 
+                               VerticalOptions="Center"/>
+                        <Image Source="arrow_icon.png" 
+                               Grid.Row="2"
+                               Grid.Column="1" 
+                               HeightRequest="20" 
+                               WidthRequest="20"/>
+                    </Grid>
                 </StackLayout>
-            </StackLayout>
+            </Frame>
 
-            <Button Text="Restore Defaults" Clicked="OnDefaultClicked" />
-
-            <Button Text="Edit Profile" Clicked="OnEditProfileClicked" />
-
-            <Button Text="Log Out" Clicked="OnLogOutClicked" />
-
+            <!-- Action Buttons -->
+            <Frame>
+                <StackLayout Spacing="10">
+                    <Button Text="Restore Default Settings"
+                            Clicked="OnDefaultClicked"/>
+                    <Button Text="Log Out"
+                            BackgroundColor="#ff4444"
+                            Clicked="OnLogOutClicked"/>
+                </StackLayout>
+            </Frame>
         </StackLayout>
     </ScrollView>
 </ContentPage>

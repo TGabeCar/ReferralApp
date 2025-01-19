@@ -6,7 +6,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace ReferralApp111;
+namespace ReferralApp115;
 
 public partial class CompanyBrowser : ContentPage
 {
@@ -53,23 +53,62 @@ public partial class CompanyBrowser : ContentPage
 
     private async Task LoadBasicCatalogDataAsync()
     {
-        string query = "SELECT TOP 25 FullName, Description FROM Users WHERE UserType = 'Referrant'";
-        var queryResult = await SQLHelper.ExecuteQueryAsync(query);
+        // Modified query to include UserID for joining with Deals table
+        string usersQuery = "SELECT TOP 25 UserID, FullName, Description FROM Users WHERE UserType = 'Referrant'";
+        var usersResult = await SQLHelper.ExecuteQueryAsync(usersQuery);
 
-        foreach (var row in queryResult)
+        foreach (var userRow in usersResult)
         {
+            // Get the UserID to match with CompanyID in Deals
+            int userId = Convert.ToInt32(userRow["UserID"]);
+
+            // Query the Deals table for this company
+            string dealsQuery = "SELECT DealID, DealDescription, ReferrerPayment, ReferreeDeal, ExpirationDate FROM Deals WHERE CompanyID = @CompanyID";
+            var parameters = new Dictionary<string, object>
+        {
+            { "@CompanyID", userId }
+        };
+            var dealsResult = await SQLHelper.ExecuteQueryAsync(dealsQuery, parameters);
+
+            // Create ReferralDeals collection
+            var referralDeals = new ObservableCollection<ReferenceItem>();
+
+            // Populate deals for this company
+            foreach (var dealRow in dealsResult)
+            {
+                var referenceItem = new ReferenceItem
+                {
+                    Title = dealRow["DealDescription"]?.ToString() ?? string.Empty,
+                    Subtitle = $"${dealRow["ReferrerPayment"]?.ToString() ?? "0"} payment",
+                    DollarAmount = $"{dealRow["ReferreeDeal"]?.ToString() ?? "0"}",
+                    ExpirationDate = dealRow["ExpirationDate"] != DBNull.Value
+                        ? $"Expires {((DateTime)dealRow["ExpirationDate"]).ToString("MMM dd, yyyy")}"
+                        : "No expiration date"
+                };
+                referralDeals.Add(referenceItem);
+            }
+
+            // If no deals were found, add a default deal (optional - remove if not needed)
+            if (referralDeals.Count == 0)
+            {
+                referralDeals.Add(new ReferenceItem
+                {
+                    Title = "Default Offer",
+                    Subtitle = "$2.00 payment",
+                    DollarAmount = "$5.00 off",
+                    ExpirationDate = "Expires after 30 days"
+                });
+            }
+
             var catalogItem = new CatalogItem
             {
-                Title = row["FullName"]?.ToString() ?? string.Empty,
-                Description = row["Description"]?.ToString() ?? string.Empty,
+                Title = userRow["FullName"]?.ToString() ?? string.Empty,
+                Description = userRow["Description"]?.ToString() ?? string.Empty,
                 Miles = "Loading...",
                 Hours = "8am-10pm",
                 IsOpen = true,
-                ImageSource = "default_placeholder_image", // Set a placeholder image
-                ReferralDeals = new ObservableCollection<ReferenceItem> {
-                    new ReferenceItem { Title = "Generic Referral", Subtitle = "$2.50 payment", DollarAmount = "$4.50 off", ExpirationDate = "Expires after 15 days" },
-                    new ReferenceItem { Title = "Generic Promo", Subtitle = "$3.75 payment", DollarAmount = "$6.00 off", ExpirationDate = "Expires after 7 days" }
-                }
+                ImageSource = "default_placeholder_image",
+                ReferralDeals = referralDeals
             };
 
             CatalogItems.Add(catalogItem);
@@ -218,7 +257,8 @@ public partial class CompanyBrowser : ContentPage
 
         if (selectedItem != null)
         {
-            var selectedItemJson = System.Text.Json.JsonSerializer.Serialize(selectedItem);
+            var dto = await CatalogItemDto.FromCatalogItem(selectedItem);
+            var selectedItemJson = System.Text.Json.JsonSerializer.Serialize(dto);
             await Shell.Current.GoToAsync($"CompanyDetailsPage?selectedItem={Uri.EscapeDataString(selectedItemJson)}");
         }
     }
@@ -351,5 +391,85 @@ public class BooleanToColorConverter : IValueConverter
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         throw new NotImplementedException();
+    }
+}
+// Add this new DTO class
+public class CatalogItemDto
+{
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public string Miles { get; set; }
+    public string Hours { get; set; }
+    public bool IsOpen { get; set; }
+    public ObservableCollection<ReferenceItem> ReferralDeals { get; set; }
+    public string ImageData { get; set; } // Store image as base64 string
+
+    // Constructor to create DTO from CatalogItem
+    public static async Task<CatalogItemDto> FromCatalogItem(CatalogItem item)
+    {
+        string imageData = null;
+        if (item.ImageSource is StreamImageSource streamImageSource)
+        {
+            try
+            {
+                using var stream = await streamImageSource.Stream(CancellationToken.None);
+                if (stream != null)
+                {
+                    using var memoryStream = new MemoryStream();
+                    await stream.CopyToAsync(memoryStream);
+                    imageData = Convert.ToBase64String(memoryStream.ToArray());
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error converting image to base64: {ex.Message}");
+            }
+        }
+
+        return new CatalogItemDto
+        {
+            Title = item.Title,
+            Description = item.Description,
+            Miles = item.Miles,
+            Hours = item.Hours,
+            IsOpen = item.IsOpen,
+            ReferralDeals = item.ReferralDeals,
+            ImageData = imageData
+        };
+    }
+
+    // Method to convert back to CatalogItem
+    public CatalogItem ToCatalogItem()
+    {
+        var catalogItem = new CatalogItem
+        {
+            Title = Title,
+            Description = Description,
+            Miles = Miles,
+            Hours = Hours,
+            IsOpen = IsOpen,
+            ReferralDeals = ReferralDeals
+        };
+
+        // Convert base64 string back to ImageSource
+        if (!string.IsNullOrEmpty(ImageData))
+        {
+            try
+            {
+                byte[] imageBytes = Convert.FromBase64String(ImageData);
+                catalogItem.ImageSource = ImageSource.FromStream(() => new MemoryStream(imageBytes));
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error converting base64 to image: {ex.Message}");
+                catalogItem.ImageSource = "default_placeholder_image";
+            }
+        }
+        else
+        {
+            catalogItem.ImageSource = "default_placeholder_image";
+        }
+
+        return catalogItem;
     }
 }
