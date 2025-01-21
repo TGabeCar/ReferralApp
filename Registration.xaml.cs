@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using System.Security.Cryptography;
 using Microsoft.Maui.Platform;
 
-namespace ReferralApp115;
+namespace ReferralApp117;
 
 public partial class Registration : ContentPage
 {

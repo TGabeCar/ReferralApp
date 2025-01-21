@@ -2,7 +2,7 @@ using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 using System;
 
-namespace ReferralApp115
+namespace ReferralApp117
 {
     internal class Program : MauiApplication
     {

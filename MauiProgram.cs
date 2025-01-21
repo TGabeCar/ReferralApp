@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using Microsoft.Maui.Devices.Sensors;
 
-namespace ReferralApp115
+namespace ReferralApp117
 {
     public static class MauiProgram
     {
@@ -15,10 +16,27 @@ namespace ReferralApp115
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-#if DEBUG
-    		builder.Logging.AddDebug();
-#endif
+            // Register services
+            builder.Services.AddSingleton<IGeolocation>(Geolocation.Default);
+            builder.Services.AddSingleton<IGeocoding>(Geocoding.Default);
+            builder.Services.AddSingleton<LocationService>();
+            builder.Services.AddSingleton<ICompanyService, CompanyService>();
 
+            // Register pages
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<CompanyBrowser>();
+            builder.Services.AddTransient<CompanyDetails>();
+            builder.Services.AddTransient<ReferencesPage>();
+            builder.Services.AddTransient<Payment>();
+            builder.Services.AddTransient<Settings>();
+            builder.Services.AddTransient<ReferralCode>();
+            builder.Services.AddTransient<Registration>();
+            builder.Services.AddTransient<ForgotPassword>();
+            builder.Services.AddTransient<LoginPage>();
+
+#if DEBUG
+            builder.Logging.AddDebug();
+#endif
             return builder.Build();
         }
     }

@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using Microsoft.Maui.ApplicationModel.Communication;
 using System.ComponentModel;
 
-namespace ReferralApp115
+namespace ReferralApp117
 {
     public partial class MainPage : ContentPage
     {
@@ -11,11 +11,13 @@ namespace ReferralApp115
         public ObservableCollection<VisitItem> VisitItems { get; set; }
         public ObservableCollection<VisitItem> FavoriteItems { get; set; }
         public ObservableCollection<Award> Awards { get; set; }
+        private readonly LocationService _locationService;
 
-
-        public MainPage()
+        public MainPage(LocationService locationService)
         {
             InitializeComponent();
+
+            _locationService = locationService;
 
             PopulateUserCard();
 
@@ -86,8 +88,7 @@ namespace ReferralApp115
             //// Set the profile picture
             //imgProfile.Source = "profile_icon.jpg";
             // Get location
-            var locationService = new LocationService(Geolocation.Default, Geocoding.Default);
-            var location = await locationService.GetLocationAsync();
+            var location = await _locationService.GetLocationAsync();
             lblAdditionalInfo2.Text = $"Location: {location}";
         }
         private async void OnButtonClicked(object sender, EventArgs e)

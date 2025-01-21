@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace ReferralApp115
+namespace ReferralApp117
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

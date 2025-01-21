@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp115.CompanyBrowser"
+             x:Class="ReferralApp117.CompanyBrowser"
              Title="Business Browser"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
@@ -31,23 +31,11 @@
                            TextColor="#1a1a1a" />
                 </HorizontalStackLayout>
 
-                <!-- Change Button -->
-                <!--<Button Grid.Column="2"
-                        Text="Change"
-                        Clicked="OnChangeLocationClicked"
-                        BackgroundColor="#532cd4"
-                        TextColor="White"
-                        FontAttributes="Bold"
-                        CornerRadius="20"
-                        HeightRequest="36"
-                        Padding="20,0"
-                        VerticalOptions="Center"
-                        HorizontalOptions="End" />-->
             </Grid>
         </Frame>
 
         <!-- Scrollable Content -->
-        <ScrollView Grid.Row="1">
+        <ScrollView Grid.Row="1" x:Name="MainContent" IsVisible="False">
             <VerticalStackLayout Padding="10,0,10,10" Spacing="10">
                 <!-- Search and Filter Section -->
                 <Grid ColumnDefinitions="*, Auto">
@@ -152,17 +140,18 @@
                                                    x:Name="StatusLabel" 
                                                    FontSize="12"
                                                    Margin="20,0,0,0"
-                                                   HorizontalOptions="End">
+                                                   IsVisible="{Binding HasHours}"
+                                                   HorizontalOptions="End">         
                                                 <Label.Triggers>
                                                     <DataTrigger TargetType="Label" 
-                                                                Binding="{Binding IsOpen}" 
-                                                                Value="True">
+                                                                 Binding="{Binding IsOpen}" 
+                                                                 Value="True">       
                                                         <Setter Property="Text" Value="Open" />
                                                         <Setter Property="TextColor" Value="Green" />
                                                     </DataTrigger>
                                                     <DataTrigger TargetType="Label" 
-                                                                Binding="{Binding IsOpen}" 
-                                                                Value="False">
+                                                                 Binding="{Binding IsOpen}" 
+                                                                 Value="False">              
                                                         <Setter Property="Text" Value="Closed" />
                                                         <Setter Property="TextColor" Value="Red" />
                                                     </DataTrigger>
@@ -177,5 +166,23 @@
                 </Frame>
             </VerticalStackLayout>
         </ScrollView>
+        <!-- Loading Overlay -->
+        <Grid Grid.RowSpan="2" 
+              x:Name="LoadingOverlay" 
+              BackgroundColor="White" 
+              IsVisible="True">
+            <VerticalStackLayout HorizontalOptions="Center" 
+                               VerticalOptions="Center" 
+                               Spacing="20">
+                <ActivityIndicator IsRunning="True" 
+                                 Color="#532cd4" 
+                                 HeightRequest="50" 
+                                 WidthRequest="50"/>
+                <Label Text="Loading businesses..." 
+                       TextColor="White" 
+                       FontSize="16" 
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Grid>
     </Grid>
 </ContentPage>
