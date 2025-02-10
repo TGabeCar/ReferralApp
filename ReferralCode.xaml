@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp117.ReferralCode"
+             x:Class="ReferralApp123.ReferralCode"
              Title="ReferralCode">
-
     <Grid Padding="20">
-        <!-- Define rows -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -20,6 +19,7 @@
             <StackLayout>
                 <Label Text="{Binding BusinessName}" FontSize="24" FontAttributes="Bold" TextColor="White"/>
                 <Label Text="{Binding BusinessAddress}" FontSize="16" TextColor="White"/>
+                <Label Text="{Binding Status}" FontSize="16" TextColor="White" Margin="0,5,0,0"/>
             </StackLayout>
         </Frame>
 
@@ -64,5 +64,4 @@
                    VerticalOptions="End"/>
         </Grid>
     </Grid>
-
 </ContentPage>

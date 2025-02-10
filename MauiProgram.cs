@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Devices.Sensors;
 
-namespace ReferralApp117
+namespace ReferralApp123
 {
     public static class MauiProgram
     {
@@ -20,7 +20,9 @@ namespace ReferralApp117
             builder.Services.AddSingleton<IGeolocation>(Geolocation.Default);
             builder.Services.AddSingleton<IGeocoding>(Geocoding.Default);
             builder.Services.AddSingleton<LocationService>();
-            builder.Services.AddSingleton<ICompanyService, CompanyService>();
+            //builder.Services.AddSingleton<ICompanyService, CompanyService>();
+            builder.Services.AddSingleton<CompanyService>();
+
 
             // Register pages
             builder.Services.AddTransient<MainPage>();
@@ -33,6 +35,7 @@ namespace ReferralApp117
             builder.Services.AddTransient<Registration>();
             builder.Services.AddTransient<ForgotPassword>();
             builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<RedeemCode>();
 
 #if DEBUG
             builder.Logging.AddDebug();

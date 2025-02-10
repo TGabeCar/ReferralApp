@@ -8,12 +8,12 @@ using Microsoft.Data.SqlClient;
 
 
 
-namespace ReferralApp117
+namespace ReferralApp123
 {
     public class SQLHelper
     {
         //private readonly static string _connectionString = "Server=DESKTOP-5SKG3TI\\MYSQL;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
-        private readonly static string _connectionString = "Server=216.8.54.9,1433;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
+        private readonly static string _connectionString = "Server=216.8.54.9,1433;Database=Referrals;User Id=GabeAdmin;Password=Qscwdv55;TrustServerCertificate=True;";
 
 
         public SQLHelper()
@@ -135,6 +135,72 @@ namespace ReferralApp117
 
             throw new Exception("UserType not found for the given email.");
         }
+        public static async Task AddFavoriteAsync(int userId, int companyId)
+        {
+            string query = @"IF NOT EXISTS (SELECT 1 FROM UserFavorites WHERE UserID = @UserID AND CompanyID = @CompanyID)
+                        INSERT INTO UserFavorites (UserID, CompanyID) VALUES (@UserID, @CompanyID)";
+
+            var parameters = new Dictionary<string, object>
+        {
+            { "@UserID", userId },
+            { "@CompanyID", companyId }
+        };
+
+            await ExecuteNonQueryAsync(query, parameters);
+        }
+
+        public static async Task RemoveFavoriteAsync(int userId, int companyId)
+        {
+            string query = "DELETE FROM UserFavorites WHERE UserID = @UserID AND CompanyID = @CompanyID";
+
+            var parameters = new Dictionary<string, object>
+        {
+            { "@UserID", userId },
+            { "@CompanyID", companyId }
+        };
+
+            await ExecuteNonQueryAsync(query, parameters);
+        }
+
+        public static async Task<List<int>> GetFavoritesAsync(int userId)
+        {
+            string query = "SELECT CompanyID FROM UserFavorites WHERE UserID = @UserID";
+
+            var parameters = new Dictionary<string, object>
+        {
+            { "@UserID", userId }
+        };
+
+            var result = await ExecuteQueryAsync(query, parameters);
+            return result.Select(row => Convert.ToInt32(row["CompanyID"])).ToList();
+        }
+
+        public static async Task<bool> IsFavoriteAsync(int userId, int companyId)
+        {
+            string query = "SELECT 1 FROM UserFavorites WHERE UserID = @UserID AND CompanyID = @CompanyID";
+
+            var parameters = new Dictionary<string, object>
+        {
+            { "@UserID", userId },
+            { "@CompanyID", companyId }
+        };
+
+            var result = await ExecuteQueryAsync(query, parameters);
+            return result.Count > 0;
+        }
+        public static async Task<List<int>> GetRecentsAsync(int userId)
+        {
+            string query = "SELECT TOP 10 ReferrantID FROM CouponUsage WHERE ReferreeID = @UserID GROUP BY ReferrantID";
+
+            var parameters = new Dictionary<string, object>
+        {
+            { "@UserID", userId }
+        };
+
+            var result = await ExecuteQueryAsync(query, parameters);
+            return result.Select(row => Convert.ToInt32(row["ReferrantID"])).ToList();
+        }
+
 
     }
 }

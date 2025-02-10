@@ -6,18 +6,18 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace ReferralApp117;
+namespace ReferralApp123;
 
 public partial class CompanyBrowser : ContentPage
 {
     public ObservableCollection<Company> Companies { get; set; }
-    private readonly ICompanyService _companyService;
+    private readonly CompanyService _companyService;  // Changed from ICompanyService
     private readonly LocationService _locationService;
     private readonly SemaphoreSlim _throttler;
     private const int MaxConcurrency = 5;
-    private bool _isInitialized = false;  // Add this flag
+    private bool _isInitialized = false;
 
-    public CompanyBrowser(ICompanyService companyService, LocationService locationService)
+    public CompanyBrowser(CompanyService companyService, LocationService locationService)
     {
         InitializeComponent();
         _companyService = companyService;
@@ -30,6 +30,33 @@ public partial class CompanyBrowser : ContentPage
         // Make sure content is visible by default after first load
         MainContent.IsVisible = true;
         LoadingOverlay.IsVisible = false;
+
+        // Subscribe to favorites changed message
+        MessagingCenter.Subscribe<CompanyDetails, int>(this, "FavoritesChanged", async (sender, companyId) =>
+        {
+            var company = Companies.FirstOrDefault(c => c.UserId == companyId);
+            if (company != null)
+            {
+                company.IsFavorite = await _companyService.IsFavoriteAsync(UserSession.Instance.UserID, companyId);
+            }
+        });
+
+        // Also subscribe to favorites changed from MainPage
+        MessagingCenter.Subscribe<MainPage, int>(this, "FavoritesChanged", async (sender, companyId) =>
+        {
+            var company = Companies.FirstOrDefault(c => c.UserId == companyId);
+            if (company != null)
+            {
+                company.IsFavorite = await _companyService.IsFavoriteAsync(UserSession.Instance.UserID, companyId);
+            }
+        });
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        MessagingCenter.Unsubscribe<CompanyDetails, int>(this, "FavoritesChanged");
+        MessagingCenter.Unsubscribe<MainPage, int>(this, "FavoritesChanged");
     }
 
     protected override async void OnAppearing()
@@ -39,6 +66,14 @@ public partial class CompanyBrowser : ContentPage
         {
             await InitializePageAsync();
             _isInitialized = true;
+        }
+        else
+        {
+            // Update favorite status of all companies when returning to the page
+            foreach (var company in Companies)
+            {
+                company.IsFavorite = await _companyService.IsFavoriteAsync(UserSession.Instance.UserID, company.UserId);
+            }
         }
     }
 
@@ -127,6 +162,7 @@ public partial class CompanyBrowser : ContentPage
         }
     }
 
+    // Update InitializePageAsync to set initial favorite status
     private async Task LoadCompaniesAsync()
     {
         try
@@ -134,6 +170,8 @@ public partial class CompanyBrowser : ContentPage
             var companies = await _companyService.GetCompaniesListAsync();
             foreach (var company in companies)
             {
+                // Check if company is favorited
+                company.IsFavorite = await _companyService.IsFavoriteAsync(UserSession.Instance.UserID, company.UserId);
                 Companies.Add(company);
             }
         }
@@ -159,8 +197,8 @@ public partial class CompanyBrowser : ContentPage
 
     private async void OnItemClicked(object sender, EventArgs e)
     {
-        var button = sender as Button;
-        var selectedCompany = button?.BindingContext as Company;
+        var frame = sender as Frame;
+        var selectedCompany = frame?.BindingContext as Company;
 
         if (selectedCompany != null)
         {
@@ -201,4 +239,38 @@ public partial class CompanyBrowser : ContentPage
         // Implement location change functionality here
         // This is left as a TODO for future implementation
     }
+    private async void OnStarTapped(object sender, EventArgs e)
+    {
+        if (sender is ImageButton imageButton && imageButton.BindingContext is Company company)
+        {
+            try
+            {
+                imageButton.IsEnabled = false;
+
+                if (company.IsFavorite)
+                {
+                    await _companyService.RemoveFavoriteAsync(UserSession.Instance.UserID, company.UserId);
+                    company.IsFavorite = false;
+                }
+                else
+                {
+                    await _companyService.AddFavoriteAsync(UserSession.Instance.UserID, company.UserId);
+                    company.IsFavorite = true;
+                }
+
+                // Notify other pages that favorites have changed
+                MessagingCenter.Send(this, "FavoritesChanged", company.UserId);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error updating favorite: {ex.Message}");
+                await DisplayAlert("Error", "Unable to update favorite status", "OK");
+            }
+            finally
+            {
+                imageButton.IsEnabled = true;
+            }
+        }
+    }
+
 }

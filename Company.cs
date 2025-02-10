@@ -8,7 +8,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 
 
-namespace ReferralApp117
+namespace ReferralApp123
 {
     public class Company : INotifyPropertyChanged
     {
@@ -26,8 +26,19 @@ namespace ReferralApp117
         private string _phoneNumber;
         private string _address;
         private string[] _hoursArray;
+        private bool _isFavorite;
 
         public event PropertyChangedEventHandler PropertyChanged;
+        public bool IsFavorite
+        {
+            get => _isFavorite;
+            set
+            {
+                _isFavorite = value;
+                NotifyPropertyChanged();
+            }
+        }
+
 
         public int UserId
         {

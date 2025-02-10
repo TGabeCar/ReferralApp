@@ -1,107 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp117.ReferencesPage"
+             x:Class="ReferralApp123.ReferencesPage"
              Title="My Referrals"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
 
-    <Grid RowDefinitions="Auto, *, Auto, *"
-          ColumnDefinitions="*"
-          Padding="20">
+    <Grid>
+        <!-- Main Content -->
+        <Grid x:Name="MainContent" 
+              IsVisible="False"
+              RowDefinitions="Auto, *, Auto, *"
+              ColumnDefinitions="*"
+              Padding="20">
 
-        <!-- Title for Section 1 -->
-        <Label Grid.Row="2"
-               Text="Referred to Me"
-               FontSize="18"
-               FontAttributes="Bold"
-               TextColor="#532cd4"
-               Margin="0,25,0,5" />
+            <!-- Title for Section 2 -->
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*, Auto">
+                <Label Text="Referred by Me"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#532cd4"
+                       Margin="0,10,0,5" />
+                <Button Text="+ New Referral"  
+                        BackgroundColor="Transparent"  
+                        TextColor="#532cd4"  
+                        FontAttributes="Bold"  
+                        FontSize="12"  
+                        Padding="10,5"  
+                        VerticalOptions="Center"  
+                        HorizontalOptions="End"
+                        Pressed="OnButtonPressed"
+                        Released="OnButtonReleased"
+                        Clicked="OnNewReferralClicked"/>
+            </Grid>
 
-        <!-- Section 1 -->
-        <Frame Grid.Row="3"
-               BackgroundColor="White"
-               CornerRadius="10"
-               Padding="10"
-               Margin="0,0,0,10"
-               HasShadow="True">
-            <CollectionView x:Name="section1CollectionView"
-                            ItemsLayout="VerticalGrid"
-                            SelectionMode="None"
-                            Margin="0">
-                <!-- Item Template for Section 1 -->
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Frame BackgroundColor="#f9f9f9" CornerRadius="5" Padding="10" Margin="0,0,0,5" HasShadow="False">
-                            <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto, *">
-                                <!-- Row 0: Title and Dollar Amount -->
-                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="16" TextColor="#333333" Margin="0,0,0,5"/>
-                                <Label Grid.Row="0" Grid.Column="2" Text="{Binding DollarAmount}" FontSize="12" TextColor="Green" HorizontalOptions="End" Margin="0,0,10,0"/>
+            <!-- Section 2 -->
+            <Frame Grid.Row="1"
+       BackgroundColor="White"
+       CornerRadius="10"
+       Padding="10"
+       HasShadow="True">
+                <Grid RowDefinitions="*">
+                    <CollectionView x:Name="section2CollectionView"
+                      ItemsLayout="VerticalGrid"
+                      SelectionMode="None"
+                      Margin="0">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <!-- Existing Section 2 template content -->
+                                <Frame BackgroundColor="#f9f9f9" CornerRadius="5" Padding="10" Margin="0,0,0,5" HasShadow="False">
+                                    <!--<Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnFrameTapped"/>
+                                    </Frame.GestureRecognizers>-->
+                                    <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnSpacing="20" ColumnDefinitions="*, 180">
+                                        <Label Grid.Row="0" 
+Grid.Column="0" 
+Text="{Binding Title}" 
+FontSize="16" 
+TextColor="#333333" 
+Margin="0,0,0,5"
+LineBreakMode="WordWrap"/>
+                                        <Label Grid.Row="0" 
+Grid.Column="1" 
+Text="{Binding DollarAmount}" 
+FontSize="12" 
+TextColor="Green" 
+HorizontalOptions="End"/>
+                                        <Label Grid.Row="1" 
+Grid.Column="1" 
+Text="{Binding Status}" 
+FontSize="14" 
+TextColor="#666666"
+HorizontalOptions="End"                                    
+Margin="0,5,0,0"/>
+                                        <Label Grid.Row="2" 
+Grid.Column="0" 
+Text="{Binding Subtitle}" 
+FontSize="12" 
+TextColor="#666666" 
+Margin="0,5,0,0"/>
+                                        <Label Grid.Row="2" 
+Grid.Column="1" 
+Text="{Binding ExpirationDate}" 
+FontSize="12" 
+VerticalTextAlignment="End" 
+TextColor="Gray" 
+HorizontalOptions="End"/>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Label x:Name="NoItemsSection2Label"
+               Text="No referrals made yet"
+               TextColor="#666666"
+               FontSize="14"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               IsVisible="False"/>
+                </Grid>
+            </Frame>
 
-                                <!-- Row 1: ImageButton in the middle-right -->
-                                <ImageButton Grid.Row="1" Grid.Column="2" Source="purple_arrow_icon.png" BackgroundColor="Transparent" WidthRequest="24" HeightRequest="24" Clicked="OnReferralButtonClicked" HorizontalOptions="End" VerticalOptions="Center" Margin="0,10,10,0"/>
+            <!-- Title for Section 1 -->
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="*, Auto">
+                <Label Text="Referred to Me"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#532cd4"
+                       Margin="0,10,0,5" />
+                <Button Text="+ Redeem Code"  
+                        BackgroundColor="Transparent"  
+                        TextColor="#532cd4"  
+                        FontAttributes="Bold"  
+                        FontSize="12"  
+                        Padding="10,5"  
+                        VerticalOptions="Center"  
+                        HorizontalOptions="End"
+                        Pressed="OnButtonPressed"
+                        Released="OnButtonReleased"
+                        Clicked="OnRedeemCodeClicked"/>        
+            </Grid>
 
-                                <!-- Row 2: Subtitle and Expiration Date -->
-                                <Label Grid.Row="2" Grid.Column="0" Text="{Binding Subtitle}" FontSize="12" TextColor="#666666" Margin="0,5,0,0"/>
-                                <Label Grid.Row="2" Grid.Column="2" Text="{Binding ExpirationDate}" FontSize="12" TextColor="Gray" HorizontalOptions="End" Margin="0,5,10,0"/>
-                            </Grid>
-                        </Frame>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </Frame>
-
-        <!-- Title for Section 2 -->
-        <Grid Grid.Row="0"
-              ColumnDefinitions="*, Auto">
-            <Label Text="Referred by Me"
-                   FontSize="18"
-                   FontAttributes="Bold"
-                   TextColor="#532cd4"
-                   Margin="0,10,0,5" />
-            <Button Text="+ New Referral"  
-                    BackgroundColor="Transparent"  
-                    TextColor="#532cd4"  
-                    FontAttributes="Bold"  
-                    FontSize="12"  
-                    Padding="10,5"  
-                    VerticalOptions="Center"  
-                    HorizontalOptions="End"
-                    Pressed="OnButtonPressed"
-                    Released="OnButtonReleased"
-                    Clicked="OnNewReferralClicked"/>
+            <!-- Section 1 -->
+            <Frame Grid.Row="3"
+       BackgroundColor="White"
+       CornerRadius="10"
+       Padding="10"
+       Margin="0,0,0,10"
+       HasShadow="True">
+                <Grid RowDefinitions="*">
+                    <CollectionView x:Name="section1CollectionView"
+                      ItemsLayout="VerticalGrid"
+                      SelectionMode="None"
+                      Margin="0">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <!-- Existing Section 1 template content -->
+                                <Frame BackgroundColor="#f9f9f9" CornerRadius="5" Padding="10" Margin="0,0,0,5" HasShadow="False">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnFrameTapped"/>
+                                    </Frame.GestureRecognizers>
+                                    <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnSpacing="20" ColumnDefinitions="*, 180">
+                                        <Label Grid.Row="0" 
+           Grid.Column="0" 
+           Text="{Binding Title}" 
+           FontSize="16" 
+           TextColor="#333333" 
+           Margin="0,0,0,5"
+           LineBreakMode="WordWrap"/>
+                                        <Label Grid.Row="0" 
+           Grid.Column="1" 
+           Text="{Binding DollarAmount}" 
+           FontSize="12" 
+           TextColor="Green" 
+           HorizontalOptions="End"/>
+                                        <Label Grid.Row="1" 
+           Grid.Column="1" 
+           Text="{Binding Status}" 
+           FontSize="14" 
+           TextColor="#666666"
+           HorizontalOptions="End"                                    
+           Margin="0,5,0,0"/>
+                                        <Label Grid.Row="2" 
+           Grid.Column="0" 
+           Text="{Binding Subtitle}" 
+           FontSize="12" 
+           TextColor="#666666" 
+           Margin="0,5,0,0"/>
+                                        <Label Grid.Row="2" 
+           Grid.Column="1" 
+           Text="{Binding ExpirationDate}" 
+           FontSize="12" 
+           VerticalTextAlignment="End" 
+           TextColor="Gray" 
+           HorizontalOptions="End"/>
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Label x:Name="NoItemsSection1Label"
+               Text="No referrals received yet"
+               TextColor="#666666"
+               FontSize="14"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               IsVisible="False"/>
+                </Grid>
+            </Frame>
         </Grid>
 
-        <!-- Section 2 -->
-        <Frame Grid.Row="1"
-               BackgroundColor="White"
-               CornerRadius="10"
-               Padding="10"
-               HasShadow="True">
-            <CollectionView x:Name="section2CollectionView"
-                            ItemsLayout="VerticalGrid"
-                            SelectionMode="None"
-                            Margin="0">
-                <!-- Item Template for Section 2 -->
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Frame BackgroundColor="#f9f9f9" CornerRadius="5" Padding="10" Margin="0,0,0,5" HasShadow="False">
-                            <Grid RowDefinitions="Auto, Auto, Auto" ColumnDefinitions="*, Auto, *">
-                                <!-- Row 0: Title and Dollar Amount -->
-                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Title}" FontSize="16" TextColor="#333333" Margin="0,0,0,5"/>
-                                <Label Grid.Row="0" Grid.Column="2" Text="{Binding DollarAmount}" FontSize="12" TextColor="Green" HorizontalOptions="End" Margin="0,0,10,0"/>
-
-                                <!-- Row 1: ImageButton in the middle-right -->
-                                <ImageButton Grid.Row="1" Grid.Column="2" Source="purple_arrow_icon.png" BackgroundColor="Transparent" WidthRequest="24" HeightRequest="24" Clicked="OnButtonClicked" HorizontalOptions="End" VerticalOptions="Center" Margin="0,10,10,0"/>
-
-                                <!-- Row 2: Subtitle and Expiration Date -->
-                                <Label Grid.Row="2" Grid.Column="0" Text="{Binding Subtitle}" FontSize="12" TextColor="#666666" Margin="0,5,0,0"/>
-                                <Label Grid.Row="2" Grid.Column="2" Text="{Binding ExpirationDate}" FontSize="12" TextColor="Gray" HorizontalOptions="End" Margin="0,5,10,0"/>
-                            </Grid>
-                        </Frame>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </Frame>
-
+        <!-- Loading Overlay -->
+        <Grid x:Name="LoadingOverlay" 
+              BackgroundColor="White" 
+              IsVisible="True">
+            <VerticalStackLayout HorizontalOptions="Center" 
+                               VerticalOptions="Center" 
+                               Spacing="20">
+                <ActivityIndicator IsRunning="True" 
+                                 Color="#532cd4" 
+                                 HeightRequest="50" 
+                                 WidthRequest="50"/>
+                <Label Text="Loading referrals..." 
+                       TextColor="#532cd4" 
+                       FontSize="16" 
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Grid>
     </Grid>
 </ContentPage>

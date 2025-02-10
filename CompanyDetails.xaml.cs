@@ -2,17 +2,17 @@
 using System.Collections.ObjectModel;
 using Microsoft.Maui.Controls;
 using System.Text.Json;
-namespace ReferralApp117;
+namespace ReferralApp123;
 [QueryProperty(nameof(CompanyId), "companyId")]
 [QueryProperty(nameof(InitialTitle), "title")]  // Add this to accept initial title
 public partial class CompanyDetails : ContentPage
 {
-    private readonly ICompanyService _companyService;
+    private readonly CompanyService _companyService;
     private int _companyId;
     private Company _company;
     private readonly string[] DaysOfWeek = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+    private bool _isFavorite;
 
-    // Add property for initial title
     public string InitialTitle
     {
         get => _company?.Title;
@@ -36,7 +36,7 @@ public partial class CompanyDetails : ContentPage
         }
     }
 
-    public CompanyDetails(ICompanyService companyService)
+    public CompanyDetails(CompanyService companyService)  // Changed from ICompanyService to CompanyService
     {
         InitializeComponent();
         _companyService = companyService;
@@ -57,27 +57,59 @@ public partial class CompanyDetails : ContentPage
     {
         try
         {
-            // Check cache first
-            var cachedCompany = CompanyCache.GetCompanyDetails(CompanyId);
-            if (cachedCompany != null)
+            // Load company details
+            _company = await _companyService.GetCompanyDetailsAsync(CompanyId);
+
+            // Check favorite status
+            _isFavorite = await _companyService.IsFavoriteAsync(UserSession.Instance.UserID, CompanyId);
+
+            await MainThread.InvokeOnMainThreadAsync(() =>
             {
-                _company = cachedCompany;
                 BindingContext = _company;
                 section1CollectionView.ItemsSource = _company.ReferralDeals;
                 UpdateHoursDisplay();
-                return;
-            }
 
-            // If not in cache, load from service
-            _company = await _companyService.GetCompanyDetailsAsync(CompanyId);
-            BindingContext = _company;
-            section1CollectionView.ItemsSource = _company.ReferralDeals;
-            UpdateHoursDisplay();
+                // Update favorite button
+                favoriteButton.Source = _isFavorite ? "star_icon.png" : "stardark_icon.png";
+            });
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error loading company details: {ex.Message}");
-            await DisplayAlert("Error", "Unable to load company details. Please try again.", "OK");
+            await DisplayAlert("Error", "Unable to load company details", "OK");
+        }
+    }
+    private async void OnStarTapped(object sender, EventArgs e)
+    {
+        try
+        {
+            // Disable the button while processing
+            favoriteButton.IsEnabled = false;
+
+            if (_isFavorite)
+            {
+                await _companyService.RemoveFavoriteAsync(UserSession.Instance.UserID, CompanyId);
+                favoriteButton.Source = "stardark_icon.png";
+            }
+            else
+            {
+                await _companyService.AddFavoriteAsync(UserSession.Instance.UserID, CompanyId);
+                favoriteButton.Source = "star_icon.png";
+            }
+
+            _isFavorite = !_isFavorite;
+
+            // Notify the MainPage that favorites have changed
+            MessagingCenter.Send(this, "FavoritesChanged", CompanyId);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error updating favorite: {ex.Message}");
+            await DisplayAlert("Error", "Unable to update favorite status", "OK");
+        }
+        finally
+        {
+            favoriteButton.IsEnabled = true;
         }
     }
 
@@ -149,19 +181,31 @@ public partial class CompanyDetails : ContentPage
         var deal = frame?.BindingContext as ReferralDeal;
         if (deal != null)
         {
-            var message = $"Hi there! \r\n\r\nI have a great deal for you at {_company.Title}! " +
+            var generator = new CouponCodeGenerator();
+            string code = await generator.GenerateAndCreateCouponAsync(
+                referrerUserId: UserSession.Instance.UserID,
+                businessUserId: _companyId,
+                dealId: deal.DealID
+            );
+            // Create two separate messages - one for before app installation and one for after
+            string preInstallMessage = $"Hi there! \r\n\r\n" +
+                $"I have a great deal for you at {_company.Title}! " +
                 $"You can get {deal.DollarAmount} just by using this referral.\r\n\r\n" +
                 $"Here's how:\r\n" +
-                $"1.) Click this link to get started: [https://play.google.com/store/apps/details?id=com.DirectPaidReferral.android&hl=en_US].\r\n" +
-                $"2.) Use my code REF123 when you visit.\r\n" +
-                $"3.) Enjoy your discount before it {deal.ExpirationDate.ToLower()}! \r\n\r\n" +
+                $"1.) First, download our app: https://play.google.com/store/apps/details?id=com.DirectPaidReferral.android\r\n" +
+                $"2.) After installing, return to this message and copy this code: {code}\r\n" +
+                $"3.) Open the app and enter the code to get your discount!\r\n" +
+                $"4.) Enjoy your discount before it {deal.ExpirationDate.ToLower()}!\r\n\r\n" +
                 $"It's quick, easy, and a great way to save on your next visit to {_company.Title}. Give it a try!";
-
             await Share.RequestAsync(new ShareTextRequest
             {
-                Text = message,
+                Text = preInstallMessage,
                 Title = "Share Deal Details"
             });
+
+            // After successful share, send message to reload section2
+            MessagingCenter.Send<CompanyDetails>(this, ReferencesPage.ReloadSection2Message);
+            MessagingCenter.Send<CompanyDetails>(this, "RecentsChanged");
         }
     }
 

@@ -8,7 +8,7 @@ using Microsoft.Maui.Devices.Sensors;
 using System.Collections.ObjectModel;
 
 
-namespace ReferralApp117
+namespace ReferralApp123
 {
     public interface ICompanyService
     {
@@ -105,6 +105,7 @@ namespace ReferralApp117
                 {
                     referralDeals.Add(new ReferralDeal
                     {
+                        DealID = dealRow["DealID"] != DBNull.Value ? Convert.ToInt32(dealRow["DealID"]) : 0,
                         Title = dealRow["DealDescription"]?.ToString() ?? string.Empty,
                         Subtitle = $"${dealRow["ReferrerPayment"]?.ToString() ?? "0"} payment",
                         DollarAmount = dealRow["ReferreeDeal"]?.ToString() ?? "0",
@@ -118,6 +119,7 @@ namespace ReferralApp117
                 {
                     referralDeals.Add(new ReferralDeal
                     {
+                        DealID = 0,
                         Title = "Default Offer",
                         Subtitle = "$2.00 payment",
                         DollarAmount = "$5.00 off",
@@ -259,6 +261,62 @@ namespace ReferralApp117
                 Console.WriteLine($"Error calculating distance for {company.Title}: {ex.Message}");
                 company.Miles = "Distance unavailable";
             }
+        }
+        public async Task<List<Company>> GetUserFavoritesAsync(int userId)
+        {
+            var favoriteIds = await SQLHelper.GetFavoritesAsync(userId);
+            var companies = new List<Company>();
+
+            foreach (var companyId in favoriteIds)
+            {
+                try
+                {
+                    var company = await GetCompanyDetailsAsync(companyId);
+                    companies.Add(company);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error loading favorite company {companyId}: {ex.Message}");
+                }
+            }
+
+            return companies;
+        }
+        public async Task<List<Company>> GetUserRecentsAsync(int userId)
+        {
+            var recentIds = await SQLHelper.GetRecentsAsync(userId);
+            var companies = new List<Company>();
+
+            foreach (var companyId in recentIds)
+            {
+                try
+                {
+                    var company = await GetCompanyDetailsAsync(companyId);
+                    companies.Add(company);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error loading favorite company {companyId}: {ex.Message}");
+                }
+            }
+
+            return companies;
+        }
+
+
+        public async Task AddFavoriteAsync(int userId, int companyId)
+        {
+            await SQLHelper.AddFavoriteAsync(userId, companyId);
+        }
+
+        public async Task RemoveFavoriteAsync(int userId, int companyId)
+        {
+            await SQLHelper.RemoveFavoriteAsync(userId, companyId);
+        }
+
+        public async Task<bool> IsFavoriteAsync(int userId, int companyId)
+        {
+            return await SQLHelper.IsFavoriteAsync(userId, companyId);
         }
     }
 }

@@ -5,16 +5,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReferralApp117
+namespace ReferralApp123
 {
     public class ReferralDeal : INotifyPropertyChanged
     {
+        private int _dealID;
         private string _title;
         private string _subtitle;
         private string _dollarAmount;
         private string _expirationDate;
 
         public event PropertyChangedEventHandler PropertyChanged;
+
+        public int DealID
+        {
+            get => _dealID;
+            set
+            {
+                _dealID = value;
+                NotifyPropertyChanged();
+            }
+        }
 
         public string Title
         {

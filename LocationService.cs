@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Maui.Devices.Sensors;
 
-namespace ReferralApp117
+namespace ReferralApp123
 {
     public class LocationService
     {

@@ -2,7 +2,7 @@ using System.Security.Cryptography;
 using Microsoft.Maui.Platform;
 using static Microsoft.Maui.ApplicationModel.Permissions;
 
-namespace ReferralApp117;
+namespace ReferralApp123;
 
 public partial class LoginPage : ContentPage
 {

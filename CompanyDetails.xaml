@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp117.CompanyDetails"
+             x:Class="ReferralApp123.CompanyDetails"
              Title="CompanyDetails"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
@@ -21,13 +21,27 @@
                            WidthRequest="200"
                            HorizontalOptions="Center" />
 
-                    <!-- Title of the item -->
-                    <Label x:Name="itemTitle"
-                           Text="{Binding Title}"
-                           FontSize="24"
-                           FontAttributes="Bold"
-                           TextColor="#333333"
-                           HorizontalOptions="Center" />
+                    <!-- Replace the title section in CompanyDetails.xaml -->
+                    <Grid ColumnDefinitions="*, Auto" HorizontalOptions="Center">
+                        <!-- Title of the item -->
+                        <Label Grid.Column="0"
+x:Name="itemTitle"
+Text="{Binding Title}"
+FontSize="16"
+FontAttributes="Bold"
+TextColor="#333333"
+HorizontalOptions="Center" />
+
+                        <ImageButton Grid.Column="1"
+      x:Name="favoriteButton"
+      Source="stardark_icon.png"
+      WidthRequest="24"
+      HeightRequest="24"
+      Margin="10,0,0,0"
+      VerticalOptions="Center"
+      HorizontalOptions="End"
+      Clicked="OnStarTapped"/>
+                    </Grid>
 
                     <!-- Description of the item -->
                     <Label x:Name="itemDescription"
@@ -37,35 +51,39 @@
                            HorizontalOptions="Center"
                            VerticalOptions="StartAndExpand" />
 
-                    <StackLayout Orientation="Horizontal" 
-            HorizontalOptions="Center" 
-            Spacing="15"
-            Margin="0,10,0,0">
-                        <Button Text="Website" 
+                    <Grid ColumnDefinitions="*,*,*,*" 
+      ColumnSpacing="5"
+      Margin="0,10,0,0"
+      HorizontalOptions="FillAndExpand">
+                        <Button Grid.Column="0"
+            Text="Website" 
             BackgroundColor="#532cd4"
             TextColor="White"
             CornerRadius="20"
-            Padding="20,10"
+            Padding="5,10"
             Clicked="OnWebsiteButtonClicked" />
-                        <Button Text="Review" 
+                        <Button Grid.Column="1"
+            Text="Review" 
             BackgroundColor="#532cd4"
             TextColor="White"
             CornerRadius="20"
-            Padding="20,10"
+            Padding="5,10"
             Clicked="OnReviewButtonClicked" />
-                        <Button Text="Call" 
+                        <Button Grid.Column="2"
+            Text="Call" 
             BackgroundColor="#532cd4"
             TextColor="White"
             CornerRadius="20"
-            Padding="20,10"
+            Padding="5,10"
             Clicked="OnCallButtonClicked" />
-                        <Button Text="Map" 
+                        <Button Grid.Column="3"
+            Text="Map" 
             BackgroundColor="#532cd4"
             TextColor="White"
             CornerRadius="20"
-            Padding="20,10"
+            Padding="5,10"
             Clicked="OnMapButtonClicked" />
-                    </StackLayout>
+                    </Grid>
 
                     <!-- Hours Section -->
                     <Grid>
@@ -160,15 +178,13 @@
                                   RowSpacing="20"
                                   ColumnSpacing="10">
 
-                                <!-- Title -->
-                                <Label Grid.Row="0" 
-                                       Grid.Column="0" 
-                                       Text="{Binding Title}" 
-                                       FontSize="14" 
-                                       TextColor="#333333"
-                                       LineBreakMode="WordWrap"
-                                       VerticalOptions="Start"
-                                       HorizontalOptions="Fill"/>
+                                <Label Grid.Column="0"
+x:Name="itemTitle"
+Text="{Binding Title}"
+FontSize="16"
+FontAttributes="Bold"
+TextColor="#333333"
+HorizontalOptions="Center" />
 
                                 <!-- Dollar Amount -->
                                 <Label Grid.Row="0" 

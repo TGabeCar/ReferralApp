@@ -3,71 +3,149 @@ using System.Collections.ObjectModel;
 using Microsoft.Maui.ApplicationModel.Communication;
 using System.ComponentModel;
 
-namespace ReferralApp117
+namespace ReferralApp123
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-        public ObservableCollection<VisitItem> VisitItems { get; set; }
-        public ObservableCollection<VisitItem> FavoriteItems { get; set; }
-        public ObservableCollection<Award> Awards { get; set; }
         private readonly LocationService _locationService;
+        private readonly CompanyService _companyService;
 
-        public MainPage(LocationService locationService)
+        public ObservableCollection<Company> VisitItems { get; private set; }
+        public ObservableCollection<Company> FavoriteCompanies { get; private set; }
+
+        private bool _isInitialized = false;
+
+
+        public MainPage(LocationService locationService, CompanyService companyService)
         {
             InitializeComponent();
-
             _locationService = locationService;
+            _companyService = companyService;
 
-            PopulateUserCard();
-
-            PopulateVisits();
-
-            PopulateAwards();
+            // Initialize collections
+            VisitItems = new ObservableCollection<Company>();
+            FavoriteCompanies = new ObservableCollection<Company>();
 
             BindingContext = this;
+
+            LoadDataAsync().ConfigureAwait(false);
+
+            // Subscribe to favorites changed messages from all possible sources
+            MessagingCenter.Subscribe<CompanyDetails, int>(this, "FavoritesChanged", async (sender, companyId) =>
+            {
+                Console.WriteLine($"MainPage received FavoritesChanged from CompanyDetails for company {companyId}");
+                await LoadFavorites();
+            });
+
+            MessagingCenter.Subscribe<CompanyBrowser, int>(this, "FavoritesChanged", async (sender, companyId) =>
+            {
+                Console.WriteLine($"MainPage received FavoritesChanged from CompanyBrowser for company {companyId}");
+                await LoadFavorites();
+            });
+
+            MessagingCenter.Subscribe<MainPage, int>(this, "FavoritesChanged", async (sender, companyId) =>
+            {
+                Console.WriteLine($"MainPage received FavoritesChanged from MainPage for company {companyId}");
+                await LoadFavorites();
+            });
+            MessagingCenter.Subscribe<CompanyDetails>(this, "RecentsChanged", async (sender) =>
+            {
+                Console.WriteLine($"MainPage received RecentsChanged from CompanyDetails");
+                await LoadRecents();
+            });
         }
 
-        private void PopulateVisits()
+        protected override void OnDisappearing()
         {
-            //lblNoItems.IsVisible = true;
-            VisitItems = new ObservableCollection<VisitItem>
-            {
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Pizza Bros" },
-                new VisitItem { VisitImage = "calliope.png", VisitTitle = "Calliope" },
-                new VisitItem { VisitImage = "circlek.png", VisitTitle = "Circle K" },
-                new VisitItem { VisitImage = "tire.png", VisitTitle = "Tire Dealership" },
-                new VisitItem { VisitImage = "helicopter.png", VisitTitle = "Helicopter Tour" },
-                new VisitItem { VisitImage = "realestate.png", VisitTitle = "Real Estate Co" }
-            };
-
-            //lblNoItemsFavorites.IsVisible = true;
-            FavoriteItems = new ObservableCollection<VisitItem>
-            {
-                new VisitItem { VisitImage = "helicopter.png", VisitTitle = "Helicopter Tour" },
-                new VisitItem { VisitImage = "realestate.png", VisitTitle = "Real Estate Co" },
-                new VisitItem { VisitImage = "pizzabros.png", VisitTitle = "Pizza Bros" },
-                new VisitItem { VisitImage = "calliope.png", VisitTitle = "Calliope" },
-                new VisitItem { VisitImage = "circlek.png", VisitTitle = "Circle K" },
-                new VisitItem { VisitImage = "tire.png", VisitTitle = "Tire Dealership" }
-            };
+            base.OnDisappearing();
+            MessagingCenter.Unsubscribe<CompanyDetails, int>(this, "FavoritesChanged");
+            MessagingCenter.Unsubscribe<CompanyBrowser, int>(this, "FavoritesChanged");
+            MessagingCenter.Unsubscribe<MainPage, int>(this, "FavoritesChanged");
+            MessagingCenter.Unsubscribe<CompanyDetails>(this, "RecentsChanged");
         }
-        private void PopulateAwards()
+
+        protected override async void OnAppearing()
         {
-            Awards = new ObservableCollection<Award>
+            base.OnAppearing();
+            if (!_isInitialized)
             {
-                new Award { ImageSource = "award_icon.png", Description = "$500 Earned" },
-                new Award { ImageSource = "award_icon.png", Description = "1000 Referrals!" },
-                new Award { ImageSource = "award_icon.png", Description = "500 Referrals!" },
-                new Award { ImageSource = "award_icon.png", Description = "Brand Ambassador" },
-                new Award { ImageSource = "award_icon.png", Description = "Referral Master" },
-                new Award { ImageSource = "award_icon.png", Description = "100 Referrals!" },
-                new Award { ImageSource = "award_icon.png", Description = "10th Referral" },
-                new Award { ImageSource = "award_icon.png", Description = "First Referral" }
-            };
+                _isInitialized = true;
+            }
+            else
+            {
+                // Update both collections when returning to the page
+                await Task.WhenAll(
+                    LoadFavorites(),
+                    LoadRecents()
+                );
+            }
         }
 
-        private async void PopulateUserCard()
+        private async Task LoadDataAsync()
+        {
+            try
+            {
+                Console.WriteLine("Starting data load...");
+
+                // Show loading overlay
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    LoadingOverlay.IsVisible = true;
+                    MainContent.IsVisible = false;
+                });
+
+                // Load user data first
+                Console.WriteLine("Loading user data...");
+                await PopulateUserCard();
+                Console.WriteLine("User data loaded.");
+
+                // Load recents
+                Console.WriteLine("Loading recents...");
+                await LoadRecents();
+                Console.WriteLine($"Recents loaded. Count: {VisitItems.Count}");
+
+                // Load favorites
+                Console.WriteLine("Loading favorites...");
+                await LoadFavorites();
+                Console.WriteLine($"Favorites loaded. Count: {FavoriteCompanies.Count}");
+
+                // Hide loading overlay and show content
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    LoadingOverlay.IsVisible = false;
+                    MainContent.IsVisible = true;
+                    Console.WriteLine("Main content now visible");
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading data: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+
+                await MainThread.InvokeOnMainThreadAsync(async () =>
+                {
+                    LoadingOverlay.IsVisible = false;
+                    MainContent.IsVisible = true;
+                    await DisplayAlert("Error", "Unable to load content. Please try again.", "OK");
+                });
+            }
+        }
+        //private void PopulateAwards()
+        //{
+        //    Awards = new ObservableCollection<Award>
+        //    {
+        //        new Award { ImageSource = "award_icon.png", Description = "$500 Earned" },
+        //        new Award { ImageSource = "award_icon.png", Description = "1000 Referrals!" },
+        //        new Award { ImageSource = "award_icon.png", Description = "500 Referrals!" },
+        //        new Award { ImageSource = "award_icon.png", Description = "Brand Ambassador" },
+        //        new Award { ImageSource = "award_icon.png", Description = "Referral Master" },
+        //        new Award { ImageSource = "award_icon.png", Description = "100 Referrals!" },
+        //        new Award { ImageSource = "award_icon.png", Description = "10th Referral" },
+        //        new Award { ImageSource = "award_icon.png", Description = "First Referral" }
+        //    };
+        //}
+
+        private async Task PopulateUserCard()
         {
             string email = Preferences.Get("UserEmail", string.Empty);
             await PopulateUserSessionAsync(email);
@@ -95,17 +173,156 @@ namespace ReferralApp117
         {
 
         }
-        private void OnStarTapped(object sender, EventArgs e)
+        private async void OnCardTapped(object sender, EventArgs e)
         {
-            if (sender is ImageButton imageButton)
+            var frame = sender as Frame;
+            if (frame?.BindingContext is Company company)
             {
-                if (imageButton.Source.ToString().Contains("stardark_icon.png"))
+                try
                 {
-                    imageButton.Source = "star_icon.png";
+                    // Show loading indicator
+                    IsBusy = true;
+
+                    // Pre-fetch company details before navigation
+                    var companyDetails = await _companyService.GetCompanyDetailsAsync(company.UserId);
+
+                    // Cache the result
+                    CompanyCache.SetCompanyDetails(company.UserId, companyDetails);
+
+                    // Navigate to the details page
+                    await Shell.Current.GoToAsync($"CompanyDetailsPage?companyId={company.UserId}");
                 }
-                else
+                catch (Exception ex)
                 {
-                    imageButton.Source = "stardark_icon.png";
+                    Console.WriteLine($"Error navigating to details page: {ex.Message}");
+                    await DisplayAlert("Error", "Unable to open company details.", "OK");
+                }
+                finally
+                {
+                    IsBusy = false;
+                }
+            }
+        }
+        private async void OnClaimDealTapped(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync(nameof(RedeemCode));
+        }
+        private async Task LoadFavorites()
+        {
+            try
+            {
+                var newFavorites = await _companyService.GetUserFavoritesAsync(UserSession.Instance.UserID);
+                Console.WriteLine($"Loaded {newFavorites.Count} favorites from database");
+
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    // Remove items that are no longer favorites
+                    for (int i = FavoriteCompanies.Count - 1; i >= 0; i--)
+                    {
+                        var existingCompany = FavoriteCompanies[i];
+                        if (!newFavorites.Any(c => c.UserId == existingCompany.UserId))
+                        {
+                            FavoriteCompanies.RemoveAt(i);
+                        }
+                    }
+
+                    // Add new favorites and update existing ones
+                    foreach (var newCompany in newFavorites)
+                    {
+                        var existingCompany = FavoriteCompanies.FirstOrDefault(c => c.UserId == newCompany.UserId);
+                        if (existingCompany == null)
+                        {
+                            FavoriteCompanies.Add(newCompany);
+                            Console.WriteLine($"Added favorite: {newCompany.Title}");
+                        }
+                    }
+
+                    // Update the visibility of the no items label
+                    lblNoItemsFavorite.IsVisible = FavoriteCompanies.Count == 0;
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading favorites: {ex.Message}");
+            }
+        }
+        private async Task LoadRecents()
+        {
+            try
+            {
+                var recents = await _companyService.GetUserRecentsAsync(UserSession.Instance.UserID);
+                Console.WriteLine($"Loaded {recents.Count} recents from database");
+
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    // Remove items that are no longer in recents
+                    for (int i = VisitItems.Count - 1; i >= 0; i--)
+                    {
+                        var existingCompany = VisitItems[i];
+                        if (!recents.Any(c => c.UserId == existingCompany.UserId))
+                        {
+                            VisitItems.RemoveAt(i);
+                        }
+                    }
+
+                    // Add new items and update existing ones
+                    foreach (var newCompany in recents)
+                    {
+                        var existingCompany = VisitItems.FirstOrDefault(c => c.UserId == newCompany.UserId);
+                        if (existingCompany == null)
+                        {
+                            VisitItems.Add(newCompany);
+                            Console.WriteLine($"Added recents: {newCompany.Title}");
+                        }
+                    }
+
+                    // Update the visibility of the no items label
+                    lblNoItems.IsVisible = recents.Count == 0;
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading recents: {ex.Message}");
+            }
+        }
+
+        private async void OnStarTapped(object sender, EventArgs e)
+        {
+            if (sender is ImageButton imageButton && imageButton.BindingContext is Company company)
+            {
+                try
+                {
+                    // Disable the button while processing to prevent multiple clicks
+                    imageButton.IsEnabled = false;
+
+                    // Since this is in the favorites section, we know it's already a favorite
+                    // Just remove it from favorites
+                    await _companyService.RemoveFavoriteAsync(UserSession.Instance.UserID, company.UserId);
+
+                    // Remove from the UI collection
+                    var itemToRemove = FavoriteCompanies.FirstOrDefault(c => c.UserId == company.UserId);
+                    if (itemToRemove != null)
+                    {
+                        await MainThread.InvokeOnMainThreadAsync(() =>
+                        {
+                            FavoriteCompanies.Remove(itemToRemove);
+                            // Update the no items label visibility after removing the item
+                            lblNoItemsFavorite.IsVisible = FavoriteCompanies.Count == 0;
+                        });
+                    }
+
+                    // Notify other pages that favorites have changed
+                    MessagingCenter.Send(this, "FavoritesChanged", company.UserId);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error updating favorite: {ex.Message}");
+                    await DisplayAlert("Error", "Unable to update favorite status", "OK");
+                }
+                finally
+                {
+                    // Re-enable the button
+                    imageButton.IsEnabled = true;
                 }
             }
         }
@@ -132,39 +349,41 @@ namespace ReferralApp117
 
                 if (result.Count == 0)
                 {
-                    // No user found with the specified email
                     return false;
                 }
 
-                var userData = result[0]; // Assuming email is unique and we only get one row
-
-                // Populate the UserSession singleton instance
+                var userData = result[0];
                 var userSession = UserSession.Instance;
 
+                // Handle required fields
                 userSession.UserID = Convert.ToInt32(userData["UserID"]);
                 userSession.Email = userData["Email"].ToString();
+                userSession.UserType = userData["UserType"].ToString();
+
+                // Handle optional fields
                 userSession.PhoneNumber = userData["PhoneNumber"]?.ToString();
                 userSession.FullName = userData["FullName"]?.ToString();
-                userSession.UserType = userData["UserType"].ToString();
                 userSession.ProfilePicture = userData["ProfilePicture"] as byte[];
                 userSession.Level = Convert.ToInt32(userData["Level"]);
-                userSession.JoinDate = Convert.ToDateTime(userData["JoinDate"]);
                 userSession.Address = userData["Address"]?.ToString();
                 userSession.HoursOfOperation = userData["HoursOfOperation"]?.ToString();
                 userSession.Description = userData["Description"]?.ToString();
                 userSession.AdditionalInfo = userData["AdditionalInfo"]?.ToString();
-                userSession.LastLoginDate = userData["LastLoginDate"] as DateTime?;
-                userSession.IsActive = Convert.ToBoolean(userData["IsActive"]);
-                userSession.EmailChangeDate = userData["EmailChangeDate"] as DateTime?;
-                userSession.PhoneNumberChangeDate = userData["PhoneNumberChangeDate"] as DateTime?;
+
+                // Handle optional DateTime fields
+                userSession.LastLoginDate = userData["LastLoginDate"] != DBNull.Value ?
+                    Convert.ToDateTime(userData["LastLoginDate"]) : null;
+                userSession.EmailChangeDate = userData["EmailChangeDate"] != DBNull.Value ?
+                    Convert.ToDateTime(userData["EmailChangeDate"]) : null;
+                userSession.PhoneNumberChangeDate = userData["PhoneNumberChangeDate"] != DBNull.Value ?
+                    Convert.ToDateTime(userData["PhoneNumberChangeDate"]) : null;
                 userSession.CreatedAt = Convert.ToDateTime(userData["CreatedAt"]);
                 userSession.UpdatedAt = Convert.ToDateTime(userData["UpdatedAt"]);
 
-                return true; // User session successfully populated
+                return true;
             }
             catch (Exception ex)
             {
-                // Log the exception (you can replace this with your logging mechanism)
                 Console.WriteLine($"Error populating UserSession: {ex.Message}");
                 return false;
             }
@@ -173,12 +392,7 @@ namespace ReferralApp117
         {
             return level switch
             {
-                0 => "Crawling",
-                1 => "Walking",
-                2 => "Jogging",
-                3 => "Running",
-                4 => "Sprinting",
-                5 => "Flying",
+                0 => "Experienced Brand Ambassador",
                 _ => "Unknown"
             };
         }
@@ -244,7 +458,7 @@ namespace ReferralApp117
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
-    
+
     public class Award
     {
         public string ImageSource { get; set; }

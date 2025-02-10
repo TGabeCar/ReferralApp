@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp117.Settings"
+             x:Class="ReferralApp123.Settings"
              Title="Settings"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White"
@@ -41,8 +41,9 @@
                        Padding="0" 
                        IsClippedToBounds="True"
                        Margin="0,0,0,5">
-                    <Image Source="dotnet_bot.png"
-                           Aspect="AspectFill"/>
+                    <Image x:Name="ProfileImage"
+       Source="dotnet_bot.png"
+       Aspect="AspectFill"/>
                 </Frame>
 
                 <!-- Smaller Edit Button -->
@@ -56,7 +57,7 @@
                         Padding="2"
                         HeightRequest="25"
                         WidthRequest="125"
-                        Clicked="OnEditProfileClicked"
+                        Clicked="OnChangeProfilePictureClicked"
                         HorizontalOptions="Center"
                         VerticalOptions="Start"/>
                 <Label Text="" 
@@ -113,13 +114,13 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <Label Text="Private Chat" 
+                        <Label Text="Business Account" 
                                Grid.Row="0" 
                                VerticalOptions="Center"/>
                         <Switch Grid.Row="0" 
                                 Grid.Column="1"/>
 
-                        <Label Text="Group Chat" 
+                        <Label Text="Developer Account" 
                                Grid.Row="1" 
                                VerticalOptions="Center"/>
                         <Switch Grid.Row="1" 
@@ -131,7 +132,7 @@
             <!-- Calls Section -->
             <Frame>
                 <StackLayout Spacing="15">
-                    <Label Text="Calls" 
+                    <Label Text="Notfications" 
                            FontAttributes="Bold"/>
                     <Grid RowSpacing="15">
                         <Grid.RowDefinitions>
@@ -156,7 +157,7 @@
                         <Switch Grid.Row="1" 
                                 Grid.Column="1"/>
 
-                        <Label Text="Blacklist" 
+                        <Label Text="Emails" 
                                Grid.Row="2" 
                                VerticalOptions="Center"/>
                         <Image Source="arrow_icon.png" 

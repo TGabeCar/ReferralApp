@@ -1,20 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp117.Payment"
+             x:Class="ReferralApp123.Payment"
              Title="Payments"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
-            <!-- Profile Image -->
-            <Image Source="dotnet_bot.png"
-                   WidthRequest="80" 
-                   HeightRequest="80" 
-                   HorizontalOptions="Center" 
-                   VerticalOptions="Start" 
-                   Aspect="AspectFill" 
-                   Margin="0,0,0,10"/>
 
             <!-- Amount Section -->
             <VerticalStackLayout Spacing="5">
@@ -41,7 +33,7 @@
                     <Image Source="warning_icon.png"
                            WidthRequest="20"
                            HeightRequest="20" />
-                    <Label Text="Please click here to see your tax requirements" 
+                    <Label Text="Check your email for information on tax requirements." 
                            FontSize="12" 
                            TextColor="#532cd4" />
                 </HorizontalStackLayout>
@@ -154,6 +146,52 @@
                                HorizontalOptions="End" />
                     </Grid>
                 </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card 4 -->
+            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                <StackLayout Padding="10">
+                    <Label Text="Earnings This Week:" FontSize="18" TextColor="#532cd4" />
+                    <Label Text="Daily earnings from referrals" FontSize="12" TextColor="#8d8beb"/>
+                    <!-- Minimalist Bar Graph -->
+                    <Grid ColumnSpacing="5" Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Text="Mon" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="Tue" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="2" Text="Wed" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="3" Text="Thu" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="4" Text="Fri" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="5" Text="Sat" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="6" Text="Sun" HorizontalOptions="Center" TextColor="#888888" />
+                        <BoxView Grid.Row="1" Grid.Column="0" HeightRequest="50" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="1" HeightRequest="70" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="2" HeightRequest="45" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="3" HeightRequest="60" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="4" HeightRequest="90" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="5" HeightRequest="120" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="6" HeightRequest="100" BackgroundColor="#532cd4" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="$50" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="$70" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="2" Text="$45" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="3" Text="$60" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="4" Text="$90" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="5" Text="$120" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="6" Text="$100" HorizontalOptions="Center" TextColor="#888888" />
+                    </Grid>
+                </StackLayout>
             </Frame>
 
             <!-- Change Button -->
