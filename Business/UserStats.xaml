@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp128.UserStats"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White">
+    <Grid>
+        <!-- Main Content Grid -->
+        <Grid x:Name="MainContent" IsVisible="False">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Business User Card -->
+            <Frame BackgroundColor="#532cd4" CornerRadius="10" HasShadow="True" Padding="15" Margin="10">
+                <StackLayout Orientation="Horizontal" Spacing="15">
+                    <Frame WidthRequest="70" HeightRequest="70" CornerRadius="35" BackgroundColor="#cccccc">
+                        <!-- Placeholder for Business Profile Picture -->
+                        <Image x:Name="imgBusinessProfile" Source="business_icon.jpg" Aspect="AspectFill" WidthRequest="70" HeightRequest="70" />
+                    </Frame>
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                        <Label x:Name="lblBusinessName" Text="Business Name" FontSize="20" TextColor="White" />
+                        <Label x:Name="lblBusinessType" Text="Business Type" FontSize="14" TextColor="#b8b8b8" />
+                        <Label x:Name="lblBusinessLocation" Text="Business Location" FontSize="14" TextColor="#b8b8b8" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Main Content -->
+            <ScrollView Grid.Row="1">
+                <StackLayout Padding="10" Spacing="10">
+
+                    <!-- Time Frame Selection -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="10" Margin="0">
+                        <Grid ColumnDefinitions="*,*,*">
+                            <Button Grid.Column="0" 
+                                    Text="30 Days" 
+                                    BackgroundColor="#532cd4" 
+                                    TextColor="White" 
+                                    CornerRadius="5"
+                                    Clicked="OnTimeFrameSelected"
+                                    CommandParameter="30"/>
+
+                            <Button Grid.Column="1" 
+                                    Text="90 Days" 
+                                    BackgroundColor="#f0f0f0" 
+                                    TextColor="#532cd4" 
+                                    CornerRadius="5"
+                                    Margin="5,0"
+                                    Clicked="OnTimeFrameSelected"
+                                    CommandParameter="90"/>
+
+                            <Button Grid.Column="2" 
+                                    Text="All Time" 
+                                    BackgroundColor="#f0f0f0" 
+                                    TextColor="#532cd4" 
+                                    CornerRadius="5"
+                                    Clicked="OnTimeFrameSelected"
+                                    CommandParameter="all"/>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Summary Stats -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="12" Margin="0">
+                        <Grid RowDefinitions="Auto,*">
+                            <!-- Title -->
+                            <Label Grid.Row="0"
+                                   Text="Performance Summary:" 
+                                   FontSize="18" 
+                                   TextColor="#532cd4" 
+                                   FontAttributes="Bold" 
+                                   Margin="0,0,0,10" />
+
+                            <!-- Stats Grid -->
+                            <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="*,*">
+                                <!-- Total Deals Sent -->
+                                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="Deals Sent" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblDealsSent" Text="487" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+
+                                <!-- Deals Redeemed -->
+                                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="Deals Redeemed" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblDealsRedeemed" Text="215" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+
+                                <!-- Conversion Rate -->
+                                <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="Conversion Rate" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblConversionRate" Text="44.1%" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+
+                                <!-- Total Fees Paid -->
+                                <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="Referral Fees Paid" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblReferralFees" Text="$645.00" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Top Referrers Card -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="10" Margin="0">
+                        <Grid RowDefinitions="Auto,Auto,*">
+                            <!-- Title -->
+                            <Label Grid.Row="0"
+                                   Text="Top Referrers:" 
+                                   FontSize="18" 
+                                   TextColor="#532cd4" 
+                                   FontAttributes="Bold" 
+                                   Margin="0,0,0,5" />
+
+                            <!-- Header Row -->
+                            <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto" Padding="0,0,0,8">
+                                <Label Grid.Column="0" Text="Rank" FontSize="14" FontAttributes="Bold" TextColor="#333333" WidthRequest="40"/>
+                                <Label Grid.Column="1" Text="Name" FontSize="14" FontAttributes="Bold" TextColor="#333333" Margin="10,0,0,0"/>
+                                <Label Grid.Column="2" Text="Redeemed" FontSize="14" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="End" Margin="0,0,10,0"/>
+                                <Label Grid.Column="3" Text="Earned" FontSize="14" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="End" WidthRequest="70"/>
+                            </Grid>
+
+                            <!-- Referrers List -->
+                            <CollectionView Grid.Row="2" x:Name="topReferrersCollection" 
+                                          ItemsSource="{Binding TopReferrers}"
+                                          HeightRequest="220">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" Padding="0,8">
+                                            <!-- Rank -->
+                                            <Frame Grid.Column="0" BackgroundColor="#532cd4" WidthRequest="30" HeightRequest="30" 
+                                                   CornerRadius="15" Padding="0" HorizontalOptions="Start">
+                                                <Label Text="{Binding Rank}" 
+                                                       HorizontalOptions="Center" 
+                                                       VerticalOptions="Center" 
+                                                       TextColor="White"
+                                                       FontAttributes="Bold"/>
+                                            </Frame>
+
+                                            <!-- User Name -->
+                                            <StackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                                                <Label Text="{Binding UserName}" FontSize="16" TextColor="#333333" />
+                                            </StackLayout>
+
+                                            <!-- Redeemed Count -->
+                                            <Label Grid.Column="2" 
+                                                   Text="{Binding RedeemedCount}" 
+                                                   FontSize="16" 
+                                                   TextColor="#333333" 
+                                                   HorizontalOptions="End"
+                                                   VerticalOptions="Center"
+                                                   Margin="0,0,15,0"/>
+
+                                            <!-- Amount Earned -->
+                                            <Label Grid.Column="3" 
+                                                   Text="{Binding AmountEarned, StringFormat='${0}'}" 
+                                                   FontSize="16" 
+                                                   TextColor="#532cd4"
+                                                   FontAttributes="Bold"
+                                                   HorizontalOptions="End"
+                                                   VerticalOptions="Center"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Deal Performance Card -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="10" Margin="0">
+                        <Grid RowDefinitions="Auto,Auto,*">
+                            <!-- Title -->
+                            <Label Grid.Row="0"
+                                   Text="Deal Performance:" 
+                                   FontSize="18" 
+                                   TextColor="#532cd4" 
+                                   FontAttributes="Bold" 
+                                   Margin="0,0,0,5" />
+
+                            <!-- Deal Performance Collection -->
+                            <CollectionView Grid.Row="1" x:Name="dealPerformanceCollection" 
+                                          ItemsSource="{Binding DealPerformance}">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame BackgroundColor="#f9f9f9" Margin="0,5" Padding="15" CornerRadius="8" HasShadow="False">
+                                            <Grid RowDefinitions="Auto,Auto,Auto">
+                                                <!-- Deal Title and Status -->
+                                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                                    <Label Grid.Column="0" 
+                                                           Text="{Binding DealTitle}" 
+                                                           FontSize="16" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="#333333"/>
+
+                                                    <Frame Grid.Column="1" 
+                                                           BackgroundColor="{Binding StatusColor}" 
+                                                           Padding="8,2" 
+                                                           CornerRadius="10"
+                                                           HorizontalOptions="End">
+                                                        <Label Text="{Binding Status}" 
+                                                               TextColor="White" 
+                                                               FontSize="12"
+                                                               FontAttributes="Bold"/>
+                                                    </Frame>
+                                                </Grid>
+
+                                                <!-- Deal Stats -->
+                                                <Grid Grid.Row="1" ColumnDefinitions="*,*,*" Margin="0,10,0,0">
+                                                    <StackLayout Grid.Column="0">
+                                                        <Label Text="Sent" FontSize="12" TextColor="#b8b8b8" />
+                                                        <Label Text="{Binding SentCount}" FontSize="16" TextColor="#333333" />
+                                                    </StackLayout>
+
+                                                    <StackLayout Grid.Column="1">
+                                                        <Label Text="Redeemed" FontSize="12" TextColor="#b8b8b8" />
+                                                        <Label Text="{Binding RedeemedCount}" FontSize="16" TextColor="#333333" />
+                                                    </StackLayout>
+
+                                                    <StackLayout Grid.Column="2">
+                                                        <Label Text="Conv. Rate" FontSize="12" TextColor="#b8b8b8" />
+                                                        <Label Text="{Binding ConversionRate}" FontSize="16" TextColor="#333333" />
+                                                    </StackLayout>
+                                                </Grid>
+
+                                                <!-- Progress Bar -->
+                                                <Grid Grid.Row="2" RowDefinitions="Auto,Auto" Margin="0,10,0,0">
+                                                    <Label Text="Completion" FontSize="12" TextColor="#b8b8b8" />
+                                                    <ProgressBar Grid.Row="1" 
+                                                                Progress="{Binding CompletionRate}" 
+                                                                ProgressColor="#532cd4" 
+                                                                HeightRequest="10"/>
+                                                </Grid>
+                                            </Grid>
+                                        </Frame>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Recent Transactions Card -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="10" Margin="0">
+                        <Grid RowDefinitions="Auto,Auto,*">
+                            <!-- Title and View All -->
+                            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="Recent Transactions:" 
+                                       FontSize="18" 
+                                       TextColor="#532cd4" 
+                                       FontAttributes="Bold" />
+
+                                <Label Grid.Column="1"
+                                       Text="View All" 
+                                       FontSize="14" 
+                                       TextColor="#532cd4"
+                                       VerticalOptions="Center">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnViewAllTransactionsTapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+
+                            <!-- Transactions Header -->
+                            <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" Margin="0,8,0,0">
+                                <Label Grid.Column="0" Text="Referrer" FontSize="14" FontAttributes="Bold" TextColor="#333333" />
+                                <Label Grid.Column="1" Text="Date" FontSize="14" FontAttributes="Bold" TextColor="#333333" Margin="0,0,20,0" />
+                                <Label Grid.Column="2" Text="Fee" FontSize="14" FontAttributes="Bold" TextColor="#333333" HorizontalOptions="End" />
+                            </Grid>
+
+                            <!-- Transactions List -->
+                            <CollectionView Grid.Row="2" 
+                                          x:Name="recentTransactionsCollection" 
+                                          ItemsSource="{Binding RecentTransactions}"
+                                          HeightRequest="200">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,10">
+                                            <!-- Referrer Name and Deal Name -->
+                                            <StackLayout Grid.Column="0">
+                                                <Label Text="{Binding ReferrerName}" FontSize="16" TextColor="#333333" />
+                                                <Label Text="{Binding DealName}" FontSize="12" TextColor="#b8b8b8" />
+                                            </StackLayout>
+
+                                            <!-- Transaction Date -->
+                                            <Label Grid.Column="1" 
+                                                   Text="{Binding TransactionDate}" 
+                                                   FontSize="14" 
+                                                   TextColor="#666666"
+                                                   VerticalOptions="Center"
+                                                   Margin="0,0,20,0"/>
+
+                                            <!-- Fee Paid -->
+                                            <Label Grid.Column="2" 
+                                                   Text="{Binding FeePaid, StringFormat='${0}'}" 
+                                                   FontSize="16" 
+                                                   TextColor="#532cd4"
+                                                   FontAttributes="Bold"
+                                                   HorizontalOptions="End"
+                                                   VerticalOptions="Center"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Grid>
+                    </Frame>
+
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Loading Overlay -->
+        <Grid x:Name="LoadingOverlay" 
+              IsVisible="True"
+              BackgroundColor="White">
+            <VerticalStackLayout HorizontalOptions="Center" 
+                               VerticalOptions="Center">
+                <ActivityIndicator IsRunning="True"
+                                 Color="#532cd4"
+                                 HeightRequest="50"
+                                 WidthRequest="50"/>
+                <Label Text="Loading..."
+                       TextColor="#532cd4"
+                       Margin="0,10,0,0"
+                       FontSize="16"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+
+</ContentPage>

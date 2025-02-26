@@ -1,0 +1,33 @@
+﻿using ReferralApp128;
+
+namespace ReferralApp128
+{
+    public partial class AppShell : Shell
+    {
+        public AppShell()
+        {
+            InitializeComponent();
+            RouteManager.RegisterRoutes();
+            Navigating += OnShellNavigating;
+            GoToAsync($"//{RouteManager.Home}");
+        }
+
+        private async void OnShellNavigating(object? sender, ShellNavigatingEventArgs e)
+        {
+            if (e.Source == ShellNavigationSource.ShellSectionChanged)
+            {
+                var currentItem = CurrentItem;
+                if (currentItem?.CurrentItem != null)
+                {
+                    var navigation = currentItem.CurrentItem.Navigation;
+                    if (navigation.NavigationStack.Count > 1)
+                    {
+                        e.Cancel();
+                        await navigation.PopToRootAsync(false);
+                        await GoToAsync(e.Target.Location.ToString());
+                    }
+                }
+            }
+        }
+    }
+}

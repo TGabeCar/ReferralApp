@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp128.BusinessPayment"
+             Title="Payments"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Amount Section -->
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Current balance:"
+                       FontSize="14" 
+                       TextColor="Gray" 
+                       HorizontalOptions="Center" />
+                <Label Text="$694.50"
+                       FontSize="30" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center" 
+                       TextColor="Black" />
+            </VerticalStackLayout>
+
+            <!-- Subtitle -->
+            <Label Text="Below is your financial summary"
+                   FontSize="14" 
+                   HorizontalOptions="Center" 
+                   TextColor="Gray" />
+
+            <!-- Transfer Fee Information -->
+            <Frame CornerRadius="10" BackgroundColor="#EEF7FF" Padding="10" Margin="0,10,0,20">
+                <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Image Source="warning_icon.png"
+                           WidthRequest="20"
+                           HeightRequest="20" />
+                    <Label Text="Check your email for information on tax requirements." 
+                           FontSize="12" 
+                           TextColor="#532cd4" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Transfer Details with Dividers -->
+            <Frame CornerRadius="10" BorderColor="#DDDDDD" Padding="10">
+                <VerticalStackLayout Spacing="10">
+                    <!-- Transfer to -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <Label Text="Card Number"
+                               FontSize="14" 
+                               TextColor="Gray" 
+                               VerticalOptions="Center" 
+                               Grid.Column="0" />
+                        <HorizontalStackLayout Grid.Column="1" HorizontalOptions="End">
+                            <Image Source="visa_icon.png"
+                                   WidthRequest="30" 
+                                   HeightRequest="30" 
+                                   Aspect="AspectFill" 
+                                   Margin="0,0,10,0"/>
+                            <Label Text="****-****-****-1234"
+                                   FontSize="14" 
+                                   FontAttributes="Bold" 
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#DDDDDD" />
+
+                    <!-- Transfer Amount -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <Label Text="Card Name"
+                               FontSize="14" 
+                               TextColor="Gray" 
+                               VerticalOptions="Center" 
+                               Grid.Column="0" />
+                        <Label Text="Personal Visa"
+                               FontSize="14" 
+                               FontAttributes="Bold" 
+                               VerticalOptions="Center" 
+                               Grid.Column="1" 
+                               HorizontalOptions="End" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#DDDDDD" />
+
+                    <!-- Time -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <Label Text="Total Paid"
+                               FontSize="14" 
+                               TextColor="Gray" 
+                               VerticalOptions="Center" 
+                               Grid.Column="0" />
+                        <Label Text="$12,364.02"
+                               FontSize="14" 
+                               FontAttributes="Bold" 
+                               VerticalOptions="Center" 
+                               Grid.Column="1" 
+                               HorizontalOptions="End" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#DDDDDD" />
+
+                    <!-- Category -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <Label Text="Total Spent"
+                               FontSize="14" 
+                               TextColor="Gray" 
+                               VerticalOptions="Center" 
+                               Grid.Column="0" />
+                        <Label Text="$11,669.52"
+                               FontSize="14" 
+                               FontAttributes="Bold" 
+                               VerticalOptions="Center" 
+                               Grid.Column="1" 
+                               HorizontalOptions="End" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="#DDDDDD" />
+
+                    <!-- Notes -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <Label Text="Notes"
+                               FontSize="14" 
+                               TextColor="Gray" 
+                               VerticalOptions="Center" 
+                               Grid.Column="0" />
+                        <Label Text="#1 Restaurant in Your Area!"
+                               FontSize="14" 
+                               FontAttributes="Bold" 
+                               VerticalOptions="Center" 
+                               Grid.Column="1" 
+                               HorizontalOptions="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card 4 -->
+            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                <StackLayout Padding="10">
+                    <Label Text="Deals Used This Week:" FontSize="18" TextColor="#532cd4" />
+                    <Label Text="Daily earnings from referrals" FontSize="12" TextColor="#8d8beb"/>
+                    <!-- Minimalist Bar Graph -->
+                    <Grid ColumnSpacing="5" Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Text="Mon" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="Tue" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="2" Text="Wed" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="3" Text="Thu" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="4" Text="Fri" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="5" Text="Sat" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="0" Grid.Column="6" Text="Sun" HorizontalOptions="Center" TextColor="#888888" />
+                        <BoxView Grid.Row="1" Grid.Column="0" HeightRequest="50" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="1" HeightRequest="70" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="2" HeightRequest="45" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="3" HeightRequest="60" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="4" HeightRequest="90" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="5" HeightRequest="120" BackgroundColor="#532cd4" />
+                        <BoxView Grid.Row="1" Grid.Column="6" HeightRequest="100" BackgroundColor="#532cd4" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="5" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="7" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="2" Text="4" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="3" Text="6" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="4" Text="9" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="5" Text="12" HorizontalOptions="Center" TextColor="#888888" />
+                        <Label Grid.Row="2" Grid.Column="6" Text="10" HorizontalOptions="Center" TextColor="#888888" />
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Change Button -->
+            <Button Text="Change Banking Information"
+                    BackgroundColor="#EEF7FF"
+                    TextColor="#532cd4"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    FontSize="14"
+                    HorizontalOptions="Fill" />
+
+            <!-- Confirm Button -->
+            <Button Text="Withdrawl"
+                    BackgroundColor="#532cd4"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    FontSize="14"
+                    HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

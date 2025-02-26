@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp128.AmbassadorLevelsPage"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White"
+             Title="Ambassador Levels">
+
+    <ScrollView>
+        <StackLayout Padding="15" Spacing="15">
+
+            <!-- Level 1 -->
+            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="15">
+                <StackLayout Spacing="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Amateur Brand Ambassador" 
+                               FontSize="20" 
+                               TextColor="#532cd4" 
+                               FontAttributes="Bold"
+                               VerticalOptions="Start" />
+
+                        <Frame Grid.Column="1" 
+                               BackgroundColor="#532cd4" 
+                               CornerRadius="15" 
+                               Padding="10,5"
+                               HeightRequest="30"
+                               VerticalOptions="Start"
+                               HorizontalOptions="End">
+                            <Label Text="Level 1" 
+                                   FontSize="14" 
+                                   TextColor="White" 
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center" />
+                        </Frame>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#f0f0f0" />
+
+                    <Label Text="Just starting your journey as a brand advocate. Share deals with friends and family to build your network." 
+                           FontSize="16" 
+                           TextColor="#333333" />
+
+                    <Label Text="Requirements:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• 1-5 successful referrals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Complete profile setup" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="Rewards:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• Basic reward points for each referral" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Access to standard deals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Level 2 -->
+            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="15">
+                <StackLayout Spacing="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Rising Brand Ambassador" 
+                               FontSize="20" 
+                               TextColor="#532cd4" 
+                               FontAttributes="Bold"
+                               VerticalOptions="Start" />
+
+                        <Frame Grid.Column="1" 
+                               BackgroundColor="#532cd4" 
+                               CornerRadius="15" 
+                               Padding="10,5"
+                               HeightRequest="30"
+                               VerticalOptions="Start"
+                               HorizontalOptions="End">
+                            <Label Text="Level 2" 
+                                   FontSize="14" 
+                                   TextColor="White" 
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center" />
+                        </Frame>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#f0f0f0" />
+
+                    <Label Text="You're making progress! Your network is growing and you're becoming a trusted source for recommendations." 
+                           FontSize="16" 
+                           TextColor="#333333" />
+
+                    <Label Text="Requirements:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• 6-15 successful referrals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• At least 3 different companies referred" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="Rewards:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• Enhanced reward points (1.2x multiplier)" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Access to special monthly deals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Level 3 -->
+            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="15">
+                <StackLayout Spacing="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Established Brand Ambassador" 
+                               FontSize="20" 
+                               TextColor="#532cd4" 
+                               FontAttributes="Bold"
+                               VerticalOptions="Start" />
+
+                        <Frame Grid.Column="1" 
+                               BackgroundColor="#532cd4" 
+                               CornerRadius="15" 
+                               Padding="10,5"
+                               HeightRequest="30"
+                               VerticalOptions="Start"
+                               HorizontalOptions="End">
+                            <Label Text="Level 3" 
+                                   FontSize="14" 
+                                   TextColor="White" 
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center" />
+                        </Frame>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#f0f0f0" />
+
+                    <Label Text="You've built a solid reputation as a trusted advisor. Your recommendations carry weight and your network values your insights." 
+                           FontSize="16" 
+                           TextColor="#333333" />
+
+                    <Label Text="Requirements:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• 16-30 successful referrals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• At least 5 different companies referred" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Maintain 70% conversion rate" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="Rewards:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• Premium reward points (1.5x multiplier)" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Access to exclusive deals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Early access to new partner offerings" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Level 4 -->
+            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="15">
+                <StackLayout Spacing="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Experienced Brand Ambassador" 
+                               FontSize="20" 
+                               TextColor="#532cd4" 
+                               FontAttributes="Bold"
+                               VerticalOptions="Start" />
+
+                        <Frame Grid.Column="1" 
+                               BackgroundColor="#532cd4" 
+                               CornerRadius="15" 
+                               Padding="10,5"
+                               HeightRequest="30"
+                               VerticalOptions="Start"
+                               HorizontalOptions="End">
+                            <Label Text="Level 4" 
+                                   FontSize="14" 
+                                   TextColor="White" 
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center" />
+                        </Frame>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#f0f0f0" />
+
+                    <Label Text="You're an elite ambassador with significant influence. Your referrals consistently convert, and partners value your ability to drive quality engagement." 
+                           FontSize="16" 
+                           TextColor="#333333" />
+
+                    <Label Text="Requirements:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• 31+ successful referrals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• At least 8 different companies referred" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Maintain 80% conversion rate" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Active for at least 3 months" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="Rewards:" 
+                           FontSize="16" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="• Elite reward points (2x multiplier)" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Access to all exclusive and limited deals" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Priority customer support" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+
+                    <Label Text="• Opportunity to provide feedback on new features" 
+                           FontSize="15" 
+                           TextColor="#333333" 
+                           Margin="15,0,0,0" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Info Section -->
+            <Frame BackgroundColor="#f0f0f0" CornerRadius="10" HasShadow="False" Padding="15" Margin="0,5,0,20">
+                <StackLayout Spacing="10">
+                    <Label Text="How It Works" 
+                           FontSize="18" 
+                           TextColor="#532cd4" 
+                           FontAttributes="Bold" />
+
+                    <Label Text="Your ambassador level is automatically updated as you meet the requirements. Keep sharing quality referrals to climb the ranks and unlock greater rewards!" 
+                           FontSize="15" 
+                           TextColor="#333333" />
+
+                    <Label Text="Note: Successful referrals are counted when your referred friend completes their first transaction using your referral link." 
+                           FontSize="14" 
+                           TextColor="#666666" 
+                           FontAttributes="Italic" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

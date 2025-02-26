@@ -8,7 +8,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 
 
-namespace ReferralApp123
+namespace ReferralApp128
 {
     public class Company : INotifyPropertyChanged
     {

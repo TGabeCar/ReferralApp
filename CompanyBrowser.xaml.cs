@@ -6,7 +6,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Xml.Linq;
 
-namespace ReferralApp123;
+namespace ReferralApp128;
 
 public partial class CompanyBrowser : ContentPage
 {
@@ -214,7 +214,7 @@ public partial class CompanyBrowser : ContentPage
                 CompanyCache.SetCompanyDetails(selectedCompany.UserId, companyDetails);
 
                 // Navigate after data is ready
-                await Shell.Current.GoToAsync($"CompanyDetailsPage?companyId={selectedCompany.UserId}");
+                await Shell.Current.GoToAsync($"{RouteManager.CompanyDetails}?companyId={selectedCompany.UserId}");
             }
             catch (Exception ex)
             {

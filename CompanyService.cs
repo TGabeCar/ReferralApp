@@ -8,7 +8,7 @@ using Microsoft.Maui.Devices.Sensors;
 using System.Collections.ObjectModel;
 
 
-namespace ReferralApp123
+namespace ReferralApp128
 {
     public interface ICompanyService
     {

@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp128.BusinessSettings"
+             Title="Settings"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White"
+             BackgroundColor="White">
+    <ContentPage.Resources>
+        <Style TargetType="Switch">
+            <Setter Property="OnColor" Value="#b0a2e0" />
+            <Setter Property="ThumbColor" Value="#532cd4" />
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#1a1a1a" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+        <Style TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="15" />
+            <Setter Property="Margin" Value="0,0,0,15" />
+            <Setter Property="HasShadow" Value="True" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#532cd4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Margin" Value="0,5,0,5" />
+            <Setter Property="HeightRequest" Value="45" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="0">
+            <!-- Profile Section -->
+            <StackLayout Margin="0,20,0,30" Spacing="10" HorizontalOptions="Center">
+                <Frame HeightRequest="120" 
+                       WidthRequest="120" 
+                       CornerRadius="60" 
+                       Padding="0" 
+                       IsClippedToBounds="True"
+                       Margin="0,0,0,5">
+                    <Image x:Name="ProfileImage"
+       Source="dotnet_bot.png"
+       Aspect="AspectFill"/>
+                </Frame>
+
+                <!-- Smaller Edit Button -->
+                <Button Text="Edit Profile Picture"
+                        BackgroundColor="#FFFFFF"
+                        TextColor="#532cd4"
+                        BorderColor="#532cd4"
+                        BorderWidth="1"
+                        CornerRadius="15"
+                        FontSize="12"
+                        Padding="2"
+                        HeightRequest="25"
+                        WidthRequest="125"
+                        Clicked="OnChangeProfilePictureClicked"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Start"/>
+                <Label Text="" 
+                       x:Name="lblName"
+                       FontAttributes="Bold" 
+                       FontSize="20"
+                       HorizontalOptions="Center"/>
+                <Label Text="" 
+                       x:Name="lblEmail"
+                       TextColor="#666666" 
+                       FontSize="14"
+                       HorizontalOptions="Center"/>
+            </StackLayout>
+
+
+            <!-- Bio Section -->
+            <Frame>
+                <StackLayout Spacing="10">
+                    <Label Text="Bio" 
+               FontAttributes="Bold"/>
+                    <Editor x:Name="txtBio"
+                Placeholder="Add a few words about yourself" 
+                PlaceholderColor="#999999"
+                BackgroundColor="Transparent"
+                AutoSize="TextChanges"
+                MaxLength="300"
+                HeightRequest="100"/>
+                    <Button Text="Save Bio" 
+                Clicked="OnBioSaveClicked"
+                Margin="0,10,0,0"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Hours Section -->
+            <Frame>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHoursButtonClicked" />
+                        </Grid.GestureRecognizers>
+
+                        <Label Grid.Column="0"
+                   Text="Business Hours" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="#333333" 
+                   VerticalOptions="Center" 
+                   Margin="0,0,10,0" />
+
+                        <Label Grid.Column="1"
+                   x:Name="hoursArrow" 
+                   Text="▼" 
+                   FontSize="20" 
+                   TextColor="#333333" 
+                   VerticalOptions="Center" />
+                    </Grid>
+
+                    <StackLayout x:Name="hoursEditStack" 
+                     Grid.Row="1" 
+                     IsVisible="False"
+                     Spacing="10" 
+                     Margin="0,10,0,0">
+                        <!-- Monday -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="Mon" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="mondayOpen" Placeholder="9:00 AM"/>
+                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                            <Entry Grid.Column="3" x:Name="mondayClose" Placeholder="5:00 PM"/>
+                            <Switch Grid.Column="4" x:Name="mondayClosed" AutomationId="mondayClosed" Toggled="OnDayClosed"/>
+                        </Grid>
+
+                        <!-- Tuesday -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="Tue" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="tuesdayOpen" Placeholder="9:00 AM"/>
+                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                            <Entry Grid.Column="3" x:Name="tuesdayClose" Placeholder="5:00 PM"/>
+                            <Switch Grid.Column="4" x:Name="tuesdayClosed" AutomationId="tuesdayClosed" Toggled="OnDayClosed"/>
+                        </Grid>
+
+                        <!-- Wednesday -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="Wed" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="wednesdayOpen" Placeholder="9:00 AM"/>
+                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                            <Entry Grid.Column="3" x:Name="wednesdayClose" Placeholder="5:00 PM"/>
+                            <Switch Grid.Column="4" x:Name="wednesdayClosed" AutomationId="wednesdayClosed" Toggled="OnDayClosed"/>
+                        </Grid>
+
+                        <!-- Thursday -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="Thu" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="thursdayOpen" Placeholder="9:00 AM"/>
+                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                            <Entry Grid.Column="3" x:Name="thursdayClose" Placeholder="5:00 PM"/>
+                            <Switch Grid.Column="4" x:Name="thursdayClosed" AutomationId="thursdayClosed" Toggled="OnDayClosed"/>
+                        </Grid>
+
+                        <!-- Friday -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="Fri" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="fridayOpen" Placeholder="9:00 AM"/>
+                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                            <Entry Grid.Column="3" x:Name="fridayClose" Placeholder="5:00 PM"/>
+                            <Switch Grid.Column="4" x:Name="fridayClosed" AutomationId="fridayClosed" Toggled="OnDayClosed"/>
+                        </Grid>
+
+                        <!-- Saturday -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="Sat" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="saturdayOpen" Placeholder="9:00 AM"/>
+                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                            <Entry Grid.Column="3" x:Name="saturdayClose" Placeholder="5:00 PM"/>
+                            <Switch Grid.Column="4" x:Name="saturdayClosed" AutomationId="saturdayClosed" Toggled="OnDayClosed"/>
+                        </Grid>
+
+                        <!-- Sunday -->
+                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                            <Label Text="Sun" VerticalOptions="Center"/>
+                            <Entry Grid.Column="1" x:Name="sundayOpen" Placeholder="9:00 AM"/>
+                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                            <Entry Grid.Column="3" x:Name="sundayClose" Placeholder="5:00 PM"/>
+                            <Switch Grid.Column="4" x:Name="sundayClosed" AutomationId="sundayClosed" Toggled="OnDayClosed"/>
+                        </Grid>
+
+                        <Button Text="Save Hours" 
+                    Clicked="OnSaveHoursClicked"
+                    Margin="0,10,0,0"/>
+                    </StackLayout>
+                </Grid>
+            </Frame>
+            
+            <!-- My Deals Section -->
+            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" HeightRequest="85">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMyDealsTapped" />
+                </Frame.GestureRecognizers>
+                <Grid>
+                    <!-- Define the grid structure -->
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Referrer Level label -->
+                    <StackLayout Grid.Row="0" Grid.Column="0" Padding="10">
+                        <Label FontSize="18">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="View / Edit My Deals " TextColor="#532cd4" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </StackLayout>
+
+                    <!-- ImageButton -->
+                    <ImageButton 
+                        Grid.Row="0" 
+                        Grid.Column="1" 
+                        Source="purple_arrow_icon.png" 
+                        BackgroundColor="Transparent" 
+                        WidthRequest="24" 
+                        HeightRequest="24" 
+                        Clicked="OnMyDealsTapped" 
+                        HorizontalOptions="End" 
+                        VerticalOptions="Center" 
+                        Margin="0,0,0,0"/>
+                </Grid>
+            </Frame>
+
+            <!-- Chat Notifications Section -->
+            <Frame>
+                <StackLayout Spacing="15">
+                    <Label Text="Chat Notifications" 
+                           FontAttributes="Bold"/>
+                    <Grid RowSpacing="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Business Account" 
+                               Grid.Row="0" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="0" 
+                                Grid.Column="1"/>
+
+                        <Label Text="Developer Account" 
+                               Grid.Row="1" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="1" 
+                                Grid.Column="1"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Calls Section -->
+            <Frame>
+                <StackLayout Spacing="15">
+                    <Label Text="Notfications" 
+                           FontAttributes="Bold"/>
+                    <Grid RowSpacing="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label Text="Sounds" 
+                               Grid.Row="0" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="0" 
+                                Grid.Column="1"/>
+
+                        <Label Text="Vibrate" 
+                               Grid.Row="1" 
+                               VerticalOptions="Center"/>
+                        <Switch Grid.Row="1" 
+                                Grid.Column="1"/>
+
+                        <Label Text="Emails" 
+                               Grid.Row="2" 
+                               VerticalOptions="Center"/>
+                        <Image Source="arrow_icon.png" 
+                               Grid.Row="2"
+                               Grid.Column="1" 
+                               HeightRequest="20" 
+                               WidthRequest="20"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <Frame>
+                <StackLayout Spacing="10">
+                    <Button Text="Restore Default Settings"
+                            Clicked="OnDefaultClicked"/>
+                    <Button Text="Log Out"
+                            BackgroundColor="#ff4444"
+                            Clicked="OnLogOutClicked"/>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

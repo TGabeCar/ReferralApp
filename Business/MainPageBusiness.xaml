@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp128.MainPageBusiness"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White">
+    <Grid>
+        <!-- Main Content Grid -->
+        <Grid x:Name="MainContent" IsVisible="False">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Business User Card -->
+            <Frame BackgroundColor="#532cd4" CornerRadius="10" HasShadow="True" Padding="15" Margin="10">
+                <StackLayout Orientation="Horizontal" Spacing="15">
+                    <Frame WidthRequest="70" HeightRequest="70" CornerRadius="35" BackgroundColor="#cccccc">
+                        <!-- Placeholder for Business Profile Picture -->
+                        <Image x:Name="imgBusinessProfile" Source="business_icon.jpg" Aspect="AspectFill" WidthRequest="70" HeightRequest="70" />
+                    </Frame>
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                        <Label x:Name="lblBusinessName" Text="Business Name" FontSize="20" TextColor="White" />
+                        <Label x:Name="lblBusinessType" Text="Business Type" FontSize="14" TextColor="#b8b8b8" />
+                        <Label x:Name="lblBusinessLocation" Text="Business Location" FontSize="14" TextColor="#b8b8b8" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Main Content -->
+            <ScrollView Grid.Row="1">
+                <StackLayout Padding="10" Spacing="10">
+
+                    <!-- Check-in User Card -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" HeightRequest="85">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCheckInUserTapped" />
+                        </Frame.GestureRecognizers>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Check-in User Label -->
+                            <StackLayout Grid.Row="0" Grid.Column="0" Padding="10">
+                                <Label FontSize="18">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Check-in a Customer" TextColor="#532cd4" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </StackLayout>
+
+                            <!-- ImageButton -->
+                            <ImageButton 
+                                Grid.Row="0" 
+                                Grid.Column="1" 
+                                Source="purple_arrow_icon.png" 
+                                BackgroundColor="Transparent" 
+                                WidthRequest="24" 
+                                HeightRequest="24" 
+                                Clicked="OnCheckInUserTapped" 
+                                HorizontalOptions="End" 
+                                VerticalOptions="Center" 
+                                Margin="0,0,0,0"/>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Currently Checked-in Users Card -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="8" Margin="0">
+                        <Grid RowDefinitions="Auto,Auto,*">
+                            <!-- Title -->
+                            <Label Grid.Row="0"
+                                   Text="Currently Checked-in:" 
+                                   FontSize="18" 
+                                   TextColor="#532cd4" 
+                                   FontAttributes="Bold" 
+                                   Margin="0,0,0,2" />
+
+                            <!-- Counter and View All -->
+                            <StackLayout Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                <Label x:Name="lblCheckedInCount" 
+                                       Text="5 customers" 
+                                       TextColor="#333333" 
+                                       FontSize="14" 
+                                       VerticalOptions="Center"/>
+                                <Label Text="View All" 
+                                       TextColor="#532cd4" 
+                                       FontSize="14" 
+                                       VerticalOptions="Center" 
+                                       HorizontalOptions="EndAndExpand">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnViewAllCheckedInTapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </StackLayout>
+
+                            <!-- ScrollView with CollectionView -->
+                            <ScrollView Grid.Row="2"
+                                       Orientation="Vertical" 
+                                       VerticalScrollBarVisibility="Never"
+                                       HeightRequest="200">
+                                <CollectionView x:Name="checkedInUsersCollection" 
+                                              ItemsSource="{Binding CheckedInUsers}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Frame Margin="0,3" Padding="10" BackgroundColor="#f9f9f9" CornerRadius="8" HasShadow="False">
+                                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                                    <!-- User Image -->
+                                                    <Frame Grid.Column="0" WidthRequest="40" HeightRequest="40" CornerRadius="20" 
+                                                           BackgroundColor="#e0e0e0" Padding="0" IsClippedToBounds="True">
+                                                        <Image Source="{Binding UserImage}" Aspect="AspectFill" />
+                                                    </Frame>
+
+                                                    <!-- User Info -->
+                                                    <StackLayout Grid.Column="1" Margin="10,0" VerticalOptions="Center">
+                                                        <Label Text="{Binding UserName}" FontSize="16" FontAttributes="Bold" TextColor="#333333" />
+                                                        <Label Text="{Binding CheckInTime}" FontSize="12" TextColor="#b8b8b8" />
+                                                    </StackLayout>
+
+                                                    <!-- Action Button -->
+                                                    <Button Grid.Column="2" 
+                                                            Text="Complete" 
+                                                            BackgroundColor="#532cd4" 
+                                                            TextColor="White" 
+                                                            CornerRadius="5" 
+                                                            HeightRequest="35" 
+                                                            WidthRequest="90"
+                                                            Clicked="OnCompleteCheckInClicked"
+                                                            CommandParameter="{Binding UserId}" />
+                                                </Grid>
+                                            </Frame>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </ScrollView>
+
+                            <!-- No Items Label -->
+                            <Label Grid.Row="2"
+                                   x:Name="lblNoCheckedInUsers"
+                                   Text="No customers currently checked in" 
+                                   FontSize="15" 
+                                   TextColor="#b8b8b8" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"
+                                   IsVisible="False" />
+                        </Grid>
+                    </Frame>
+
+                    <!-- Today's Stats Card -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="12" Margin="0">
+                        <Grid RowDefinitions="Auto,*">
+                            <!-- Title -->
+                            <Label Grid.Row="0"
+                                   Text="Today's Stats:" 
+                                   FontSize="18" 
+                                   TextColor="#532cd4" 
+                                   FontAttributes="Bold" 
+                                   Margin="0,0,0,10" />
+
+                            <!-- Stats Grid -->
+                            <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="*,*">
+                                <!-- Visits -->
+                                <Frame Grid.Row="0" Grid.Column="0" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="Visits" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblVisitsCount" Text="24" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+
+                                <!-- Deals Redeemed -->
+                                <Frame Grid.Row="0" Grid.Column="1" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="Deals Redeemed" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblDealsRedeemedCount" Text="12" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+
+                                <!-- New Customers -->
+                                <Frame Grid.Row="1" Grid.Column="0" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="New Customers" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblNewCustomersCount" Text="8" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+
+                                <!-- Revenue -->
+                                <Frame Grid.Row="1" Grid.Column="1" BackgroundColor="#f9f9f9" Margin="5" Padding="10" CornerRadius="8" HasShadow="False">
+                                    <StackLayout>
+                                        <Label Text="Est. Revenue" FontSize="14" TextColor="#b8b8b8" />
+                                        <Label x:Name="lblRevenueAmount" Text="$1,240" FontSize="24" TextColor="#532cd4" FontAttributes="Bold" />
+                                    </StackLayout>
+                                </Frame>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Active Deals Card -->
+                    <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" Padding="8" Margin="0">
+                        <Grid RowDefinitions="Auto,Auto,*">
+                            <!-- Title -->
+                            <Label Grid.Row="0"
+                                   Text="Active Deals:" 
+                                   FontSize="18" 
+                                   TextColor="#532cd4" 
+                                   FontAttributes="Bold" 
+                                   Margin="0,0,0,2" />
+
+                            <!-- Button to create new deal -->
+                            <Button Grid.Row="1" 
+                                    Text="Create New Deal" 
+                                    BackgroundColor="#532cd4" 
+                                    TextColor="White" 
+                                    CornerRadius="5" 
+                                    HorizontalOptions="End"
+                                    Margin="0,0,0,10"
+                                    Clicked="OnCreateDealClicked" />
+
+                            <!-- ScrollView with CollectionView -->
+                            <ScrollView Grid.Row="2"
+                                       Orientation="Horizontal" 
+                                       HorizontalScrollBarVisibility="Never">
+                                <CollectionView x:Name="activeDealsCollection" 
+                                              ItemsSource="{Binding ActiveDeals}" 
+                                              ItemsLayout="HorizontalList">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <!-- Individual Card -->
+                                            <Frame WidthRequest="150" 
+                                                   HeightRequest="180" 
+                                                   CornerRadius="8" 
+                                                   HasShadow="False" 
+                                                   Padding="10" 
+                                                   Margin="3" 
+                                                   BackgroundColor="#f9f9f9">
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Tapped="OnDealTapped" />
+                                                </Frame.GestureRecognizers>
+                                                <StackLayout Spacing="5">
+                                                    <Label Text="{Binding DealTitle}" 
+                                                           FontSize="16" 
+                                                           FontAttributes="Bold"
+                                                           TextColor="#333333" 
+                                                           LineBreakMode="TailTruncation" />
+
+                                                    <Label Text="{Binding DealDescription}" 
+                                                           FontSize="14"
+                                                           TextColor="#666666" 
+                                                           LineBreakMode="TailTruncation"
+                                                           MaxLines="2" />
+
+                                                    <BoxView HeightRequest="1" 
+                                                             BackgroundColor="#e0e0e0" 
+                                                             Margin="0,8" />
+
+                                                    <Label Text="{Binding UsageCount, StringFormat='{0} uses'}" 
+                                                           FontSize="14"
+                                                           TextColor="#b8b8b8" />
+
+                                                    <Label Text="{Binding ExpiryDate, StringFormat='Expires: {0:MM/dd/yyyy}'}" 
+                                                           FontSize="14"
+                                                           TextColor="#b8b8b8" />
+                                                </StackLayout>
+                                            </Frame>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </ScrollView>
+
+                            <!-- No Items Label -->
+                            <Label Grid.Row="2"
+                                   x:Name="lblNoActiveDeals"
+                                   Text="No active deals. Create one now!" 
+                                   FontSize="15" 
+                                   TextColor="#b8b8b8" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"
+                                   IsVisible="False" />
+                        </Grid>
+                    </Frame>
+
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Loading Overlay -->
+        <Grid x:Name="LoadingOverlay" 
+              IsVisible="True"
+              BackgroundColor="White">
+            <VerticalStackLayout HorizontalOptions="Center" 
+                               VerticalOptions="Center">
+                <ActivityIndicator IsRunning="True"
+                                 Color="#532cd4"
+                                 HeightRequest="50"
+                                 WidthRequest="50"/>
+                <Label Text="Loading..."
+                       TextColor="#532cd4"
+                       Margin="0,10,0,0"
+                       FontSize="16"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="ReferralApp128.AppShellBusiness"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:ReferralApp128"
+    Shell.FlyoutBehavior="Disabled"
+    Title="ReferralApp128"
+    Shell.TabBarBackgroundColor="#522cd4" 
+    Shell.TabBarForegroundColor="White"
+    Shell.TabBarTitleColor="White"
+    Shell.TabBarUnselectedColor="Gray">
+    <!-- Define the bottom tab bar -->
+    <TabBar>
+        <!-- Explore Tab -->
+        <ShellContent Title="Explore"
+                  Icon="office_icon.png"
+                  Route="{x:Static local:RouteManager.Explore}"
+                  ContentTemplate="{DataTemplate local:CompanyBrowser}" />
+        <!-- Referrals Tab -->
+        <ShellContent Title="Statistics"
+                  Icon="graph_icon.png"
+                  Route="{x:Static local:RouteManager.UserStats}"
+                  ContentTemplate="{DataTemplate local:UserStats}" />
+        <!-- Home Tab -->
+        <ShellContent Title="Home"
+                  Icon="home_icon.png"
+                  Route="{x:Static local:RouteManager.BusinessHome}"
+                  ContentTemplate="{DataTemplate local:MainPageBusiness}" />
+        <!-- Payments Tab -->
+        <ShellContent Title="My Payments"
+                  Icon="money_icon.png"
+                  Route="{x:Static local:RouteManager.BusinessPayments}"
+                  ContentTemplate="{DataTemplate local:BusinessPayment}" />
+        <!-- Settings Tab -->
+        <ShellContent Title="Settings"
+                  Icon="settings_icon.png"
+                  Route="{x:Static local:RouteManager.BusinessSettings}"
+                  ContentTemplate="{DataTemplate local:BusinessSettings}" />
+    </TabBar>
+    
+</Shell>

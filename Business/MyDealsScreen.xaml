@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp128.MyDealsScreen"
+             Title="My Deals"
+             Shell.BackgroundColor="#532cd4"
+             Shell.TitleColor="White">
+
+    <ScrollView>
+        <StackLayout Padding="10" Spacing="10">
+            <!-- Header Section -->
+            <Frame BackgroundColor="White" 
+                   CornerRadius="10" 
+                   HasShadow="True" 
+                   Padding="15"
+                   Margin="0,0,0,10">
+                <StackLayout>
+                    <Label Text="Active Deals" 
+                           FontSize="24" 
+                           FontAttributes="Bold" 
+                           TextColor="#532cd4"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Your current referral opportunities" 
+                           FontSize="16" 
+                           TextColor="#666666"
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Deals Collection -->
+            <CollectionView x:Name="dealsCollectionView"
+                          ItemsSource="{Binding ReferralDeals}">
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="20">
+                        <Label Text="No active deals available"
+                               FontSize="18"
+                               TextColor="#666666"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Check back later for new opportunities"
+                               FontSize="14"
+                               TextColor="#999999"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#f9f9f9" 
+                               CornerRadius="8" 
+                               HasShadow="False"
+                               Margin="0,0,0,8"
+                               Padding="12">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnDealSelected"/>
+                            </Frame.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto, Auto, Auto" 
+                                  ColumnDefinitions="*, Auto"
+                                  RowSpacing="20"
+                                  ColumnSpacing="10">
+
+                                <!-- Company Name -->
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Text="{Binding Title}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#333333"
+                                       HorizontalOptions="Start"/>
+
+                                <!-- Dollar Amount -->
+                                <Label Grid.Row="0" 
+                                       Grid.Column="1" 
+                                       Text="{Binding DollarAmount}" 
+                                       FontSize="14" 
+                                       TextColor="#532cd4" 
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="End"
+                                       HorizontalTextAlignment="End"
+                                       MinimumWidthRequest="50"
+                                       MaximumWidthRequest="150"/>
+
+                                <!-- Deal Description -->
+                                <Label Grid.Row="1" 
+                                       Grid.Column="0" 
+                                       Grid.ColumnSpan="2"
+                                       Text="{Binding Description}" 
+                                       FontSize="14" 
+                                       TextColor="#666666"
+                                       LineBreakMode="WordWrap"/>
+
+                                <!-- Status -->
+                                <Label Grid.Row="2" 
+                                       Grid.Column="0" 
+                                       Text="{Binding Subtitle}" 
+                                       FontSize="14" 
+                                       TextColor="Green"
+                                       LineBreakMode="WordWrap"
+                                       VerticalOptions="End"/>
+
+                                <!-- Expiration -->
+                                <Label Grid.Row="2" 
+                                       Grid.Column="1" 
+                                       Text="{Binding ExpirationDate}" 
+                                       FontSize="14" 
+                                       TextColor="#666666" 
+                                       LineBreakMode="WordWrap"
+                                       VerticalOptions="End"
+                                       HorizontalOptions="End"
+                                       HorizontalTextAlignment="End"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

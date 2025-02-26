@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Devices.Sensors;
 
-namespace ReferralApp123
+namespace ReferralApp128
 {
     public static class MauiProgram
     {
@@ -17,30 +17,57 @@ namespace ReferralApp123
                 });
 
             // Register services
-            builder.Services.AddSingleton<IGeolocation>(Geolocation.Default);
-            builder.Services.AddSingleton<IGeocoding>(Geocoding.Default);
-            builder.Services.AddSingleton<LocationService>();
-            //builder.Services.AddSingleton<ICompanyService, CompanyService>();
-            builder.Services.AddSingleton<CompanyService>();
-
+            RegisterServices(builder.Services);
 
             // Register pages
-            builder.Services.AddTransient<MainPage>();
-            builder.Services.AddTransient<CompanyBrowser>();
-            builder.Services.AddTransient<CompanyDetails>();
-            builder.Services.AddTransient<ReferencesPage>();
-            builder.Services.AddTransient<Payment>();
-            builder.Services.AddTransient<Settings>();
-            builder.Services.AddTransient<ReferralCode>();
-            builder.Services.AddTransient<Registration>();
-            builder.Services.AddTransient<ForgotPassword>();
-            builder.Services.AddTransient<LoginPage>();
-            builder.Services.AddTransient<RedeemCode>();
+            RegisterPages(builder.Services);
 
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+
             return builder.Build();
+        }
+
+        private static void RegisterServices(IServiceCollection services)
+        {
+            // Location services
+            services.AddSingleton<IGeolocation>(Geolocation.Default);
+            services.AddSingleton<IGeocoding>(Geocoding.Default);
+            services.AddSingleton<LocationService>();
+
+            // Business services
+            services.AddSingleton<CompanyService>();
+        }
+
+        private static void RegisterPages(IServiceCollection services)
+        {
+            // Register shells
+            services.AddTransient<AppShell>();
+            services.AddTransient<AppShellBusiness>();
+
+            // Common pages
+            services.AddTransient<LoginPage>();
+            services.AddTransient<Registration>();
+            services.AddTransient<ForgotPassword>();
+            services.AddTransient<CompanyBrowser>();
+            services.AddTransient<CompanyDetails>();
+            services.AddTransient<ReferencesPage>();
+            services.AddTransient<ReferralCode>();
+            services.AddTransient<RedeemCode>();
+
+            // Regular user pages
+            services.AddTransient<MainPage>();
+            services.AddTransient<Payment>();
+            services.AddTransient<Settings>();
+            services.AddTransient<AmbassadorLevelsPage>(); 
+
+            // Business user pages
+            services.AddTransient<MainPageBusiness>();
+            services.AddTransient<BusinessPayment>();
+            services.AddTransient<BusinessSettings>();
+            services.AddTransient<MyDealsScreen>();
+            services.AddTransient<UserStats>(); 
         }
     }
 }

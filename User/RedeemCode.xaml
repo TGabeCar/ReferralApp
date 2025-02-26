@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReferralApp128.RedeemCode"
+             Title="Redeem Code">
+    <Grid Padding="20" VerticalOptions="Center" Margin="0,-100,0,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Image Source="app_icon.png" HeightRequest="100" Aspect="AspectFit" HorizontalOptions="Center" Grid.Row="0" />
+
+        <Label Text="Direct Paid Referral" 
+               FontSize="30" 
+               FontAttributes="Bold" 
+               HorizontalOptions="Center"
+               TextColor="#532cd4"
+               Grid.Row="1"/>
+
+        <!-- Instructions Label -->
+        <Label Grid.Row="2"
+               Text="Enter your code below to claim your offer"
+               FontSize="16"
+               TextColor="#757575"
+               HorizontalTextAlignment="Center"
+               Margin="0,0,0,20"/>
+
+        <!-- Code Entry Field -->
+        <Entry Grid.Row="3"
+               Placeholder="Enter code here"
+               FontSize="20"
+               HorizontalTextAlignment="Center"
+               MaxLength="12"
+               Margin="40,0"
+               x:Name="CodeEntry"/>
+
+        <!-- Redeem Button -->
+        <Button Grid.Row="4"
+                Text="Redeem Code"
+                FontSize="18"
+                BackgroundColor="#532cd4"
+                TextColor="White"
+                CornerRadius="5"
+                Margin="40,20"
+                HeightRequest="50"
+                Clicked="RedeemButton_Clicked"
+                x:Name="RedeemButton"/>
+    </Grid>
+</ContentPage>
