@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Devices.Sensors;
 
-namespace ReferralApp128
+namespace ReferralApp129
 {
     public static class MauiProgram
     {

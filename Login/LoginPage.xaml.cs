@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
 using Microsoft.Maui.Platform;
-using ReferralApp128.Login;
+using ReferralApp129.Login;
 using static Microsoft.Maui.ApplicationModel.Permissions;
 
-namespace ReferralApp128;
+namespace ReferralApp129;
 
 public partial class LoginPage : ContentPage
 {
@@ -14,12 +14,12 @@ public partial class LoginPage : ContentPage
 
     private async void OnSignUpClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(RouteManager.Registration);
+        await Navigation.PushAsync(new Registration());
     }
 
     private async void OnForgotYourPass(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(RouteManager.ForgotPassword);
+        await Navigation.PushAsync(new ForgotPassword());
     }
 
     private async void OnLoginClicked(object sender, EventArgs e)

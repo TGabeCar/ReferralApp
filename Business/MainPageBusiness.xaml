@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp128.MainPageBusiness"
+             x:Class="ReferralApp129.MainPageBusiness"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White">
     <Grid>
@@ -20,7 +20,7 @@
                 <StackLayout Orientation="Horizontal" Spacing="15">
                     <Frame WidthRequest="70" HeightRequest="70" CornerRadius="35" BackgroundColor="#cccccc">
                         <!-- Placeholder for Business Profile Picture -->
-                        <Image x:Name="imgBusinessProfile" Source="business_icon.jpg" Aspect="AspectFill" WidthRequest="70" HeightRequest="70" />
+                        <Image x:Name="imgBusinessProfile" Source="profile_icon.jpg" Aspect="AspectFill" WidthRequest="70" HeightRequest="70" />
                     </Frame>
                     <StackLayout VerticalOptions="Center" HorizontalOptions="FillAndExpand">
                         <Label x:Name="lblBusinessName" Text="Business Name" FontSize="20" TextColor="White" />

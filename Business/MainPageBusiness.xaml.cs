@@ -4,7 +4,7 @@ using System.ComponentModel;
 using Microsoft.Maui;
 using Microsoft.Maui.ApplicationModel.Communication;
 
-namespace ReferralApp128
+namespace ReferralApp129
 {
     public partial class MainPageBusiness : ContentPage
     {

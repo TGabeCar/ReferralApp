@@ -1,4 +1,4 @@
-namespace ReferralApp128;
+namespace ReferralApp129;
 public partial class ReferralCode : ContentPage
 {
     public ReferralCode(string businessName, string subtitle, string amount, string expirationDate, string uniqueCode, string status)

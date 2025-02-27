@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp128.BusinessSettings"
-             Title="Settings"
+             x:Class="ReferralApp129.BusinessSettings"
+             Title="Business Settings"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White"
-             BackgroundColor="White">
+             BackgroundColor="#f8f8f8">
     <ContentPage.Resources>
         <Style TargetType="Switch">
             <Setter Property="OnColor" Value="#b0a2e0" />
@@ -29,6 +29,11 @@
             <Setter Property="Margin" Value="0,5,0,5" />
             <Setter Property="HeightRequest" Value="45" />
         </Style>
+        <Style TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="#f5f5f5" />
+            <Setter Property="Margin" Value="0,2,0,2" />
+            <Setter Property="PlaceholderColor" Value="#b0b0b0" />
+        </Style>
     </ContentPage.Resources>
 
     <ScrollView>
@@ -41,9 +46,21 @@
                        Padding="0" 
                        IsClippedToBounds="True"
                        Margin="0,0,0,5">
-                    <Image x:Name="ProfileImage"
-       Source="dotnet_bot.png"
-       Aspect="AspectFill"/>
+                    <Grid>
+                        <Image x:Name="ProfileImage"
+                               Source="dotnet_bot.png"
+                               Aspect="AspectFill"/>
+                        <Frame BackgroundColor="#532cd460" 
+                               IsVisible="false" 
+                               x:Name="LoadingFrame"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Fill">
+                            <ActivityIndicator IsRunning="True" 
+                                             Color="White" 
+                                             VerticalOptions="Center" 
+                                             HorizontalOptions="Center"/>
+                        </Frame>
+                    </Grid>
                 </Frame>
 
                 <!-- Smaller Edit Button -->
@@ -72,242 +89,344 @@
                        HorizontalOptions="Center"/>
             </StackLayout>
 
-
             <!-- Bio Section -->
             <Frame>
                 <StackLayout Spacing="10">
-                    <Label Text="Bio" 
-               FontAttributes="Bold"/>
-                    <Editor x:Name="txtBio"
-                Placeholder="Add a few words about yourself" 
-                PlaceholderColor="#999999"
-                BackgroundColor="Transparent"
-                AutoSize="TextChanges"
-                MaxLength="300"
-                HeightRequest="100"/>
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,0,0,5">
+                        <Image Grid.Column="0"
+                               Source="bio_icon.png"
+                               HeightRequest="24"
+                               WidthRequest="24"
+                               VerticalOptions="Start"
+                               Margin="0,0,0,0" />
+                        <Label Grid.Column="1"
+                               Text="Business Bio" 
+                               FontAttributes="Bold"
+                               FontSize="18"
+                               TextColor="#532cd4"
+                               VerticalOptions="Start" />
+                    </Grid>
+                    <Label Text="Tell your customers about your business. This will appear on your profile page."
+                           TextColor="#666666"
+                           FontSize="14"
+                           Margin="0,0,0,5"/>
+                    <Frame BackgroundColor="#f5f5f5"
+                           Padding="10"
+                           CornerRadius="8"
+                           HasShadow="False"
+                           BorderColor="#e0e0e0">
+                        <Editor x:Name="txtBio"
+                                Placeholder="Add a few words about your business" 
+                                PlaceholderColor="#999999"
+                                BackgroundColor="Transparent"
+                                AutoSize="TextChanges"
+                                MaxLength="300"
+                                HeightRequest="100"/>
+                    </Frame>
                     <Button Text="Save Bio" 
-                Clicked="OnBioSaveClicked"
-                Margin="0,10,0,0"/>
+                            Clicked="OnBioSaveClicked"
+                            Margin="0,10,0,0"/>
                 </StackLayout>
+            </Frame>
+
+            <!-- My Deals Section -->
+            <Frame>
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <Frame Grid.Column="0"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           CornerRadius="20"
+                           Padding="0"
+                           BackgroundColor="#f0ebff"
+                           HasShadow="False">
+                        <Image Source="deals_icon.png" 
+                               HeightRequest="24"
+                               WidthRequest="24"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Frame>
+
+                    <Label Grid.Column="1"
+                           Text="Manage My Deals" 
+                           FontSize="18"
+                           TextColor="#532cd4"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
+
+                    <Image Grid.Column="2" 
+                           Source="purple_arrow_icon.png" 
+                           HeightRequest="20" 
+                           WidthRequest="20"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center"/>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMyDealsTapped" />
+                    </Grid.GestureRecognizers>
+                </Grid>
             </Frame>
 
             <!-- Hours Section -->
             <Frame>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
+                <StackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Frame Grid.Column="0"
+                               HeightRequest="40"
+                               WidthRequest="40"
+                               CornerRadius="20"
+                               Padding="0"
+                               BackgroundColor="#f0ebff"
+                               HasShadow="False">
+                            <Image Source="hours_icon.png" 
+                                   HeightRequest="24"
+                                   WidthRequest="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
 
-                    <Grid Grid.Row="0" HorizontalOptions="Center" VerticalOptions="Center">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+                        <Label Grid.Column="1" 
+                               Text="Business Hours" 
+                               FontSize="18" 
+                               TextColor="#532cd4"
+                               FontAttributes="Bold" 
+                               VerticalOptions="Center" />
+
+                        <Label Grid.Column="2"
+                               x:Name="hoursArrow" 
+                               Text="▼" 
+                               FontSize="20" 
+                               TextColor="#532cd4" 
+                               VerticalOptions="Center" />
+
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnHoursButtonClicked" />
                         </Grid.GestureRecognizers>
-
-                        <Label Grid.Column="0"
-                   Text="Business Hours" 
-                   FontSize="20" 
-                   FontAttributes="Bold" 
-                   TextColor="#333333" 
-                   VerticalOptions="Center" 
-                   Margin="0,0,10,0" />
-
-                        <Label Grid.Column="1"
-                   x:Name="hoursArrow" 
-                   Text="▼" 
-                   FontSize="20" 
-                   TextColor="#333333" 
-                   VerticalOptions="Center" />
                     </Grid>
+
+                    <BoxView HeightRequest="1" 
+                             BackgroundColor="#f0f0f0" 
+                             HorizontalOptions="Fill"
+                             IsVisible="{Binding Source={x:Reference hoursEditStack}, Path=IsVisible}" 
+                             Margin="0,5,0,5"/>
 
                     <StackLayout x:Name="hoursEditStack" 
-                     Grid.Row="1" 
-                     IsVisible="False"
-                     Spacing="10" 
-                     Margin="0,10,0,0">
-                        <!-- Monday -->
-                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
-                            <Label Text="Mon" VerticalOptions="Center"/>
-                            <Entry Grid.Column="1" x:Name="mondayOpen" Placeholder="9:00 AM"/>
-                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
-                            <Entry Grid.Column="3" x:Name="mondayClose" Placeholder="5:00 PM"/>
-                            <Switch Grid.Column="4" x:Name="mondayClosed" AutomationId="mondayClosed" Toggled="OnDayClosed"/>
+                                 IsVisible="False"
+                                 Spacing="12" 
+                                 Margin="0,5,0,0">
+                        <!-- Day labels and closed legend -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,5">
+                            <Label Grid.Column="0" Text="Day" FontAttributes="Bold" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="Hours" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <Label Grid.Column="2" Text="Closed" FontAttributes="Bold" VerticalOptions="Center"/>
                         </Grid>
+
+                        <!-- Monday -->
+                        <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="10" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="Mon" VerticalOptions="Center" FontAttributes="Bold"/>
+                                <Entry Grid.Column="1" x:Name="mondayOpen" Placeholder="9:00 AM"/>
+                                <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                                <Entry Grid.Column="3" x:Name="mondayClose" Placeholder="5:00 PM"/>
+                                <Switch Grid.Column="4" x:Name="mondayClosed" AutomationId="mondayClosed" Toggled="OnDayClosed"/>
+                            </Grid>
+                        </Frame>
 
                         <!-- Tuesday -->
-                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
-                            <Label Text="Tue" VerticalOptions="Center"/>
-                            <Entry Grid.Column="1" x:Name="tuesdayOpen" Placeholder="9:00 AM"/>
-                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
-                            <Entry Grid.Column="3" x:Name="tuesdayClose" Placeholder="5:00 PM"/>
-                            <Switch Grid.Column="4" x:Name="tuesdayClosed" AutomationId="tuesdayClosed" Toggled="OnDayClosed"/>
-                        </Grid>
+                        <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="10" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="Tue" VerticalOptions="Center" FontAttributes="Bold"/>
+                                <Entry Grid.Column="1" x:Name="tuesdayOpen" Placeholder="9:00 AM"/>
+                                <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                                <Entry Grid.Column="3" x:Name="tuesdayClose" Placeholder="5:00 PM"/>
+                                <Switch Grid.Column="4" x:Name="tuesdayClosed" AutomationId="tuesdayClosed" Toggled="OnDayClosed"/>
+                            </Grid>
+                        </Frame>
 
                         <!-- Wednesday -->
-                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
-                            <Label Text="Wed" VerticalOptions="Center"/>
-                            <Entry Grid.Column="1" x:Name="wednesdayOpen" Placeholder="9:00 AM"/>
-                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
-                            <Entry Grid.Column="3" x:Name="wednesdayClose" Placeholder="5:00 PM"/>
-                            <Switch Grid.Column="4" x:Name="wednesdayClosed" AutomationId="wednesdayClosed" Toggled="OnDayClosed"/>
-                        </Grid>
+                        <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="10" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="Wed" VerticalOptions="Center" FontAttributes="Bold"/>
+                                <Entry Grid.Column="1" x:Name="wednesdayOpen" Placeholder="9:00 AM"/>
+                                <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                                <Entry Grid.Column="3" x:Name="wednesdayClose" Placeholder="5:00 PM"/>
+                                <Switch Grid.Column="4" x:Name="wednesdayClosed" AutomationId="wednesdayClosed" Toggled="OnDayClosed"/>
+                            </Grid>
+                        </Frame>
 
                         <!-- Thursday -->
-                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
-                            <Label Text="Thu" VerticalOptions="Center"/>
-                            <Entry Grid.Column="1" x:Name="thursdayOpen" Placeholder="9:00 AM"/>
-                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
-                            <Entry Grid.Column="3" x:Name="thursdayClose" Placeholder="5:00 PM"/>
-                            <Switch Grid.Column="4" x:Name="thursdayClosed" AutomationId="thursdayClosed" Toggled="OnDayClosed"/>
-                        </Grid>
+                        <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="10" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="Thu" VerticalOptions="Center" FontAttributes="Bold"/>
+                                <Entry Grid.Column="1" x:Name="thursdayOpen" Placeholder="9:00 AM"/>
+                                <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                                <Entry Grid.Column="3" x:Name="thursdayClose" Placeholder="5:00 PM"/>
+                                <Switch Grid.Column="4" x:Name="thursdayClosed" AutomationId="thursdayClosed" Toggled="OnDayClosed"/>
+                            </Grid>
+                        </Frame>
 
                         <!-- Friday -->
-                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
-                            <Label Text="Fri" VerticalOptions="Center"/>
-                            <Entry Grid.Column="1" x:Name="fridayOpen" Placeholder="9:00 AM"/>
-                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
-                            <Entry Grid.Column="3" x:Name="fridayClose" Placeholder="5:00 PM"/>
-                            <Switch Grid.Column="4" x:Name="fridayClosed" AutomationId="fridayClosed" Toggled="OnDayClosed"/>
-                        </Grid>
+                        <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="10" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="Fri" VerticalOptions="Center" FontAttributes="Bold"/>
+                                <Entry Grid.Column="1" x:Name="fridayOpen" Placeholder="9:00 AM"/>
+                                <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                                <Entry Grid.Column="3" x:Name="fridayClose" Placeholder="5:00 PM"/>
+                                <Switch Grid.Column="4" x:Name="fridayClosed" AutomationId="fridayClosed" Toggled="OnDayClosed"/>
+                            </Grid>
+                        </Frame>
 
                         <!-- Saturday -->
-                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
-                            <Label Text="Sat" VerticalOptions="Center"/>
-                            <Entry Grid.Column="1" x:Name="saturdayOpen" Placeholder="9:00 AM"/>
-                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
-                            <Entry Grid.Column="3" x:Name="saturdayClose" Placeholder="5:00 PM"/>
-                            <Switch Grid.Column="4" x:Name="saturdayClosed" AutomationId="saturdayClosed" Toggled="OnDayClosed"/>
-                        </Grid>
+                        <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="10" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="Sat" VerticalOptions="Center" FontAttributes="Bold"/>
+                                <Entry Grid.Column="1" x:Name="saturdayOpen" Placeholder="9:00 AM"/>
+                                <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                                <Entry Grid.Column="3" x:Name="saturdayClose" Placeholder="5:00 PM"/>
+                                <Switch Grid.Column="4" x:Name="saturdayClosed" AutomationId="saturdayClosed" Toggled="OnDayClosed"/>
+                            </Grid>
+                        </Frame>
 
                         <!-- Sunday -->
-                        <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
-                            <Label Text="Sun" VerticalOptions="Center"/>
-                            <Entry Grid.Column="1" x:Name="sundayOpen" Placeholder="9:00 AM"/>
-                            <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
-                            <Entry Grid.Column="3" x:Name="sundayClose" Placeholder="5:00 PM"/>
-                            <Switch Grid.Column="4" x:Name="sundayClosed" AutomationId="sundayClosed" Toggled="OnDayClosed"/>
-                        </Grid>
+                        <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="10" HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="10">
+                                <Label Text="Sun" VerticalOptions="Center" FontAttributes="Bold"/>
+                                <Entry Grid.Column="1" x:Name="sundayOpen" Placeholder="9:00 AM"/>
+                                <Label Grid.Column="2" Text="to" VerticalOptions="Center"/>
+                                <Entry Grid.Column="3" x:Name="sundayClose" Placeholder="5:00 PM"/>
+                                <Switch Grid.Column="4" x:Name="sundayClosed" AutomationId="sundayClosed" Toggled="OnDayClosed"/>
+                            </Grid>
+                        </Frame>
 
                         <Button Text="Save Hours" 
-                    Clicked="OnSaveHoursClicked"
-                    Margin="0,10,0,0"/>
+                                Clicked="OnSaveHoursClicked"
+                                Margin="0,10,0,0"/>
                     </StackLayout>
-                </Grid>
-            </Frame>
-            
-            <!-- My Deals Section -->
-            <Frame BackgroundColor="White" CornerRadius="10" HasShadow="True" HeightRequest="85">
-                <Frame.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnMyDealsTapped" />
-                </Frame.GestureRecognizers>
-                <Grid>
-                    <!-- Define the grid structure -->
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-
-                    <!-- Referrer Level label -->
-                    <StackLayout Grid.Row="0" Grid.Column="0" Padding="10">
-                        <Label FontSize="18">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="View / Edit My Deals " TextColor="#532cd4" />
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                    </StackLayout>
-
-                    <!-- ImageButton -->
-                    <ImageButton 
-                        Grid.Row="0" 
-                        Grid.Column="1" 
-                        Source="purple_arrow_icon.png" 
-                        BackgroundColor="Transparent" 
-                        WidthRequest="24" 
-                        HeightRequest="24" 
-                        Clicked="OnMyDealsTapped" 
-                        HorizontalOptions="End" 
-                        VerticalOptions="Center" 
-                        Margin="0,0,0,0"/>
-                </Grid>
+                </StackLayout>
             </Frame>
 
-            <!-- Chat Notifications Section -->
+            <!-- Notifications Section -->
             <Frame>
                 <StackLayout Spacing="15">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,0,0,5">
+                        <Image Grid.Column="0"
+                               Source="notifications_icon.png"
+                               HeightRequest="24"
+                               WidthRequest="24"
+                               VerticalOptions="Start"
+                               Margin="0,0,0,0" />
+                        <Label Grid.Column="1"
+                               Text="Notifications" 
+                               FontAttributes="Bold"
+                               FontSize="18"
+                               TextColor="#532cd4"
+                               VerticalOptions="Start" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" 
+                             BackgroundColor="#f0f0f0" 
+                             HorizontalOptions="Fill"
+                             Margin="0,0,0,10"/>
+
+                    <!-- Chat Notifications -->
                     <Label Text="Chat Notifications" 
-                           FontAttributes="Bold"/>
-                    <Grid RowSpacing="15">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                           FontAttributes="Bold"
+                           Margin="0,0,0,5"/>
 
-                        <Label Text="Business Account" 
-                               Grid.Row="0" 
-                               VerticalOptions="Center"/>
-                        <Switch Grid.Row="0" 
-                                Grid.Column="1"/>
+                    <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="15" HasShadow="False" Margin="0,0,0,10">
+                        <StackLayout Spacing="15">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Business Account" 
+                                       Grid.Column="0" 
+                                       VerticalOptions="Center"/>
+                                <Switch Grid.Column="1" 
+                                        x:Name="BusinessAccountSwitch"
+                                        IsToggled="True"/>
+                            </Grid>
 
-                        <Label Text="Developer Account" 
-                               Grid.Row="1" 
-                               VerticalOptions="Center"/>
-                        <Switch Grid.Row="1" 
-                                Grid.Column="1"/>
-                    </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Developer Account" 
+                                       Grid.Column="0" 
+                                       VerticalOptions="Center"/>
+                                <Switch Grid.Column="1" 
+                                        x:Name="DeveloperAccountSwitch"
+                                        IsToggled="True"/>
+                            </Grid>
+                        </StackLayout>
+                    </Frame>
+
+                    <!-- General Notifications -->
+                    <Label Text="General Notifications" 
+                           FontAttributes="Bold"
+                           Margin="0,0,0,5"/>
+
+                    <Frame BackgroundColor="#f9f9f9" CornerRadius="8" Padding="15" HasShadow="False">
+                        <StackLayout Spacing="15">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Sounds" 
+                                       Grid.Column="0" 
+                                       VerticalOptions="Center"/>
+                                <Switch Grid.Column="1" 
+                                        x:Name="SoundsSwitch"
+                                        IsToggled="True"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Vibration" 
+                                       Grid.Column="0" 
+                                       VerticalOptions="Center"/>
+                                <Switch Grid.Column="1" 
+                                        x:Name="VibrationSwitch"
+                                        IsToggled="True"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Email Notifications" 
+                                       Grid.Column="0" 
+                                       VerticalOptions="Center"/>
+                                <Switch Grid.Column="1" 
+                                        x:Name="EmailNotificationsSwitch"
+                                        IsToggled="True"/>
+                            </Grid>
+                        </StackLayout>
+                    </Frame>
                 </StackLayout>
             </Frame>
 
-            <!-- Calls Section -->
+            <!-- Business Analytics Section -->
             <Frame>
-                <StackLayout Spacing="15">
-                    <Label Text="Notfications" 
-                           FontAttributes="Bold"/>
-                    <Grid RowSpacing="15">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <Label Text="Sounds" 
-                               Grid.Row="0" 
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <Frame Grid.Column="0"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           CornerRadius="20"
+                           Padding="0"
+                           BackgroundColor="#f0ebff"
+                           HasShadow="False">
+                        <Image Source="stats_icon.png" 
+                               HeightRequest="24"
+                               WidthRequest="24"
+                               HorizontalOptions="Center"
                                VerticalOptions="Center"/>
-                        <Switch Grid.Row="0" 
-                                Grid.Column="1"/>
+                    </Frame>
 
-                        <Label Text="Vibrate" 
-                               Grid.Row="1" 
-                               VerticalOptions="Center"/>
-                        <Switch Grid.Row="1" 
-                                Grid.Column="1"/>
+                    <Label Grid.Column="1"
+                           Text="Business Analytics" 
+                           FontSize="18"
+                           TextColor="#532cd4"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
 
-                        <Label Text="Emails" 
-                               Grid.Row="2" 
-                               VerticalOptions="Center"/>
-                        <Image Source="arrow_icon.png" 
-                               Grid.Row="2"
-                               Grid.Column="1" 
-                               HeightRequest="20" 
-                               WidthRequest="20"/>
-                    </Grid>
-                </StackLayout>
+                    <Image Grid.Column="2" 
+                           Source="purple_arrow_icon.png" 
+                           HeightRequest="20" 
+                           WidthRequest="20"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center"/>
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAnalyticsTapped" />
+                    </Grid.GestureRecognizers>
+                </Grid>
             </Frame>
 
             <!-- Action Buttons -->
@@ -320,6 +439,13 @@
                             Clicked="OnLogOutClicked"/>
                 </StackLayout>
             </Frame>
+
+            <!-- App Version -->
+            <Label Text="Business Portal v1.0.0" 
+                   TextColor="#b8b8b8"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
         </StackLayout>
     </ScrollView>
 </ContentPage>

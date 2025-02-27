@@ -1,6 +1,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp128.LoginPage"
+             x:Class="ReferralApp129.LoginPage"
              BackgroundColor="White"
              Title="Login">
     <ScrollView x:Name="MainScrollView" Padding="0,100,0,0">

@@ -2,7 +2,7 @@
 using System.Collections.ObjectModel;
 using Microsoft.Maui.Controls;
 using System.Text.Json;
-namespace ReferralApp128;
+namespace ReferralApp129;
 [QueryProperty(nameof(CompanyId), "companyId")]
 [QueryProperty(nameof(InitialTitle), "title")]  // Add this to accept initial title
 public partial class CompanyDetails : ContentPage

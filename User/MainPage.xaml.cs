@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using Microsoft.Maui.ApplicationModel.Communication;
 using System.ComponentModel;
 
-namespace ReferralApp128
+namespace ReferralApp129
 {
     public partial class MainPage : ContentPage
     {
@@ -13,8 +13,11 @@ namespace ReferralApp128
         public ObservableCollection<Company> VisitItems { get; private set; }
         public ObservableCollection<Company> FavoriteCompanies { get; private set; }
 
-        private bool _isInitialized = false;
+        // New collections for the enhanced features
+        public ObservableCollection<TrendingDeal> TrendingDeals { get; private set; }
+        public ObservableCollection<ActivityItem> RecentActivities { get; private set; }
 
+        private bool _isInitialized = false;
 
         public MainPage(LocationService locationService, CompanyService companyService)
         {
@@ -25,6 +28,10 @@ namespace ReferralApp128
             // Initialize collections
             VisitItems = new ObservableCollection<Company>();
             FavoriteCompanies = new ObservableCollection<Company>();
+
+            // Initialize new collections
+            TrendingDeals = new ObservableCollection<TrendingDeal>();
+            RecentActivities = new ObservableCollection<ActivityItem>();
 
             BindingContext = this;
 
@@ -76,7 +83,9 @@ namespace ReferralApp128
                 // Update both collections when returning to the page
                 await Task.WhenAll(
                     LoadFavorites(),
-                    LoadRecents()
+                    LoadRecents(),
+                    LoadTrendingDeals(),
+                    LoadRecentActivities()
                 );
             }
         }
@@ -109,6 +118,19 @@ namespace ReferralApp128
                 await LoadFavorites();
                 Console.WriteLine($"Favorites loaded. Count: {FavoriteCompanies.Count}");
 
+                // Load trending deals
+                Console.WriteLine("Loading trending deals...");
+                await LoadTrendingDeals();
+                Console.WriteLine($"Trending deals loaded. Count: {TrendingDeals.Count}");
+
+                // Load recent activities
+                Console.WriteLine("Loading recent activities...");
+                await LoadRecentActivities();
+                Console.WriteLine($"Recent activities loaded. Count: {RecentActivities.Count}");
+
+                // Load user stats
+                await LoadUserStats();
+
                 // Hide loading overlay and show content
                 await MainThread.InvokeOnMainThreadAsync(() =>
                 {
@@ -130,6 +152,178 @@ namespace ReferralApp128
                 });
             }
         }
+
+        // New methods for the enhanced features
+
+        private async Task LoadTrendingDeals()
+        {
+            try
+            {
+                // In a real implementation, this would fetch from your database
+                // For now, adding demo data
+                TrendingDeals.Clear();
+
+                TrendingDeals.Add(new TrendingDeal
+                {
+                    DealId = 1,
+                    CompanyId = 101,
+                    Title = "50% Off First Visit",
+                    Description = "Get 50% off your first visit to Coastal Cafe. Limited time offer!",
+                    UsageCount = 127,
+                    TimeLeft = "3 days left"
+                });
+
+                TrendingDeals.Add(new TrendingDeal
+                {
+                    DealId = 2,
+                    CompanyId = 102,
+                    Title = "Buy One Get One Free",
+                    Description = "Buy one meal and get the second one free at Urban Bistro.",
+                    UsageCount = 89,
+                    TimeLeft = "1 week left"
+                });
+
+                TrendingDeals.Add(new TrendingDeal
+                {
+                    DealId = 3,
+                    CompanyId = 103,
+                    Title = "Free Appetizer",
+                    Description = "Get a free appetizer with any entree purchase at Seaside Grill.",
+                    UsageCount = 215,
+                    TimeLeft = "5 days left"
+                });
+
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    lblNoTrendingDeals.IsVisible = TrendingDeals.Count == 0;
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading trending deals: {ex.Message}");
+            }
+        }
+
+        private async Task LoadRecentActivities()
+        {
+            try
+            {
+                // In a real implementation, this would fetch from your database
+                // For now, adding demo data
+                RecentActivities.Clear();
+
+                RecentActivities.Add(new ActivityItem
+                {
+                    ActivityId = 1,
+                    ActivityType = ActivityType.ReferralSent,
+                    ActivityIcon = "send_icon.png",
+                    IconBackground = "#E1F5FE",
+                    ActivityDescription = "You sent a referral",
+                    CompanyName = "Coastal Cafe",
+                    TimeAgo = "2 hours ago"
+                });
+
+                RecentActivities.Add(new ActivityItem
+                {
+                    ActivityId = 2,
+                    ActivityType = ActivityType.DealRedeemed,
+                    ActivityIcon = "check_icon.png",
+                    IconBackground = "#E8F5E9",
+                    ActivityDescription = "Your referral was redeemed",
+                    CompanyName = "Urban Bistro",
+                    TimeAgo = "Yesterday"
+                });
+
+                RecentActivities.Add(new ActivityItem
+                {
+                    ActivityId = 3,
+                    ActivityType = ActivityType.EarningReceived,
+                    ActivityIcon = "moneyy_icon.png",
+                    IconBackground = "#FFF8E1",
+                    ActivityDescription = "You earned $3.00",
+                    CompanyName = "Seaside Grill",
+                    TimeAgo = "2 days ago"
+                });
+
+                RecentActivities.Add(new ActivityItem
+                {
+                    ActivityId = 4,
+                    ActivityType = ActivityType.NewFavorite,
+                    ActivityIcon = "star_icon.png",
+                    IconBackground = "#FFF3E0",
+                    ActivityDescription = "You favorited",
+                    CompanyName = "Mountain View Cafe",
+                    TimeAgo = "3 days ago"
+                });
+
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    lblNoActivity.IsVisible = RecentActivities.Count == 0;
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading recent activities: {ex.Message}");
+            }
+        }
+
+        private async Task LoadUserStats()
+        {
+            try
+            {
+                // In a real implementation, this would fetch from your database
+                // For now, setting demo data
+                await MainThread.InvokeOnMainThreadAsync(() =>
+                {
+                    lblActiveDealsCount.Text = "8";
+                    lblSentCount.Text = "47";
+                    lblEarnedAmount.Text = "$72";
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading user stats: {ex.Message}");
+            }
+        }
+
+        // Event handlers for new UI elements
+
+        private async void OnTrendingDealTapped(object sender, EventArgs e)
+        {
+            var frame = sender as Frame;
+            if (frame?.BindingContext is TrendingDeal deal)
+            {
+                try
+                {
+                    await DisplayAlert("Trending Deal", $"You selected: {deal.Title}", "OK");
+
+                    // In a real implementation, you'd navigate to the company details
+                    // await Shell.Current.GoToAsync($"{RouteManager.CompanyDetails}?companyId={deal.CompanyId}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error handling trending deal tap: {ex.Message}");
+                    await DisplayAlert("Error", "Unable to view deal details.", "OK");
+                }
+            }
+        }
+
+        private async void OnViewAllActivityTapped(object sender, EventArgs e)
+        {
+            await DisplayAlert("View All Activity", "This will show all your recent activity.", "OK");
+
+            // In a real implementation, you'd navigate to an activity history page
+            // await Shell.Current.GoToAsync(RouteManager.ActivityHistory);
+        }
+
+        private async void OnFindNewDealsTapped(object sender, EventArgs e)
+        {
+            await DisplayAlert("Find New Deals", "This will help you discover new deals to share.", "OK");
+
+            // In a real implementation, you'd navigate to a deal discovery page
+            // await Shell.Current.GoToAsync(RouteManager.DealDiscovery);
+        }
+
         private async Task PopulateUserCard()
         {
             string email = Preferences.Get("UserEmail", string.Empty);
@@ -442,6 +636,34 @@ namespace ReferralApp128
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+    }
+    public class TrendingDeal
+    {
+        public int DealId { get; set; }
+        public int CompanyId { get; set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public int UsageCount { get; set; }
+        public string TimeLeft { get; set; }
+    }
+
+    public enum ActivityType
+    {
+        ReferralSent,
+        DealRedeemed,
+        EarningReceived,
+        NewFavorite
+    }
+
+    public class ActivityItem
+    {
+        public int ActivityId { get; set; }
+        public ActivityType ActivityType { get; set; }
+        public string ActivityIcon { get; set; }
+        public string IconBackground { get; set; }
+        public string ActivityDescription { get; set; }
+        public string CompanyName { get; set; }
+        public string TimeAgo { get; set; }
     }
 
 }

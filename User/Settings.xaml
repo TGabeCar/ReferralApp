@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReferralApp128.Settings"
+             x:Class="ReferralApp129.Settings"
              Title="Settings"
              Shell.BackgroundColor="#532cd4"
              Shell.TitleColor="White"
-             BackgroundColor="White">
+             BackgroundColor="#f8f8f8">
     <ContentPage.Resources>
         <Style TargetType="Switch">
             <Setter Property="OnColor" Value="#b0a2e0" />
@@ -41,9 +41,21 @@
                        Padding="0" 
                        IsClippedToBounds="True"
                        Margin="0,0,0,5">
-                    <Image x:Name="ProfileImage"
-       Source="dotnet_bot.png"
-       Aspect="AspectFill"/>
+                    <Grid>
+                        <Image x:Name="ProfileImage"
+                               Source="dotnet_bot.png"
+                               Aspect="AspectFill"/>
+                        <Frame BackgroundColor="#532cd460" 
+                               IsVisible="false" 
+                               x:Name="LoadingFrame"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Fill">
+                            <ActivityIndicator IsRunning="True" 
+                                             Color="White" 
+                                             VerticalOptions="Center" 
+                                             HorizontalOptions="Center"/>
+                        </Frame>
+                    </Grid>
                 </Frame>
 
                 <!-- Smaller Edit Button -->
@@ -70,89 +82,411 @@
                        TextColor="#666666" 
                        FontSize="14"
                        HorizontalOptions="Center"/>
+
+                <!-- Edit Profile Button -->
+                <Button Text="Edit Profile"
+                        BackgroundColor="#FFFFFF"
+                        TextColor="#532cd4"
+                        BorderColor="#532cd4"
+                        BorderWidth="1"
+                        CornerRadius="8"
+                        FontSize="14"
+                        HeightRequest="35"
+                        WidthRequest="150"
+                        Clicked="OnEditProfileClicked"
+                        HorizontalOptions="Center"
+                        Margin="0,15,0,0"/>
             </StackLayout>
 
-            <!-- Language Section -->
-            <Frame>
-                <Grid ColumnDefinitions="*,Auto" 
-                      RowDefinitions="Auto">
-                    <Label Text="English" 
-                           VerticalOptions="Center"/>
-                    <Image Source="arrow_icon.png" 
-                           Grid.Column="1" 
-                           HeightRequest="20" 
-                           WidthRequest="20"
-                           HorizontalOptions="End"/>
-                </Grid>
-            </Frame>
-
-            <!-- Chat Notifications Section -->
+            <!-- Account Section -->
             <Frame>
                 <StackLayout Spacing="15">
-                    <Label Text="Chat Notifications" 
-                           FontAttributes="Bold"/>
-                    <Grid RowSpacing="15">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                    <Label Text="Account" 
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="#532cd4"/>
 
-                        <Label Text="Business Account" 
-                               Grid.Row="0" 
-                               VerticalOptions="Center"/>
-                        <Switch Grid.Row="0" 
-                                Grid.Column="1"/>
+                    <!-- Account Options -->
+                    <StackLayout Spacing="20">
+                        <!-- Change Password -->
+                        <Grid x:Name="ChangePasswordGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="lock_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
 
-                        <Label Text="Developer Account" 
-                               Grid.Row="1" 
-                               VerticalOptions="Center"/>
-                        <Switch Grid.Row="1" 
-                                Grid.Column="1"/>
-                    </Grid>
+                            <Label Grid.Column="1"
+                                   Text="Change Password" 
+                                   VerticalOptions="Center"/>
+
+                            <Image Grid.Column="2" 
+                                   Source="purple_arrow_icon.png" 
+                                   HeightRequest="16" 
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChangePasswordClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+
+                        <!-- Language -->
+                        <Grid x:Name="LanguageGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="language_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Grid.Column="1"
+                                   Text="Language" 
+                                   VerticalOptions="Center"/>
+
+                            <StackLayout Grid.Column="2"
+                                         Orientation="Horizontal"
+                                         HorizontalOptions="End"
+                                         VerticalOptions="Center">
+                                <Label Text="English" 
+                                       TextColor="#666666"
+                                       FontSize="14"
+                                       VerticalOptions="Center"/>
+                                <Image Source="purple_arrow_icon.png" 
+                                       HeightRequest="16" 
+                                       WidthRequest="16"
+                                       VerticalOptions="Center"
+                                       Margin="5,0,0,0"/>
+                            </StackLayout>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLanguageClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+
+                        <!-- Linked Accounts -->
+                        <Grid x:Name="LinkedAccountsGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="link_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Grid.Column="1"
+                                   Text="Linked Accounts" 
+                                   VerticalOptions="Center"/>
+
+                            <Image Grid.Column="2" 
+                                   Source="purple_arrow_icon.png" 
+                                   HeightRequest="16" 
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLinkedAccountsClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </StackLayout>
                 </StackLayout>
             </Frame>
 
-            <!-- Calls Section -->
+            <!-- Notifications Section -->
             <Frame>
                 <StackLayout Spacing="15">
-                    <Label Text="Notfications" 
-                           FontAttributes="Bold"/>
-                    <Grid RowSpacing="15">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                    <Label Text="Notifications" 
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="#532cd4"/>
 
-                        <Label Text="Sounds" 
-                               Grid.Row="0" 
-                               VerticalOptions="Center"/>
-                        <Switch Grid.Row="0" 
-                                Grid.Column="1"/>
+                    <StackLayout Spacing="15">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Push Notifications" 
+                                   VerticalOptions="Center"/>
+                            <Switch Grid.Column="1"
+                                    x:Name="PushNotificationsSwitch"
+                                    IsToggled="True"
+                                    Toggled="OnNotificationToggled"/>
+                        </Grid>
 
-                        <Label Text="Vibrate" 
-                               Grid.Row="1" 
-                               VerticalOptions="Center"/>
-                        <Switch Grid.Row="1" 
-                                Grid.Column="1"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Sounds" 
+                                   VerticalOptions="Center"/>
+                            <Switch Grid.Column="1"
+                                    x:Name="SoundsSwitch"
+                                    IsToggled="True"
+                                    Toggled="OnSoundToggled"/>
+                        </Grid>
 
-                        <Label Text="Emails" 
-                               Grid.Row="2" 
-                               VerticalOptions="Center"/>
-                        <Image Source="arrow_icon.png" 
-                               Grid.Row="2"
-                               Grid.Column="1" 
-                               HeightRequest="20" 
-                               WidthRequest="20"/>
-                    </Grid>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Vibration" 
+                                   VerticalOptions="Center"/>
+                            <Switch Grid.Column="1"
+                                    x:Name="VibrationSwitch"
+                                    IsToggled="True"
+                                    Toggled="OnVibrationToggled"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Email Notifications" 
+                                   VerticalOptions="Center"/>
+                            <Switch Grid.Column="1"
+                                    x:Name="EmailNotificationsSwitch"
+                                    IsToggled="True"
+                                    Toggled="OnEmailNotificationsToggled"/>
+                        </Grid>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Referral Settings -->
+            <Frame>
+                <StackLayout Spacing="15">
+                    <Label Text="Referral Settings" 
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="#532cd4"/>
+
+                    <StackLayout Spacing="15">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Show My Referral Activity" 
+                                   VerticalOptions="Center"/>
+                            <Switch Grid.Column="1"
+                                    x:Name="ShowActivitySwitch"
+                                    IsToggled="True"
+                                    Toggled="OnShowActivityToggled"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Auto-Favorite Used Business" 
+                                   VerticalOptions="Center"/>
+                            <Switch Grid.Column="1"
+                                    x:Name="AutoFavoriteSwitch"
+                                    IsToggled="True"
+                                    Toggled="OnAutoFavoriteToggled"/>
+                        </Grid>
+
+                        <Grid x:Name="PaymentMethodsGrid" ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Payment Methods" 
+                                   VerticalOptions="Center"/>
+                            <Image Grid.Column="1" 
+                                   Source="purple_arrow_icon.png" 
+                                   HeightRequest="16" 
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPaymentMethodsClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Privacy & Security -->
+            <Frame>
+                <StackLayout Spacing="15">
+                    <Label Text="Privacy &amp; Security" 
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="#532cd4"/>
+
+                    <StackLayout Spacing="20">
+                        <!-- Privacy Settings -->
+                        <Grid x:Name="PrivacySettingsGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="privacy_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Grid.Column="1"
+                                   Text="Privacy Settings" 
+                                   VerticalOptions="Center"/>
+
+                            <Image Grid.Column="2" 
+                                   Source="purple_arrow_icon.png" 
+                                   HeightRequest="16" 
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnPrivacySettingsClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+
+                        <!-- Terms & Policies -->
+                        <Grid x:Name="TermsPoliciesGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="terms_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Grid.Column="1"
+                                   Text="Terms &amp; Policies" 
+                                   VerticalOptions="Center"/>
+
+                            <Image Grid.Column="2" 
+                                   Source="purple_arrow_icon.png" 
+                                   HeightRequest="16" 
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnTermsPoliciesClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Support & About -->
+            <Frame>
+                <StackLayout Spacing="15">
+                    <Label Text="Support &amp; About" 
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="#532cd4"/>
+
+                    <StackLayout Spacing="20">
+                        <!-- Help & Support -->
+                        <Grid x:Name="HelpSupportGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="help_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Grid.Column="1"
+                                   Text="Help &amp; Support" 
+                                   VerticalOptions="Center"/>
+
+                            <Image Grid.Column="2" 
+                                   Source="purple_arrow_icon.png" 
+                                   HeightRequest="16" 
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHelpSupportClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+
+                        <!-- About -->
+                        <Grid x:Name="AboutGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="info_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Grid.Column="1"
+                                   Text="About" 
+                                   VerticalOptions="Center"/>
+
+                            <Label Grid.Column="2" 
+                                   Text="v1.0.0" 
+                                   TextColor="#666666"
+                                   FontSize="14"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAboutClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+
+                        <!-- Rate App -->
+                        <Grid x:Name="RateAppGrid" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Frame Grid.Column="0"
+                                   HeightRequest="35"
+                                   WidthRequest="35"
+                                   CornerRadius="18"
+                                   Padding="0"
+                                   BackgroundColor="#f0ebff"
+                                   HasShadow="False">
+                                <Image Source="star_icon.png" 
+                                       HeightRequest="18"
+                                       WidthRequest="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <Label Grid.Column="1"
+                                   Text="Rate App" 
+                                   VerticalOptions="Center"/>
+
+                            <Image Grid.Column="2" 
+                                   Source="purple_arrow_icon.png" 
+                                   HeightRequest="16" 
+                                   WidthRequest="16"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRateAppClicked" />
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </StackLayout>
                 </StackLayout>
             </Frame>
 
@@ -166,6 +500,13 @@
                             Clicked="OnLogOutClicked"/>
                 </StackLayout>
             </Frame>
+
+            <!-- App Version -->
+            <Label Text="Referral App v1.0.0" 
+                   TextColor="#b8b8b8"
+                   FontSize="12"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
         </StackLayout>
     </ScrollView>
 </ContentPage>
