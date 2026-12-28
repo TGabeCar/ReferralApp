@@ -12,7 +12,7 @@ namespace ReferralApp129.Login
 {
     public class FirebaseHelper
     {
-        private readonly string firebaseApiKey = "AIzaSyAsrowfTdL-eN4mMiWPeo8Mccumujk2fVM";
+        private readonly string firebaseApiKey = "YOUR_FIREBASE_API_KEY";
 
         public async Task<string> CreateUserAsync(string email, string password)
         {

@@ -12,8 +12,8 @@ namespace ReferralApp129
 {
     public class SQLHelper
     {
-        //private readonly static string _connectionString = "Server=DESKTOP-5SKG3TI\\MYSQL;Database=Referrals;User Id=sa;Password=Qscwdv55;TrustServerCertificate=True;";
-        private readonly static string _connectionString = "Server=216.8.54.9,1433;Database=Referrals;User Id=GabeAdmin;Password=Qscwdv55;TrustServerCertificate=True;";
+        //private readonly static string _connectionString = "Server=YOUR_SERVER;Database=Referrals;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True;";
+        private readonly static string _connectionString = "Server=YOUR_SERVER;Database=Referrals;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True;";
 
 
         public SQLHelper()
